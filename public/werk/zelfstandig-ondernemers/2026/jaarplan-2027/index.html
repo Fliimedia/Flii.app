@@ -923,6 +923,12 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .grafiek.tg{height:118px;width:100%;}
 .jkan.vd > div{font-size:12px;line-height:1.45;}
 .jkan.vd > div b{font-size:14px;margin-bottom:3px;}
+.page.tussen{background:var(--zo);position:relative;overflow:hidden;}
+.page.tussen .ts-in{position:absolute;left:64px;right:64px;top:50%;transform:translateY(-50%);}
+.page.tussen .ts-nr{display:block;font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:64px;color:var(--zo-o);line-height:1;margin-bottom:14px;}
+.page.tussen h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:82px;line-height:1;letter-spacing:-3px;color:#fff;margin:0;}
+.page.tussen .ts-fm{position:absolute;right:56px;bottom:48px;height:44px;width:auto;}
+.page.cover .cv-rechts{display:flex;align-items:center;gap:18px;}
 </style>
 </head>
 <body>
@@ -933,17 +939,25 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
       <div class="zo-paneel">
         <img class="fm-wit" src="beeld/fm-logo-wit.png" alt="Flii Media"><div class="ai-zin">Online marketing:<br><span>m&eacute;&eacute;r innovatie, bereik &amp; nieuwe deelnemers</span></div>
         <div class="jp-ond cat">
-          <span><i>1</i>Input &amp; research</span>
-          <span><i>2</i>Jaarplan marketing &amp; media</span>
+          <span><i>1</i>Briefing &amp; analyse 2026</span>
+          <span><i>2</i>Jaarplan 2027</span>
           <span><i>3</i>Budgetscenario's</span>
         </div>
       </div>
       <div class="topbar"></div>
       <div class="cv-top">
         <div class="cv-merk"><img class="lg-zo" src="beeld/zo-logo.png" alt="Zelfstandig Ondernemers"></div>
-        <div class="cv-rechts"><img class="lg-fck" src="beeld/fc-klap.png" alt="FC Klap"></div>
+        <div class="cv-rechts"><span class="cv-uitgifte">December 2026</span><img class="lg-fck" src="beeld/fc-klap.png" alt="FC Klap"></div>
       </div>
       <div class="cv-alleen"><h1>Jaarplan<br>2027</h1></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">01</span><h1>Briefing &amp; analyse 2026</h1></div>
+      <img class="ts-fm" src="beeld/fm-logo-wit.png" alt="Flii Media">
     </div>
   </section>
 
@@ -979,6 +993,14 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
         <div class="bron">Bronnen: GA4 en Search Console Zelfstandig Ondernemers (jul. t/m dec. 2025 vs. mei t/m okt. 2026; niet-merk: jan. t/m mei vs. jun. t/m okt. 2026); zelfstandigondernemers.nl, broodfonds.nl, zzp-nederland.nl en aov.insify.nl (dec. 2026); FinTech Global (mei 2026); Trustpilot; CBS (jul. 2026); Accountant.nl (dec. 2025).</div>
       </div>
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">02</span><h1>Jaarplan 2027</h1></div>
+      <img class="ts-fm" src="beeld/fm-logo-wit.png" alt="Flii Media">
     </div>
   </section>
 
@@ -1087,6 +1109,14 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
   </section>
 
   <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">03</span><h1>Budgetscenario's</h1></div>
+      <img class="ts-fm" src="beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
+
+  <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
       <div class="head"><img class="zo-logo" src="beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Jaarplan 2027</div>
@@ -1127,8 +1157,8 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 
 <nav class="nav-deck">
   <button class="nd-pijl" id="nd-vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Analyse</button><button class="nd-tab">Oorzaken</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">Budget</button><button class="nd-tab">Resultaten</button></div>
-  <span class="nd-tel" id="nd-tel">1 / 10</span>
+  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">1. Briefing &amp; analyse</button><button class="nd-tab">Analyse</button><button class="nd-tab">Oorzaken</button><button class="nd-tab">2. Jaarplan 2027</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">3. Budgetscenario's</button><button class="nd-tab">Budget</button><button class="nd-tab">Resultaten</button></div>
+  <span class="nd-tel" id="nd-tel">1 / 13</span>
   <button class="nd-pijl" id="nd-volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </nav>
 
