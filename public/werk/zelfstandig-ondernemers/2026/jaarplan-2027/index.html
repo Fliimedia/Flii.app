@@ -895,6 +895,11 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .bt.ct2 td{padding:5px 14px;font-size:12px;}
 .cv-alleen{flex:1;display:flex;align-items:center;}
 .cv-alleen h1{font-size:96px;line-height:.95;letter-spacing:-3.5px;margin:0;}
+.bt.kt td{padding:14px 18px;font-size:14px;vertical-align:top;}
+.bt.kt td:first-child b{display:block;color:var(--zo);font-size:15px;}
+.ksub{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+.bt.kt td:nth-child(2){color:var(--muted);font-weight:500;}
+.bt.kt td:nth-child(4){color:var(--muted);font-weight:400;}
 </style>
 </head>
 <body>
@@ -914,7 +919,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
           <span><i>07</i>Webapp</span>
           <span><i>08</i>Procesvernieuwingen</span>
           <span><i>09</i>Budgetscenario's</span>
-          <span><i>10</i>KPI's en 90-dagenplan</span>
+          <span><i>10</i>KPI's</span>
         </div>
       </div>
       <div class="topbar"></div>
@@ -1126,23 +1131,11 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
     <div class="page">
       <div class="topbar"></div>
       <div class="head"><img class="zo-logo" src="beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Jaarplan 2027</div>
-        <h1>KPI's en 90-dagenplan</h1>
-        <p class="intro">Eerst meten en repareren, dan in stappen opschalen. Media gaat alleen omhoog als de kosten per aanmelding dat toelaten.</p>
+        <h1>KPI's</h1>
+        <p class="intro">Waar we in 2027 op sturen: relevante aanvragen, nieuwe deelnemers en acquisitiekosten, met merkbereik, conversie en AI-zichtbaarheid als voorlopende cijfers.</p>
       </div>
       <div class="body">
-        <div class="jkpi"><span class="jkl">KPI's 2027</span>
-          <div><b>Relevante aanvragen</b>gestarte aanmeldingen en rekentool; nulmeting januari, +50%</div>
-          <div><b>Nieuwe deelnemers</b>41 naar 70 per maand</div>
-          <div><b>Acquisitiekosten</b>maximaal &euro;150 media per nieuwe deelnemer</div>
-          <div><b>Merkklikken</b>100 naar 200 per maand</div>
-          <div><b>Conversie site</b>0,9% naar 1,5%</div>
-        </div>
-        <div class="jk4" style="margin-top:12px">
-          <div class="jk"><span class="jt">December</span><h4>Meting op orde</h4><ul class="jl"><li>Dubbele aanmeldingen in GA4 oplossen</li><li>Conversies koppelen in Google Ads en Meta, pixels na cookietoestemming</li><li>Aanvragen per stap meten</li><li>GEO-nulmeting</li><li><b>Media:</b> huidig niveau, social op klikken uit</li></ul></div>
-          <div class="jk"><span class="jt">Januari</span><h4>Eerste flight</h4><ul class="jl"><li>Pagina regels voor zzp'ers 2027 live</li><li>Google Ads herbouwd, 3 landingspagina's</li><li>Sitemap en redirects hersteld</li><li><b>Media:</b> zoeken en retargeting volledig, video op 50%</li></ul></div>
-          <div class="jk"><span class="jt">Februari</span><h4>Opschalen</h4><ul class="jl"><li>Lancering Ondernemen is topsport</li><li>Eerste A/B-test aanmeldstraat</li><li>Reviewprofiel live</li><li><b>Media:</b> video naar 100% als de CPA onder &euro;200 ligt</li></ul></div>
-          <div class="jk"><span class="jt">Maart</span><h4>Beslissen</h4><ul class="jl"><li>Evaluatie op aanvragen, deelnemers en CPA</li><li>Tweede GEO-meting</li><li><b>Media:</b> april tot september alleen naar kanalen onder &euro;200 per aanmelding</li></ul></div>
-        </div>
+        <table class="bt wt kt"><thead><tr><th>KPI</th><th>Nu</th><th>Doel eind 2027</th><th>Bron</th></tr></thead><tbody><tr><td><b>Relevante aanvragen</b><span class="ksub">gestarte aanmeldingen en ingevulde rekentool</span></td><td>nulmeting januari</td><td>+50%</td><td>GA4, per stap in de aanmeldstraat</td></tr><tr><td><b>Nieuwe deelnemers</b><span class="ksub">per maand</span></td><td>41</td><td>70</td><td>administratie ZO, maandelijks afgestemd met GA4</td></tr><tr><td><b>Acquisitiekosten</b><span class="ksub">media per nieuwe deelnemer</span></td><td>&euro;185 tot &euro;240 (Google Ads)</td><td>maximaal &euro;150</td><td>advertentieplatforms en administratie ZO</td></tr><tr><td><b>Merkklikken</b><span class="ksub">per maand in Google</span></td><td>circa 100</td><td>200</td><td>Search Console</td></tr><tr><td><b>Conversie site</b><span class="ksub">aanmeldingen gedeeld door sessies</span></td><td>0,9%</td><td>1,5%</td><td>GA4</td></tr><tr><td><b>AI-vermeldingen</b><span class="ksub">ZO genoemd bij 23 vaste vragen</span></td><td>nulmeting december</td><td>+50%</td><td>maandelijkse GEO-meting in de datahub</td></tr></tbody></table>
       </div>
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
@@ -1151,7 +1144,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 
 <nav class="nav-deck">
   <button class="nd-pijl" id="nd-vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Analyse</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Media</button><button class="nd-tab">Conversie</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">Budget</button><button class="nd-tab">KPI's en 90 dagen</button></div>
+  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Analyse</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Media</button><button class="nd-tab">Conversie</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">Budget</button><button class="nd-tab">KPI's</button></div>
   <span class="nd-tel" id="nd-tel">1 / 11</span>
   <button class="nd-pijl" id="nd-volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </nav>
