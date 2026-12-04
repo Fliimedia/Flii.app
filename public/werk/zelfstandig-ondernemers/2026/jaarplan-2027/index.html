@@ -907,13 +907,19 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .jkan.oorz > div b{font-size:13px;}
 .bt.mtb thead th{padding:9px 14px;}
 .bt.mtb td{padding:4px 14px;font-size:11.5px;line-height:1.3;}
-.bt.mtb td:last-child{text-align:left;color:var(--muted);}
-.bt.mtb thead th:last-child{text-align:left;}
 .bt.mtb tr.sec td{background:var(--zo-ol);color:var(--zo);font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;}
 .bt.mtb tr.sub td{font-weight:700;color:var(--zo);}
 .bt.mtb td b{color:var(--ink);font-weight:600;}
 .bt.mtb .ksub{font-size:10.5px;}
 .bt.mtb td.mid{text-align:center;color:var(--muted);font-weight:500;}
+.bt.mtb{table-layout:fixed;}
+.bt.mtb th:first-child,.bt.mtb td:first-child{width:40%;}
+.rpg{display:grid;grid-template-columns:1fr 1.45fr;gap:14px;align-items:start;}
+.bt.rs thead th{padding:10px 14px;}
+.bt.rs td{padding:9px 14px;font-size:13px;}
+.bt.rs td small{display:block;font-size:10px;color:var(--muted-2);}
+.bt.rs td:first-child{color:var(--ink);}
+.bt.rs td:last-child{color:var(--zo);font-weight:700;}
 </style>
 </head>
 <body>
@@ -1087,15 +1093,34 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
     <div class="page">
       <div class="topbar"></div>
       <div class="head"><img class="zo-logo" src="beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Jaarplan 2027</div>
-        <h1>Mediajaarplan, budget en KPI's</h1>
-        <p class="intro">Scenario B geeft de beste balans: 55 nieuwe deelnemers meer dan A, en anders dan bij C genoeg handen om de extra media goed in te zetten.</p>
+        <h1>Budgetscenario's</h1>
+        <p class="intro">Scenario B geeft de beste balans: ruim 50 aanmeldingen meer dan A, en anders dan bij C genoeg handen om de extra media goed in te zetten.</p>
       </div>
       <div class="body">
         <table class="bt mtb">
-          <thead><tr><th>Per jaar</th><th>A <em>fee -30%</em></th><th>B <em>fee -40%, advies</em></th><th>C <em>fee -50%</em></th><th>KPI</th></tr></thead>
-          <tbody><tr class="sec"><td colspan="5">Media</td></tr><tr><td><b>Google en Microsoft Ads</b><span class="ksub">actieve zoekvraag, merk altijd aan</span></td><td>&euro;46.920</td><td>&euro;51.360</td><td>&euro;55.800</td><td>CPA maximaal &euro;150; conversie 1,0%</td></tr><tr><td><b>Meta-video en retargeting</b><span class="ksub">bereik 25 tot 55 jaar, terughalen</span></td><td>&euro;29.320</td><td>&euro;32.100</td><td>&euro;34.880</td><td>CPM &euro;6 tot &euro;8; frequentie 3 tot 5</td></tr><tr><td><b>YouTube</b><span class="ksub">merkbekendheid in de piek</span></td><td>&euro;17.600</td><td>&euro;19.260</td><td>&euro;20.920</td><td>CPM &euro;6 tot &euro;8; merkklikken omhoog</td></tr><tr><td><b>Partners en vergelijkers</b><span class="ksub">starters, boekhoudpakketten, KVK</span></td><td>&euro;11.730</td><td>&euro;12.840</td><td>&euro;13.950</td><td>CPA maximaal &euro;150</td></tr><tr><td><b>Testbudget</b><span class="ksub">nieuwe kanalen</span></td><td>&euro;11.730</td><td>&euro;12.840</td><td>&euro;13.950</td><td>opschalen bij CPA onder &euro;200</td></tr><tr class="sub"><td>Totaal media</td><td>&euro;117.300</td><td>&euro;128.400</td><td>&euro;139.500</td><td>72% in oktober t/m maart</td></tr><tr class="sec"><td colspan="5">Bureau</td></tr><tr><td>Strategie en projectleiding</td><td>&euro;8.400</td><td>&euro;7.800</td><td>&euro;6.600</td><td></td></tr><tr><td>Creatie: campagnes en content</td><td>&euro;30.900</td><td>&euro;24.000</td><td>&euro;18.900</td><td></td></tr><tr><td>Advertentiebeheer</td><td>&euro;14.400</td><td>&euro;14.400</td><td>&euro;13.200</td><td></td></tr><tr><td>SEO en GEO</td><td>&euro;12.000</td><td>&euro;12.000</td><td>&euro;10.800</td><td></td></tr><tr><td>CRO en analyse</td><td>&euro;12.000</td><td>&euro;8.400</td><td>&euro;6.000</td><td></td></tr><tr class="sub"><td>Totaal bureau</td><td>&euro;77.700</td><td>&euro;66.600</td><td>&euro;55.500</td><td>nu &euro;111.000</td></tr><tr class="tot"><td>Totaal budget</td><td>&euro;195.000</td><td>&euro;195.000</td><td>&euro;195.000</td><td></td></tr><tr class="sec"><td colspan="5">Resultaat en KPI's</td></tr><tr class="res"><td>Nieuwe deelnemers per jaar (raming)</td><td>655</td><td>710</td><td>770</td><td>70 per maand eind 2027 (nu 41)</td></tr><tr class="res"><td>Acquisitiekosten (media per deelnemer)</td><td>&euro;179</td><td>&euro;181</td><td>&euro;181</td><td>maximaal &euro;150</td></tr><tr class="res"><td>Relevante aanvragen</td><td colspan="3" class="mid">gestarte aanmeldingen en rekentool; nulmeting januari</td><td>+50%</td></tr><tr class="res"><td>Merkklikken, conversie, AI-vermeldingen</td><td colspan="3" class="mid">nu circa 100 per maand, 0,9% en nulmeting december</td><td>200, 1,5% en +50%</td></tr></tbody>
+          <thead><tr><th>Per jaar</th><th>A <em>fee -30%</em></th><th>B <em>fee -40%, advies</em></th><th>C <em>fee -50%</em></th></tr></thead>
+          <tbody><tr class="sec"><td colspan="4">Media</td></tr><tr><td><b>Google en Microsoft Ads</b><span class="ksub">actieve zoekvraag, merk altijd aan</span></td><td>&euro;46.920</td><td>&euro;51.360</td><td>&euro;55.800</td></tr><tr><td><b>Meta-video en retargeting</b><span class="ksub">bereik 25 tot 55 jaar, terughalen</span></td><td>&euro;29.320</td><td>&euro;32.100</td><td>&euro;34.880</td></tr><tr><td><b>YouTube</b><span class="ksub">merkbekendheid in de piek</span></td><td>&euro;17.600</td><td>&euro;19.260</td><td>&euro;20.920</td></tr><tr><td><b>Partners en vergelijkers</b><span class="ksub">starters, boekhoudpakketten, KVK</span></td><td>&euro;11.730</td><td>&euro;12.840</td><td>&euro;13.950</td></tr><tr><td><b>Testbudget</b><span class="ksub">nieuwe kanalen</span></td><td>&euro;11.730</td><td>&euro;12.840</td><td>&euro;13.950</td></tr><tr class="sub"><td>Totaal media</td><td>&euro;117.300</td><td>&euro;128.400</td><td>&euro;139.500</td></tr><tr class="sec"><td colspan="4">Bureau</td></tr><tr><td>Strategie en projectleiding</td><td>&euro;8.400</td><td>&euro;7.800</td><td>&euro;6.600</td></tr><tr><td>Creatie: campagnes en content</td><td>&euro;30.900</td><td>&euro;24.000</td><td>&euro;18.900</td></tr><tr><td>Advertentiebeheer</td><td>&euro;14.400</td><td>&euro;14.400</td><td>&euro;13.200</td></tr><tr><td>SEO en GEO</td><td>&euro;12.000</td><td>&euro;12.000</td><td>&euro;10.800</td></tr><tr><td>CRO en analyse</td><td>&euro;12.000</td><td>&euro;8.400</td><td>&euro;6.000</td></tr><tr class="sub"><td>Totaal bureau</td><td>&euro;77.700</td><td>&euro;66.600</td><td>&euro;55.500</td></tr><tr class="tot"><td>Totaal budget</td><td>&euro;195.000</td><td>&euro;195.000</td><td>&euro;195.000</td></tr></tbody>
         </table>
-        <div class="bron">Extra budget rendeert eerst in merk en retargeting, dan in koopklare zoektermen zodra de landingspagina's live staan, dan in video in de piek. Raming: extra media ten opzichte van &euro;84.000 tegen &euro;200 per aanmelding, bovenop circa 41 per maand nu. Bij C is er te weinig creatie en CRO om de extra media rendabel te maken. GEO fase 1 (&euro;8.500) en optie televisie (&euro;25.000) staan niet in deze tabel.</div>
+        <div class="bron">72% van de media valt in oktober tot en met maart. Extra budget rendeert eerst in merk en retargeting, dan in koopklare zoektermen zodra de landingspagina's live staan, dan in video in de piek. Bij C is er te weinig creatie en CRO om de extra media rendabel te maken. GEO fase 1 (&euro;8.500) en optie televisie (&euro;25.000) staan niet in deze tabel.</div>
+      </div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Jaarplan 2027</div>
+        <h1>Resultaten 2026 en projectie 2027</h1>
+        <p class="intro">Met scenario B wordt het mediabudget ruim drie keer zo groot, en verwachten we 3,6 keer zoveel aanmeldingen via advertenties als in 2026.</p>
+      </div>
+      <div class="body">
+        <div class="rpg">
+          <table class="bt rs"><thead><tr><th>Totaal</th><th>2026 <em>jan t/m nov</em></th><th>2027 <em>scenario B</em></th></tr></thead><tbody><tr><td>Mediabudget</td><td>&euro;38.381</td><td>&euro;128.400</td></tr><tr><td>Bereik (unieke personen)</td><td>431.721 <small>Meta</small></td><td>circa 2,6 mln <small>Meta en YouTube</small></td></tr><tr><td>Vertoningen</td><td>2,3 mln</td><td>9,9 mln</td></tr><tr><td>CPM</td><td>&euro;16,58</td><td>&euro;12,95</td></tr><tr><td>Bezoekers (klikken)</td><td>71.249</td><td>120.800</td></tr><tr><td>CPC</td><td>&euro;0,54</td><td>&euro;1,06</td></tr><tr><td>Aanmeldingen via advertenties</td><td>177</td><td>640</td></tr><tr><td>CPA</td><td>&euro;217</td><td>&euro;201</td></tr></tbody></table>
+          <table class="bt rs"><thead><tr><th>2027 per kanaal</th><th>Budget</th><th>CPM</th><th>CPC</th><th>Conversie</th><th>Aanm.</th><th>CPA</th></tr></thead><tbody><tr><td>Google en Microsoft Ads</td><td>&euro;51.360</td><td>&euro;38</td><td>&euro;1,30</td><td>0,9%</td><td>356</td><td>&euro;144</td></tr><tr><td>Meta-video en retargeting</td><td>&euro;32.100</td><td>&euro;6</td><td>&euro;0,60</td><td>0,2%</td><td>107</td><td>&euro;300</td></tr><tr><td>YouTube</td><td>&euro;19.260</td><td>&euro;6</td><td>&euro;1,50</td><td>0,3%</td><td>39</td><td>&euro;494</td></tr><tr><td>Partners en vergelijkers</td><td>&euro;12.840</td><td>-</td><td>&euro;2,00</td><td>1,5%</td><td>96</td><td>&euro;134</td></tr><tr><td>Testbudget</td><td>&euro;12.840</td><td>-</td><td>&euro;1,50</td><td>0,5%</td><td>43</td><td>&euro;299</td></tr>
+            <tr class="tot"><td>Totaal</td><td>&euro;128.400</td><td>&euro;12,95</td><td>&euro;1,06</td><td>0,5%</td><td>640</td><td>&euro;201</td></tr></tbody></table>
+        </div>
+        <div class="bron">2026: Google Ads en Meta januari t/m november (Supermetrics), Microsoft Ads vanaf half juli, LinkedIn en ChatGPT Ads vanaf oktober (datahub). Aanmeldingen zoals gemeten in de advertentieplatforms; Meta mat in 2026 geen aanmeldingen. Projectie 2027: CPM en CPC op basis van 2026 en marktgemiddelden; Meta optimaliseert op aanmeldingen in plaats van klikken, daardoor een hogere CPC. Conversie Google Ads van 0,65% naar 0,9% door landingspagina's per boodschap. Aanmeldingen via merk, Direct en organisch (circa 370 per jaar in 2026) komen hier nog bij.</div>
       </div>
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
@@ -1104,8 +1129,8 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 
 <nav class="nav-deck">
   <button class="nd-pijl" id="nd-vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Analyse</button><button class="nd-tab">Oorzaken</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">Media en budget</button></div>
-  <span class="nd-tel" id="nd-tel">1 / 9</span>
+  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Analyse</button><button class="nd-tab">Oorzaken</button><button class="nd-tab">Positionering</button><button class="nd-tab">Campagnes</button><button class="nd-tab">Kalender</button><button class="nd-tab">Webapp</button><button class="nd-tab">Vernieuwingen</button><button class="nd-tab">Budget</button><button class="nd-tab">Resultaten</button></div>
+  <span class="nd-tel" id="nd-tel">1 / 10</span>
   <button class="nd-pijl" id="nd-volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </nav>
 
