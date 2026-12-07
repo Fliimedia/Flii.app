@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Club RondReizen, voorstel online marketing | Flii Media</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+html,body{margin:0;background:#f4f4f5;}
+.deck{max-width:1440px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:24px;}
+.slide{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #e4e4e7;border-radius:12px;background:#fff;}
+.slide>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;transform-origin:0 0;overflow:hidden;}
+.slide aside{display:none;}
+/* Club RondReizen design system (shadcn/ui base): tokens from project/ds/clubrondreizen/tokens.json */
+:root{--background:#ffffff;--foreground:#09090b;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--brand:#009fb2;--brand-strong:#006f7d;--accent:#f7941d;--accent-foreground:#09090b;--accent-text:#a85a00;--radius-lg:8px;--radius-xl:12px;--space-3:12px;--space-6:24px;--space-8:32px;--space-12:48px;}
+section{padding:128px;background:var(--background);font-family:'Nunito Sans',Arial,sans-serif;color:var(--foreground);display:flex;flex-direction:column;}
+section .logo{position:absolute;right:112px;top:56px;width:150px;height:110px;object-fit:contain;}
+.eyebrow{font-size:24px;font-weight:600;color:var(--muted-foreground);margin:0 0 12px;}
+h2{font-family:'Raleway',Arial,sans-serif;font-size:64px;font-weight:800;line-height:1.05;letter-spacing:-0.01em;color:var(--foreground);margin:0 0 16px;width:1360px;}
+.lead{font-size:30px;line-height:1.4;color:var(--muted-foreground);margin:0;width:1360px;}
+.lead b{color:var(--foreground);font-weight:600;}
+h3{font-family:'Raleway',Arial,sans-serif;font-size:36px;font-weight:700;line-height:1.15;color:var(--foreground);margin:0;}
+.desc{font-size:24px;line-height:1.45;color:var(--muted-foreground);margin:12px 0 20px;}
+ul{margin:0;padding:0 0 0 28px;}
+li{font-size:24px;line-height:1.45;margin:0 0 8px;color:var(--foreground);}
+p{font-size:24px;line-height:1.45;margin:0;}
+.block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:48px;}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:auto;padding-top:24px;border-top:1px solid var(--border);}
+.channels b{display:block;font-size:24px;font-weight:700;}
+.channels span{font-size:24px;line-height:1.4;color:var(--muted-foreground);}
+.timeline{position:relative;margin-top:72px;}
+.timeline .track{position:absolute;left:0;top:11px;width:1664px;height:2px;background:var(--border);}
+.stops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;}
+.dot{width:24px;height:24px;border-radius:12px;background:var(--foreground);margin-bottom:28px;}
+.dot.hot{background:var(--accent);}
+.when{font-size:24px;font-weight:600;color:var(--brand-strong);margin:0 0 8px;}
+.stop h3{margin-bottom:16px;}
+.goal{margin-top:auto;font-size:24px;color:var(--muted-foreground);padding-top:24px;border-top:1px solid var(--border);}
+.goal b{color:var(--foreground);font-weight:600;}
+section.split{flex-direction:row;gap:96px;}
+.photo{width:640px;height:824px;border-radius:var(--radius-xl);object-fit:cover;flex:none;}
+.photo.narrow{width:480px;height:736px;margin-top:88px;}
+.col{flex:1;display:flex;flex-direction:column;min-width:0;}
+.col h2{width:760px;}
+.col .lead{width:auto;}
+.items{margin-top:28px;}
+.item{padding:16px 0;border-top:1px solid var(--border);}
+.item h3{font-size:30px;margin-bottom:6px;}
+.note{margin-top:auto;font-size:24px;color:var(--muted-foreground);}
+.table{width:100%;border-collapse:collapse;margin-top:40px;}
+.table th{font-size:24px;font-weight:600;color:var(--muted-foreground);text-align:left;padding:14px 20px;background:var(--muted);}
+.table td{font-size:24px;line-height:1.4;padding:18px 20px;border-bottom:1px solid var(--border);vertical-align:top;}
+.table td.num,.table th.num{text-align:right;white-space:nowrap;}
+.table td b{font-weight:700;}
+.table tr.total td{font-weight:700;background:var(--muted);border-bottom:none;}
+.stat{font-family:'Raleway',Arial,sans-serif;font-size:120px;font-weight:800;line-height:1;color:var(--brand);margin:0 0 16px;}
+.statlabel{font-size:30px;line-height:1.35;font-weight:600;margin:0 0 12px;}
+.budget{display:flex;gap:96px;margin-top:56px;}
+.budget .left{width:520px;flex:none;}
+.budget .right{flex:1;}
+.budget .table{margin-top:0;}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;}
+.mini b{display:block;font-family:'Raleway',Arial,sans-serif;font-size:44px;font-weight:800;line-height:1.1;}
+.mini span{font-size:24px;color:var(--muted-foreground);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;}
+.grid2 .block{padding:24px 32px;}
+.grid2 .desc{margin:8px 0 14px;}
+.item h3 .tag{font-family:'Nunito Sans',Arial,sans-serif;font-size:24px;font-weight:600;color:var(--accent-text);margin-left:12px;}
+.block h3 .amt{float:right;font-family:'Nunito Sans',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--brand-strong);line-height:1.6;}
+
+</style>
+</head>
+<body>
+<main class="deck">
+<div class="slide"><section id="organisch" class="split">
+<img class="logo" src="beeld/club-rondreizen-logo.png" alt="CLUB RondReizen">
+<img class="photo" src="beeld/presentator.jpg" alt="Presentator van Club RondReizen op locatie">
+<div class="col">
+<p class="eyebrow">01 · Organische content</p>
+<h2>Content die je alleen online ziet</h2>
+<p class="lead">De uitzending verwijst naar social, social verwijst terug naar zondag 16.30.</p>
+<div class="items">
+<div class="item"><h3>Exclusieve content op social</h3><p>Wat niet in de uitzending past: route, wat het kost, achter de schermen. In de uitzending verwijzen de presentatoren ernaar, met de handle in beeld.</p></div>
+<div class="item"><h3>Landingspagina en reisgids <span class="tag">Suggestie</span></h3><p>Per bestemming een landingspagina en per aflevering een online reisgids, met de relevante partners en locaties. Elke post linkt ernaar.</p></div>
+<div class="item"><h3>Presentatoren op hun eigen kanaal</h3><p>Deel elke aflevering met @clubrondreizen en #ClubRondReizen, kijk live mee in Stories, geef een eigen tip per bestemming en label partnercontent.</p></div>
+</div>
+</div>
+<aside>Best practices presentatoren (Georgina Gülsen, Daniëlle van Poppel, Kim Hopmans): Collab-posts op Instagram, per aflevering een contentpakket met clip, caption, tags en live-moment, na de uitzending “vraag het de presentator”. Partnercontent altijd labelen volgens de Reclamecode Social Media.</aside>
+</section>
+</div>
+<div class="slide"><section id="uitzendritme">
+<img class="logo" src="beeld/club-rondreizen-logo.png" alt="CLUB RondReizen">
+<p class="eyebrow">02 · Organische content, elke week</p>
+<h2>Elke aflevering krijgt een voor, tijdens en na</h2>
+<div class="timeline">
+<div class="track"></div>
+<div class="stops">
+<div class="stop"><div class="dot"></div><p class="when">Vrijdag t/m zondag</p><h3>Voor</h3><ul><li>Teaser: één moment uit de aflevering</li><li>Zondagochtend een Story met een fragment: “Vanmiddag 16.30 op RTL 4”</li></ul></div>
+<div class="stop"><div class="dot hot"></div><p class="when">Zondag 16.30 tot 17.00</p><h3>Tijdens</h3><ul><li>Live Stories: achter de schermen bij de scène op tv</li><li>Poll of quiz: “Zou jij deze tocht maken?”</li><li>Presentatoren reageren live op comments</li></ul></div>
+<div class="stop"><div class="dot"></div><p class="when">Maandag t/m donderdag</p><h3>Na</h3><ul><li>Extra’s die niet op tv kwamen: route, tips, wat het kost</li><li>Kijkersvragen beantwoord door de presentator</li><li>Story met een fragment: “Aflevering gemist? Bekijk hem op Videoland”</li></ul></div>
+</div>
+</div>
+<p class="goal"><b>Doel per week:</b> meer kijkers naar zondag 16.30, en kijkers die na de uitzending online verder reizen.</p>
+</section>
+</div>
+<div class="slide"><section id="advertising">
+<img class="logo" src="beeld/club-rondreizen-logo.png" alt="CLUB RondReizen">
+<p class="eyebrow">03 · Advertising</p>
+<h2>Betaald bereik volgt de uitzending</h2>
+<p class="lead">Vier vormen, samen <b>€275 advertentiebudget per maand</b>. De lancering gaf ± 14.000 bereikte mensen per €100.</p>
+<div class="grid2">
+<div class="block"><h3>Post boosts <span class="amt">€100 / maand</span></h3><p class="desc">Elke week, rond zondag 16.30</p><ul><li><b>Vr t/m zo:</b> teaser boosten, “vanmiddag 16.30 op RTL 4”</li><li><b>Ma t/m wo:</b> exclusieve content boosten, met “terugkijken op Videoland”</li></ul></div>
+<div class="block"><h3>Conversiecampagnes <span class="amt">€40 / maand</span></h3><p class="desc">Van kijker naar bezoeker</p><ul><li>Doel: bezoek aan de online reisgids en aanmeldingen voor nieuwsbrief of partneractie</li><li>Sturen op klikken en aanmeldingen, met de Meta-pixel op clubrondreizen.nl</li></ul></div>
+<div class="block"><h3>Themacampagnes <span class="amt">€100 / maand</span></h3><p class="desc">4 per jaar, €300 per campagne</p><ul><li>Op de bestemmingen uit de serie, start met die aflevering, 4 weken</li><li>Landingspagina, reisgids en partner van die reis staan centraal</li></ul></div>
+<div class="block"><h3>Remarketing met acties <span class="amt">€35 / maand</span></h3><p class="desc">Wie al keek, krijgt een aanbod</p><ul><li>Doelgroep: wie 50%+ van een clip zag of op een post reageerde</li><li>Acties: winactie, partnerkorting of de reisgids van die bestemming</li></ul></div>
+</div>
+<aside>± 14.000 per €100 komt uit de lancering van 27 t/m 29 november 2026: €149,18 voor 20.797 bereikte mensen (opgeteld over Facebook en Instagram). Kanaalverdeling en bedragen staan op de budgetslide.</aside>
+</section>
+</div>
+<div class="slide"><section id="partnerpakket" class="split">
+<img class="logo" src="beeld/club-rondreizen-logo.png" alt="CLUB RondReizen">
+<div class="col">
+<p class="eyebrow">04 · Partners</p>
+<h2>Standaard partnerpakket</h2>
+<p class="lead">Plaatsingen en bereik per partner, per aflevering</p>
+<table class="table">
+<tr><th>Plaatsing</th><th>Wat de partner krijgt</th><th class="num">Bereik</th></tr>
+<tr><td><b>TV</b></td><td>Vermelding of item in de aflevering, zondag 16.30 op RTL 4 en daarna op Videoland</td><td class="num">[__] kijkers</td></tr>
+<tr><td><b>Reisgids</b></td><td>Partnerblok in de online reisgids van die bestemming</td><td class="num">[__] bezoekers</td></tr>
+<tr><td><b>Social</b></td><td>2 posts op Facebook, Instagram, YouTube en TikTok, plus Stories van de presentatoren</td><td class="num">± 500–1.200 per post</td></tr>
+<tr><td><b>Boost</b></td><td>€250 boost van de partnerposts, plus remarketing met de partneractie</td><td class="num">± 35.000</td></tr>
+<tr class="total"><td>Totaal</td><td>Met rapportage na afloop</td><td class="num">[__] contacten</td></tr>
+</table>
+</div>
+<img class="photo narrow" src="beeld/cruise.jpg" alt="Cruiseschip langs de kust">
+<aside>Bereik social: organisch bereik op Instagram bij de lancering, 542 tot 1.218 per post (Metricool). Boost: ± 139 bereikte mensen per euro bij de lancering, dus €250 is ± 35.000. TV-kijkers (SKO) en reisgidsbezoek nog invullen.</aside>
+</section>
+</div>
+<div class="slide"><section id="budgetoverzicht">
+<img class="logo" src="beeld/club-rondreizen-logo.png" alt="CLUB RondReizen">
+<p class="eyebrow">05 · Budget</p>
+<h2>Budgetoverzicht</h2>
+<div class="budget">
+<div class="left">
+<p class="stat">€275</p>
+<p class="statlabel">advertentiebudget per maand</p>
+<p class="desc">Van €500 per maand in totaal, waarvan €225 overig.</p>
+</div>
+<div class="right">
+<table class="table">
+<tr><th>Onderdeel</th><th class="num">Per maand</th><th class="num">Per jaar</th></tr>
+<tr><td><b>Post boosts</b></td><td class="num">€100</td><td class="num">€1.200</td></tr>
+<tr><td><b>Conversiecampagnes</b></td><td class="num">€40</td><td class="num">€480</td></tr>
+<tr><td><b>Remarketing met acties</b></td><td class="num">€35</td><td class="num">€420</td></tr>
+<tr><td><b>Themacampagnes</b>, €300 per campagne</td><td class="num">€100</td><td class="num">€1.200</td></tr>
+<tr class="total"><td>Totaal advertentiebudget</td><td class="num">€275</td><td class="num">€3.300</td></tr>
+</table>
+<div class="mini">
+<div><b>40%</b><span>Facebook · €110</span></div>
+<div><b>25%</b><span>Instagram · €68,75</span></div>
+<div><b>20%</b><span>YouTube · €55</span></div>
+<div><b>15%</b><span>TikTok · €41,25</span></div>
+</div>
+</div>
+</div>
+<aside>Themacampagnes: €100 per maand opzij, dus €300 per campagne van 4 weken, één per kwartaal.</aside>
+</section>
+</div>
+</main>
+<script>
+function fit(){document.querySelectorAll('.slide').forEach(function(w){var s=w.firstElementChild;s.style.transform='scale('+(w.clientWidth/1920)+')';});}
+window.addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
