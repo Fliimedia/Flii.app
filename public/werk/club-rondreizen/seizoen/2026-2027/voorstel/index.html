@@ -25,6 +25,9 @@ h1,.cv-titel h1,.pkaart h3,.kpi .v,.cv-kern .kv{font-family:Raleway,Inter,sans-s
 .balk .b{background:#009FB2;}
 .balk .c{background:#99D9E0;color:var(--ink);}
 .tag-s{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#A85A00;background:#FEF1E2;border-radius:100px;padding:3px 9px;margin-left:6px;vertical-align:3px;}
+.punten{flex:none;}
+.cv-merk .lg-sanne{height:40px;width:auto;}
+.kpi.k5 .v{font-size:26px;}
 .doel{background:var(--wash);border-radius:11px;padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.6;}
 .doel b{color:var(--ink);}
 .uit{font-size:11.5px;line-height:1.6;color:var(--muted);}
@@ -39,7 +42,7 @@ h1,.cv-titel h1,.pkaart h3,.kpi .v,.cv-kern .kv{font-family:Raleway,Inter,sans-s
     <div class="page cover">
       <div class="topbar"></div>
       <div class="cv-top">
-        <div class="cv-merk"><img class="lg-crr" src="beeld/club-rondreizen-logo.png" alt="Club RondReizen"><span class="times">&times;</span><img class="lg-fm" src="/assets/doc/fm-logo.png" alt="Flii Media"></div>
+        <div class="cv-merk"><img class="lg-crr" src="beeld/club-rondreizen-logo.png" alt="Club RondReizen"><span class="times">&times;</span><img class="lg-sanne" src="beeld/sanne-logo.png" alt="Sanne"><span class="times">&times;</span><img class="lg-fm" src="/assets/doc/fm-logo.png" alt="Flii Media"></div>
         <div class="cv-uitgifte">Versie 1.0 &middot; december 2026</div>
       </div>
       <div class="cv-soort"><span class="k">Voorstel</span><span class="nr">Online marketing seizoen 2026&ndash;2027</span></div>
@@ -136,25 +139,27 @@ h1,.cv-titel h1,.pkaart h3,.kpi .v,.cv-kern .kv{font-family:Raleway,Inter,sans-s
   <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
-      <div class="head"><img class="crr-logo" src="beeld/club-rondreizen-logo.png" alt="Club RondReizen"><div class="kicker">05 &middot; Budget</div>
-        <h1>Budgetoverzicht</h1>
-        <p class="intro">&euro;500 per maand in totaal, waarvan &euro;275 advertentiebudget en &euro;225 overig.</p>
+      <div class="head"><img class="crr-logo" src="beeld/club-rondreizen-logo.png" alt="Club RondReizen"><div class="kicker">05 &middot; Budget &amp; KPI&rsquo;s</div>
+        <h1>Budget &amp; KPI&rsquo;s</h1>
+        <p class="intro">&euro;275 advertentiebudget per maand, met het verwachte resultaat per kanaal.</p>
       </div>
       <div class="body">
         <div class="cols">
-          <div class="kpi accent" style="flex:0 0 300px"><div class="l">Advertentiebudget</div><div class="v">&euro;275<small>/ maand</small></div><div class="s">&euro;3.300 per jaar</div></div>
-          <div class="tabelwrap" style="flex:1"><table class="tbl">
-            <tr><th>Onderdeel</th><th style="text-align:right">Per maand</th><th style="text-align:right">Per jaar</th></tr>
-            <tr><td class="strong">Post boosts</td><td class="r">&euro;100</td><td class="r">&euro;1.200</td></tr>
-            <tr><td class="strong">Conversiecampagnes</td><td class="r">&euro;40</td><td class="r">&euro;480</td></tr>
-            <tr><td class="strong">Remarketing met acties</td><td class="r">&euro;35</td><td class="r">&euro;420</td></tr>
-            <tr><td class="strong">Themacampagnes<em>&euro;300 per campagne</em></td><td class="r">&euro;100</td><td class="r">&euro;1.200</td></tr>
-            <tr><td class="strong">Totaal advertentiebudget</td><td class="r"><b>&euro;275</b></td><td class="r"><b>&euro;3.300</b></td></tr>
-          </table></div>
+          <div class="kpi k5"><div class="l">Post boosts</div><div class="v">&euro;100</div><div class="s">&euro;1.200 per jaar</div></div>
+          <div class="kpi k5"><div class="l">Conversiecampagnes</div><div class="v">&euro;40</div><div class="s">&euro;480 per jaar</div></div>
+          <div class="kpi k5"><div class="l">Themacampagnes</div><div class="v">&euro;100</div><div class="s">&euro;1.200 per jaar</div></div>
+          <div class="kpi k5"><div class="l">Remarketing</div><div class="v">&euro;35</div><div class="s">&euro;420 per jaar</div></div>
+          <div class="kpi k5 accent"><div class="l">Totaal per maand</div><div class="v">&euro;275</div><div class="s">&euro;3.300 per jaar</div></div>
         </div>
-        <div class="verdeelblok"><div class="eyebrow">Verdeling per kanaal</div>
-          <div class="balk"><span style="flex:40">Facebook 40% &middot; &euro;110</span><span class="b" style="flex:25">Instagram 25% &middot; &euro;68,75</span><span class="c" style="flex:20">YouTube 20% &middot; &euro;55</span><span class="c" style="flex:15;background:#E6F6F8;color:var(--ink)">TikTok 15% &middot; &euro;41,25</span></div>
-        </div>
+        <div class="tabelwrap"><table class="tbl">
+          <tr><th>Kanaal</th><th style="text-align:right">Budget p/m</th><th style="text-align:right">CPM</th><th style="text-align:right">Bereik p/m</th><th style="text-align:right">CPC</th><th style="text-align:right">Bezoekers p/m</th><th style="text-align:right">Kosten per 1.000 bereikt</th></tr>
+          <tr><td class="strong">Facebook</td><td class="r">&euro;110,00</td><td class="r">&euro;6,00</td><td class="r">7.833</td><td class="r">&euro;0,58</td><td class="r">28</td><td class="r">&euro;12,00</td></tr>
+<tr><td class="strong">Instagram</td><td class="r">&euro;68,75</td><td class="r">&euro;8,00</td><td class="r">3.672</td><td class="r">&euro;0,70</td><td class="r">14</td><td class="r">&euro;16,00</td></tr>
+<tr><td class="strong">YouTube</td><td class="r">&euro;55,00</td><td class="r">&euro;7,00</td><td class="r">3.357</td><td class="r">&euro;0,50</td><td class="r">16</td><td class="r">&euro;14,00</td></tr>
+<tr><td class="strong">TikTok</td><td class="r">&euro;41,25</td><td class="r">&euro;5,00</td><td class="r">3.525</td><td class="r">&euro;0,50</td><td class="r">12</td><td class="r">&euro;10,00</td></tr>
+<tr><td class="strong">Totaal</td><td class="r"><b>&euro;275</b></td><td class="r"></td><td class="r"><b>&plusmn; 18.387</b></td><td class="r"></td><td class="r"><b>&plusmn; 70</b></td><td class="r"><b>&euro;12,78</b></td></tr>
+        </table></div>
+        <p class="klein">Benchmarks Nederland 2026 per kanaal. Bereik op basis van &euro;235 voor boosts, thema en remarketing bij gemiddeld 2 vertoningen per persoon; bezoekers op basis van &euro;40 conversiecampagnes. Ter vergelijking: de lancering kostte &euro;6,55 per 1.000 vertoningen op Facebook en Instagram.</p>
       </div>
       <div class="foot"><span class="fine">Flii Media &times; Club RondReizen &middot; vertrouwelijk</span></div>
     </div>
@@ -163,7 +168,7 @@ h1,.cv-titel h1,.pkaart h3,.kpi .v,.cv-kern .kv{font-family:Raleway,Inter,sans-s
 
 <nav class="nav-deck">
   <button class="nd-pijl" id="nd-vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Organische content</button><button class="nd-tab">Elke week</button><button class="nd-tab">Advertising</button><button class="nd-tab">Partnerpakket</button><button class="nd-tab">Budget</button></div>
+  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Organische content</button><button class="nd-tab">Elke week</button><button class="nd-tab">Advertising</button><button class="nd-tab">Partnerpakket</button><button class="nd-tab">Budget &amp; KPI&rsquo;s</button></div>
   <span class="nd-tel" id="nd-tel">1 / 6</span>
   <button class="nd-pijl" id="nd-volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </nav>
