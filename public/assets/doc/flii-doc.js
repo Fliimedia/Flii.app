@@ -46,8 +46,9 @@
 /* Slides schalen op de helft van de beschikbare ruimte. */
 (function () {
   function fit() {
-    var w = document.documentElement.clientWidth;
-    var h = document.documentElement.clientHeight - 128;
+    var zij = (window.innerWidth >= 900 && document.querySelector('.nav-deck .nd-tab')) ? 232 : 0;
+    var w = document.documentElement.clientWidth - zij;
+    var h = document.documentElement.clientHeight - (zij ? 48 : 128);
     /* Passend maken volstaat: de hoogte begrenst al tot ruim onder ware grootte. */
     var s = Math.min((w - 28) / 1240, h / 877);
     document.documentElement.style.setProperty('--scale', Math.min(1, Math.max(0.22, s)));
