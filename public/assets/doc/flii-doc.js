@@ -55,3 +55,25 @@
   }
   fit(); window.addEventListener('resize', fit);
 })();
+/* Menu per categorie: secties (1., 2., Bijlage) klappen uit rond de actieve slide. */
+(function () {
+  var box = document.querySelector('.nd-tabs');
+  if (!box || box.querySelector('.nd-grp')) return;
+  var sub = null;
+  [].slice.call(box.querySelectorAll('.nd-tab')).forEach(function (t) {
+    var txt = t.textContent.trim();
+    if (/^\d+\.\s/.test(txt) || /^Bijlage$/i.test(txt)) {
+      var g = document.createElement('div'); g.className = 'nd-grp';
+      sub = document.createElement('div'); sub.className = 'nd-sub';
+      box.insertBefore(g, t); g.appendChild(t); g.appendChild(sub);
+      t.classList.add('nd-kop');
+    } else if (sub) { sub.appendChild(t); }
+  });
+  function sync() {
+    [].forEach.call(box.querySelectorAll('.nd-grp'), function (g) {
+      g.classList.toggle('open', !!g.querySelector('.nd-tab.actief'));
+    });
+  }
+  new MutationObserver(sync).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();

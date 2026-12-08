@@ -528,6 +528,17 @@ ol.wol{list-style:none;counter-reset:w;}.wak ol.wol li{counter-increment:w;paddi
   .nd-tel{grid-column:2;grid-row:2;text-align:center;min-width:0;}
   #nd-volgende{grid-column:3;grid-row:2;}
 }
+/* ── Menu per categorie ── */
+.nd-grp,.nd-sub{display:contents;}
+@media (min-width:900px){
+  .nd-grp{display:flex;flex-direction:column;gap:3px;flex:none;}
+  .nd-sub{display:none;flex-direction:column;gap:3px;padding-left:12px;}
+  .nd-grp.open>.nd-sub{display:flex;}
+  .nd-tab.nd-kop{font-weight:800;position:relative;padding-right:26px;}
+  .nd-tab.nd-kop::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.6;}
+  .nd-grp.open>.nd-tab.nd-kop::after{transform:translateY(-30%) rotate(-135deg);}
+}
 </style>
 <style>
 :root{--pink:#042F79;--pink-2:#2F5BA8;--pink-3:#9DB1D3;--wash-pink:#E8EEF7;--wash:#F4F6FA;--zo:#042F79;--zo-d:#021A45;--zo-o:#F1A93B;--zo-ol:#FDF3E2;}
@@ -1481,6 +1492,28 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
   fit(); window.addEventListener('resize', fit);
 })();
 
+/* Menu per categorie: secties (1., 2., Bijlage) klappen uit rond de actieve slide. */
+(function () {
+  var box = document.querySelector('.nd-tabs');
+  if (!box || box.querySelector('.nd-grp')) return;
+  var sub = null;
+  [].slice.call(box.querySelectorAll('.nd-tab')).forEach(function (t) {
+    var txt = t.textContent.trim();
+    if (/^\d+\.\s/.test(txt) || /^Bijlage$/i.test(txt)) {
+      var g = document.createElement('div'); g.className = 'nd-grp';
+      sub = document.createElement('div'); sub.className = 'nd-sub';
+      box.insertBefore(g, t); g.appendChild(t); g.appendChild(sub);
+      t.classList.add('nd-kop');
+    } else if (sub) { sub.appendChild(t); }
+  });
+  function sync() {
+    [].forEach.call(box.querySelectorAll('.nd-grp'), function (g) {
+      g.classList.toggle('open', !!g.querySelector('.nd-tab.actief'));
+    });
+  }
+  new MutationObserver(sync).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
 </script>
 </body>
 </html>
