@@ -979,6 +979,8 @@ b.bic .ic{width:16px;height:16px;color:#E08E14;}
 .body table.bt.ivm td:first-child small{display:inline;margin-left:6px;}
 .body table.bt.ivm td{padding-top:18px!important;padding-bottom:18px!important;}
 .kr{min-height:68px!important;}
+.jp-ond.cat span{cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.jp-ond.cat span:hover{transform:translateX(4px);box-shadow:0 6px 18px rgba(0,0,0,.18);}
 </style>
 <style>
 :root{--pink:#042F79;--pink-2:#2F5BA8;--pink-3:#9DB1D3;--wash-pink:#E8EEF7;--wash:#F4F6FA;--zo:#042F79;--zo-d:#021A45;--zo-o:#F1A93B;--zo-ol:#FDF3E2;}
@@ -1930,5 +1932,9 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
   sync();
 })();
 </script>
+<script>(function(){var c=document.querySelector('.jp-ond.cat');if(!c)return;
+[].forEach.call(c.querySelectorAll('span'),function(s){var t=s.textContent.replace(/^[0-9+]+/,'').trim();s.setAttribute('role','button');s.tabIndex=0;
+function go(){var b=[].find.call(document.querySelectorAll('button.nd-tab'),function(x){return x.textContent.replace(/^[0-9]+\.\s*/,'').trim()===t;});if(b)b.click();}
+s.addEventListener('click',go);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});})();</script>
 </body>
 </html>
