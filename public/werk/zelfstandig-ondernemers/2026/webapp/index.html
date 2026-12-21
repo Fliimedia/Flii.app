@@ -1787,6 +1787,14 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .dm-l span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#F1A93B;}
 .dm-l b{font-size:14px;font-weight:600;word-break:break-all;}
 .dm-l .kpl-btn{margin-top:10px;align-self:flex-start;}
+/* Cover met apparaten */
+.cv-dev{position:absolute;left:340px;bottom:0;width:414px;height:640px;z-index:1;}
+.page.cover.zo .cv-alleen{align-items:flex-start!important;padding-top:34px;}
+.cv-br{position:absolute;left:-40px;top:200px;width:420px;margin:0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(2,26,69,.5);}
+.cv-br img{display:block;width:100%;height:auto;}
+.cv-tel{position:absolute;right:4px;bottom:30px;width:196px;margin:0;padding:9px;background:#0B1B3D;border-radius:34px;box-shadow:0 36px 70px -26px rgba(2,26,69,.65);}
+.cv-tel::before{content:"";position:absolute;left:50%;top:15px;width:58px;height:15px;transform:translateX(-50%);background:#0B1B3D;border-radius:99px;z-index:2;}
+.cv-tel img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover;object-position:top;border-radius:26px;}
 /* AI-integraties */
 .ai{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:100%;margin-top:4px;}
 .ai-k{background:var(--wash);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;}
@@ -1859,7 +1867,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
         <div class="cv-merk"><img class="lg-zo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"></div>
         <div class="cv-rechts"><span class="cv-uitgifte">December 2026</span><img class="lg-fck" src="../jaarplan-2027/beeld/fc-klap.png" alt="FC Klap"></div>
       </div>
-      <div class="cv-alleen"><h1>Nieuwe<br>webapp</h1></div><span class="cv-cirkel"></span><img class="cv-cut" src="../jaarplan-2027/beeld/cover-cutout.png" alt="Zelfstandig ondernemer">
+      <div class="cv-alleen"><h1>Nieuwe<br>webapp</h1></div><span class="cv-cirkel"></span><div class="cv-dev" aria-hidden="true"><figure class="cv-br"><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app</span></div><img src="beeld/demo-home.jpg" alt=""></figure><figure class="cv-tel"><img src="beeld/demo-mob-mijn.jpg" alt=""></figure></div>
     </div>
   </section>
 
