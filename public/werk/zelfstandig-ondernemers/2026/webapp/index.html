@@ -1770,6 +1770,37 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .bh-rv span:nth-child(2){margin-left:auto;color:var(--zo);font-weight:600;}
 .bh-rv b{font-family:Montserrat,Inter,sans-serif;font-weight:900;color:var(--zo);font-size:16px;}
 </style>
+<style>
+/* Demo-slides: schermafbeelding in een browserkader, met een tweede scherm schuin eroverheen. */
+.dm{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:26px;height:100%;margin-top:4px;}
+.dm-beeld{position:relative;padding:0 0 70px 0;}
+.dm-f{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 22px 50px -26px rgba(2,26,69,.45);}
+.dm-f img{display:block;width:100%;height:auto;}
+.dm-bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:#F6F1EA;border-bottom:1px solid var(--line);}
+.dm-bar i{width:7px;height:7px;border-radius:50%;background:#D9D2C7;}
+.dm-bar span{margin-left:10px;font-size:9.5px;color:var(--muted);background:#fff;border-radius:5px;padding:2px 8px;}
+.dm-f.dm-2{position:absolute;right:-8px;bottom:0;width:56%;box-shadow:0 26px 60px -22px rgba(2,26,69,.55);}
+.dm-f.dm-2.dm-smal{width:46%;}
+.dm-t{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:4px 0 6px;}
+.dm-t .jl li{font-size:14.5px;padding-top:9px!important;padding-bottom:9px!important;}
+.dm-l{background:var(--zo);border-radius:14px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:4px;}
+.dm-l span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#F1A93B;}
+.dm-l b{font-size:14px;font-weight:600;word-break:break-all;}
+.dm-l .kpl-btn{margin-top:10px;align-self:flex-start;}
+/* Needs-tabellen */
+.body table.bt.ivt.ndt{margin-top:4px;}
+.body table.bt.ivt.ndt td,.body table.bt.ivt.ndt th{text-align:left!important;font-size:14px!important;padding:14px 16px!important;line-height:1.4;vertical-align:middle;}
+.body table.bt.ivt.ndt th{font-size:9.5px!important;}
+.body table.bt.ivt.ndt td:first-child{width:190px;font-weight:700;color:var(--zo);}
+.body table.bt.ivt.nds td{padding:10px 16px!important;font-size:13.5px!important;}
+.body table.bt.ivt.nds td:last-child,.body table.bt.ivt.nds th:last-child{width:110px;text-align:center!important;}
+.nd{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:4px 10px;white-space:nowrap;}
+.nd-n{background:#FFF1DC;color:#B4620A;}
+.nd-d{background:#EAF0FA;color:#2F5BA8;}
+.nd-j{background:#E6F4EA;color:#1E7B3A;}
+.nd-k{background:#F1F1F3;color:#5A6068;}
+.page.tussen .ts-in h1 br{display:block;}
+</style>
 </head>
 <body>
 
@@ -1778,7 +1809,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
     <div class="page cover zo">
       <div class="zo-paneel">
         <img class="fm-wit" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media"><div class="ai-zin">Voorstel groeioptie<br><span>bij het jaarplan 2027</span></div>
-        <div class="jp-ond cat"><span><i>1</i>Waarom</span> <span><i>2</i>Wat we bouwen</span> <span><i>3</i>Koppelingen</span> <span><i>4</i>Planning</span> <span><i>5</i>Beheer &amp; onderhoud</span> <span><i>6</i>Investering</span></div>
+        <div class="jp-ond cat"><span><i>1</i>Beslispunten</span> <span><i>2</i>Waar we staan</span> <span><i>3</i>De demo</span> <span><i>4</i>Needs</span> <span><i>5</i>Planning &amp; investering</span> <span><i>6</i>Bijlage</span></div>
       </div>
       <div class="topbar"></div>
       <div class="cv-top">
@@ -1793,75 +1824,23 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
     <div class="page">
       <div class="topbar"></div>
       <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Waarom een nieuwe webapp</h1>
-        <p class="intro">Met een eigen webapp voeren we elke verbetering in dagen door in plaats van weken, en voor een fractie van de kosten.</p>
+        <h1>Te bespreken</h1>
+        <p class="intro">Drie onderwerpen om samen te bespreken.</p>
       </div>
-      <div class="body"><div class="wa2"><div class="wak"><div class="wim"><img src="../jaarplan-2027/beeld/zo-home.jpg" alt="Homepage Zelfstandig Ondernemers"><span>zelfstandigondernemers.nl</span></div><h4 class="hic"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span>Beperkingen huidige website</span></h4><div class="wsub">Gebruik</div><ol class="jl wol"><li><b>Verouderd:</b> geen AI- of agentic verbetering mogelijk, geen klantdatamodellering en alleen rechten om sommige content handmatig te bewerken</li><li><b>Versnipperde systemen:</b> mail, content en klantgegevens staan in aparte systemen</li><li><b>Onveilig:</b> draait op een PHP-framework</li><li><b>Incorrecte metingen:</b> de website meet conversiedata incompleet en deelt deze gebrekkig met advertentieplatformen. IDF heeft bevestigd dat dit probleem niet kan worden opgelost.</li></ol><div class="wsub">Kosten</div><ul class="jl"><li><b>Hoge kosten:</b> elke wijziging betaald via het websitebureau</li></ul></div><div class="wak nw"><div class="wim"><img src="../jaarplan-2027/beeld/insify-home.jpg" alt="Homepage Insify"><span>insify.nl</span></div><h4 class="hic"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span>Voordelen nieuwe webapp</span></h4><div class="wsub">Gebruik</div><ul class="jl"><li><b>E&eacute;n ge&iuml;ntegreerd platform</b> (incl. klantportaal en e-mailsysteem) waarin je zelf wijzigingen uitvoert en alle data beheert</li><li><b>Tracking:</b> server-side tracking zorgt voor correcte conversiemetingen</li><li><b>Schaalbaar:</b> voeg niet &eacute;&eacute;n pagina toe, maar honderd tegelijk</li><li>Agentic website-optimalisatie</li><li><b>Veilig:</b> gebruik van Node.js-framework</li></ul><div class="wsub">Kosten</div><ul class="jl"><li>Geen wachttijd en wijzigingskosten</li></ul></div></div><div class="wnu2"><span class="wn-l">Waarom nu?</span><svg class="wn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Klaar voor agentic AI, net als veel concurrenten al gedaan hebben</b><p>Als oplossing voor de gedaalde conversie: +15% conversie, herstel van de terugloop, goed voor +120 aanmeldingen per jaar.</p></div><div class="wn-m"><b>+120</b><span>aanmeldingen per jaar</span></div></div><div class="msb msb5 msbn"><div class="kdm"><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Klantdatamodellering</b>Met klantdata brengen we exitsignalen in kaart en doen we deelnemers gepersonaliseerde aanbiedingen, zodat ze langer lid blijven. Elke maand langer lid levert &euro;20,66 op.</div><div><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Doorlooptijd</b>ontwerp en bouw januari tot en met april, live in mei</div><div><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Verwachte resultaten</b>Naast talloze praktische voordelen verwachten we een herstel van de conversieratio (+15% terug naar 1,2%) met 120 aanmeldingen per jaar.</div><div class="msp"><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg>Prijskaartje <em class="ind">indicatief</em></b>&euro;18.500 eenmalig, plus &euro;450 per maand voor beheer<div class="mkp"><b>+120</b> aanmeldingen per jaar &middot; terugverdiend <b>&plusmn;10&nbsp;mnd</b> na livegang</div></div></div></div>
+      <div class="body "><div class="tbw"><div class="tbk" data-tab="Keuzes vooraf" role="button" tabindex="0"><span class="tbn">1</span><span class="tbi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>Keuzes vooraf</b><p>Welke keuzes leggen we vast voordat de bouw begint?</p><span class="tbg">Bekijk<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="tbk" data-tab="Needs: data" role="button" tabindex="0"><span class="tbn">2</span><span class="tbi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 15h.01"/></svg></span><b>Needs</b><p>Welke data hebben we nodig, en tot welke systemen hebben we nog toegang nodig?</p><span class="tbg">Bekijk<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="tbk" data-tab="Investering" role="button" tabindex="0"><span class="tbn">3</span><span class="tbi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span><b>Planning en investering</b><p>Wanneer gaat de webapp live en wat kost hij?</p><span class="tbg">Bekijk<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
   </section>
+
   <section class="sheet">
-    <div class="page">
+    <div class="page tussen">
       <div class="topbar"></div>
-      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Wat we bouwen: website</h1>
-        <p class="intro">De voorkant van het platform: informeren, samenstellen en aanmelden in &eacute;&eacute;n keer.</p>
-      </div>
-      <div class="body "><div class="wvg wvg3"><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><b>Website en aanmeldstraat</b><p>Nieuwe site op een Node.js-framework, met iDEAL voor het inschrijfgeld, machtiging en kortingscode of tipgever</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span><b>Keuzegids</b><p>Een AI-gids die in een paar vragen het vangnet toont dat past; uitleg, geen advies</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><b>Rekentool</b><p>Je vangnet samenstellen: direct zien wat je inlegt en krijgt, inclusief inschrijfgeld, en de berekening per e-mail bewaren</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><b>Chatbot Zo&euml;</b><p>De chatbot helpt bij de aanvraag en in Mijn ZO, op basis van de kennisbank en het reglement</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>Branche- en beroepspagina&rsquo;s</b><p>Een eigen pagina per branche en beroep, met de vragen en voorbeelden van die doelgroep</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><b>E&eacute;n bedragentabel</b><p>Alle bedragen op &eacute;&eacute;n plek, zodat ze overal op de site en in Mijn ZO gelijk zijn</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><b>Content via AI-assistent</b><p>Geen apart CMS: ZO past pagina&rsquo;s en contentblokken aan via de eigen AI-assistent, met voorbeeld en akkoord</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><b>Meten met toestemming</b><p>Server-side tracking via de conversie-API&rsquo;s en een cookiemelding die pixels pas na toestemming laadt</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><b>Testen en optimaliseren</b><p>A/B-testen in de aanmeldstraat en agentic website-optimalisatie</p></div></div></div>
-      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+      <div class="ts-in"><span class="ts-nr">01</span><h1>Beslispunten</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
     </div>
   </section>
-  <section class="sheet">
-    <div class="page">
-      <div class="topbar"></div>
-      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Wat we bouwen: Mijn ZO</h1>
-        <p class="intro">Alles wat deelnemers nu in het ondernemersportaal doen, plus een beheeromgeving voor het ZO-team.</p>
-      </div>
-      <div class="body "><div class="wvg wvg3"><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><b>Inloggen en beveiliging</b><p>Wachtwoorden alleen versleuteld opgeslagen; tweestapsverificatie met authenticator-app of Yubikey, zoals nu</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><b>Mijn vangnet</b><p>Producten en inleg wijzigen, overstappen naar de ZO-producten en deelname stopzetten</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><b>Ziek- en betermelden</b><p>Melden, aanvullen en afronden met status; gezondheidsgegevens apart en versleuteld opgeslagen</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></span><b>Spaarpot en pensioen</b><p>Saldo en verloop, saldo opnemen en de koppeling met de pensioenrekening bij Brand New Day</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span><b>Betalingen</b><p>Incasso&rsquo;s via Mollie, openstaande betalingen direct voldoen, facturen en jaaroverzicht downloaden</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><b>Berichten en meldingen</b><p>Berichten met ZO, nieuws en pushmeldingen; Mijn ZO is te installeren als app</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span><b>Crowdsurance via Knab</b><p>Deelnemers via Knab in hetzelfde platform, met hun eigen product en weergave</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><b>CRM en klantdatamodel</b><p>Instroom, uitstroom en klantwaarde in kaart; exitsignalen en gepersonaliseerde aanbiedingen</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><b>Beheeromgeving ZO-team</b><p>Deelnemers, ziekmeldingen, uitbetalingen en exports, met rollen en rechten per medewerker</p></div></div></div>
-      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
-    </div>
-  </section>
-  <section class="sheet">
-    <div class="page">
-      <div class="topbar"></div>
-      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Bedragen en regels</h1>
-        <p class="intro">Overgenomen uit de huidige vangnet-samensteller op zelfstandigondernemers.nl. In het nieuwe platform staan ze in &eacute;&eacute;n bedragentabel.</p>
-      </div>
-      <div class="body "><div class="bdg"><table class="bt ivt bdt"><thead><tr><th>Inleg per maand</th><th>&euro;75</th><th>&euro;150</th><th>&euro;225</th><th>&euro;350</th></tr></thead><tbody>
-<tr><td>AOV-deel<small>inclusief administratiekosten</small></td><td>&euro;45</td><td>&euro;65</td><td>&euro;85</td><td>&euro;105</td></tr>
-<tr><td>Netto inkomen bij ziekte<small>per maand, 2 jaar</small></td><td>&euro;1.000</td><td>&euro;2.000</td><td>&euro;3.000</td><td>&euro;4.000</td></tr>
-<tr><td>Ongevallenverzekering</td><td>&euro;10</td><td>&euro;20</td><td>&euro;20</td><td>&euro;20</td></tr>
-<tr><td>Uitkering bij ongeval<small>50% bij overlijden</small></td><td>&euro;100.000</td><td>&euro;200.000</td><td>&euro;200.000</td><td>&euro;200.000</td></tr>
-<tr><td>Pensioen</td><td>&euro;0</td><td>&euro;35</td><td>&euro;60</td><td>&euro;115</td></tr>
-<tr><td>Sparen<small>buffer in je spaarpot</small></td><td>&euro;20</td><td>&euro;30</td><td>&euro;60</td><td>&euro;110</td></tr>
-</tbody></table><div class="bdr"><h4>Regels in de samensteller en aanvraag</h4><ul class="jl"><li>Standaardverdeling per inleg; binnen de inleg is het AOV-deel te kiezen van &euro;45 tot &euro;125 (tot &euro;5.000 netto per maand)</li><li>Ongevallenverzekering &euro;0, &euro;10 of &euro;20; pensioen in stappen van &euro;5; sparen minimaal &euro;25 (&euro;10 bij een inleg van &euro;75)</li><li>Eenmalige inschrijfkosten &euro;125 excl. btw (&euro;151,25 incl.), lager met een kortingscode of via een tipgever</li><li>Schenkingsduur 2 jaar per ziektebeeld; geen schenking bij een ziektebeeld van v&oacute;&oacute;r de start</li><li>Netto inkomen bij ziekte is een indicatie en hangt af van het actuele ziektepercentage</li><li>Incasso door Stichting Beheer Derdengelden Voorzieningenvangnet, vanaf eind van de maand v&oacute;&oacute;r de startdatum; per maand opzegbaar</li></ul></div></div></div>
-      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
-    </div>
-  </section>
-  <section class="sheet">
-    <div class="page">
-      <div class="topbar"></div>
-      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Koppelingen</h1>
-        <p class="intro">Per partij wat het platform koppelt en welke toegang nodig is, op basis van een scan van de huidige website en het ondernemersportaal.</p>
-      </div>
-      <div class="body "><div class="kpg"><table class="bt ivt kpt"><thead><tr><th>Partners en diensten</th><th>Koppeling</th><th>Benodigde toegang</th></tr></thead><tbody><tr><td>Mollie</td><td>Betaalprovider: iDEAL voor het inschrijfgeld, maandelijkse incasso&rsquo;s en openstaande betalingen</td><td>Mollie-account met API-sleutels en webhooks; lopende machtigingen overzetten</td></tr><tr><td>Knab</td><td>Crowdsurance-deelnemers in hetzelfde platform</td><td>Afspraken en gegevensuitwisseling met Knab, technisch contactpersoon</td></tr><tr><td>Insify</td><td>Aanvullende AOV; ziekmelden ook bij Insify</td><td>Partnerafspraak en eventuele doorgifte van aanvragen</td></tr><tr><td>ALICIA</td><td>Blijvende AOV tot 67: interesse in de aanvraag</td><td>Hoe aanvragen nu worden doorgegeven (e-mail of API), contactpersoon</td></tr><tr><td>Brand New Day</td><td>Pensioenrekening; maandelijkse overboeking door de stichting</td><td>Koppelproces en rekeninggegevens, eventuele API</td></tr><tr><td>Chatbot Zo&euml;</td><td>Bestaande AI-chatbot op het ondernemersportaal</td><td>Broncode, instructies, kennisbronnen en het account van het taalmodel</td></tr><tr><td>Hostinger</td><td>Nieuwe e-mailserver: mailboxen en transactiemail</td><td>Hostinger-account en DNS-records (MX, SPF, DKIM, DMARC)</td></tr><tr><td>Tracking</td><td>Google Tag Manager, GA4 en de advertentieplatformen</td><td>Beheerrechten; Flii heeft deze al</td></tr></tbody></table><table class="bt ivt kpt"><thead><tr><th>Overzetten en uitfaseren</th><th>Koppeling</th><th>Benodigde toegang</th></tr></thead><tbody><tr><td>Ondernemersportaal</td><td>mijnondernemersvangnet.nl: deelnemers, producten, saldi, ziekmeldingen, berichten</td><td>Klantdata-export door Flii, met versleutelde wachtwoorden en het gebruikte algoritme</td></tr><tr><td>E-mailsysteem</td><td>Contacten, lijsten en verzonden berichten</td><td>Export van contacten en lijsten</td></tr><tr><td>Statamic CMS</td><td>Pagina&rsquo;s, kennisbank, actueel, FAQ, deelnemersverhalen, formulieren en kortingscodes</td><td>Publieke API (al bereikbaar) en beheerderstoegang voor formulieren en kortingscodes</td></tr><tr><td>Apps</td><td>Mijn Ondernemersvangnet in de App Store en Google Play</td><td>App Store Connect en Google Play, om naar de nieuwe app te verwijzen</td></tr><tr><td>Domeinen</td><td>zelfstandigondernemers.nl en mijnondernemersvangnet.nl</td><td>Toegang tot registrar en DNS-beheer</td></tr></tbody></table></div></div>
-      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
-    </div>
-  </section>
-  <section class="sheet">
-    <div class="page">
-      <div class="topbar"></div>
-      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
-        <h1>Migratie en gegevens</h1>
-        <p class="intro">Alle gegevens van deelnemers gaan veilig over naar het nieuwe platform. Het huidige portaal, e-mailsysteem en CMS worden daarna uitgefaseerd.</p>
-      </div>
-      <div class="body "><div class="wvg wvg23"><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><b>Klantdata</b><p>Export uit het huidige portaal en e-mailsysteem: deelnemers, producten, saldi, ziekmeldingen, transacties en berichten</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><b>Wachtwoorden</b><p>Nooit leesbaar opgeslagen: bestaande versleutelde wachtwoorden overnemen, of bij de eerste keer inloggen een nieuw wachtwoord via een e-maillink</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><b>Gezondheidsgegevens</b><p>Apart en versleuteld, alleen in te zien door bevoegde ZO-medewerkers; elke inzage wordt vastgelegd en alles staat in de EU</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><b>Content</b><p>Alle pagina&rsquo;s, kennisbank, actueel, FAQ en deelnemersverhalen via de CMS-API; oude adressen worden doorgestuurd</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><b>Bedragen en reglement</b><p>Bedragentabel uit de huidige samensteller; reglement, ziek- en betermelden worden overgenomen</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span><b>Overstap</b><p>Proefmigratie in april, livegang in mei zonder onderbreking van incasso&rsquo;s en ziekmeldingen; het oude portaal blijft tot juni als terugval</p></div></div></div>
-      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
-    </div>
-  </section>
+
   <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
@@ -1873,6 +1852,157 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
   </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">02</span><h1>Waar we staan</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Waarom een nieuwe webapp</h1>
+        <p class="intro">Met een eigen webapp voeren we elke verbetering in dagen door in plaats van weken, en voor een fractie van de kosten.</p>
+      </div>
+      <div class="body"><div class="wa2"><div class="wak"><div class="wim"><img src="../jaarplan-2027/beeld/zo-home.jpg" alt="Homepage Zelfstandig Ondernemers"><span>zelfstandigondernemers.nl</span></div><h4 class="hic"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span>Beperkingen huidige website</span></h4><div class="wsub">Gebruik</div><ol class="jl wol"><li><b>Verouderd:</b> geen AI- of agentic verbetering mogelijk, geen klantdatamodellering en alleen rechten om sommige content handmatig te bewerken</li><li><b>Versnipperde systemen:</b> mail, content en klantgegevens staan in aparte systemen</li><li><b>Onveilig:</b> draait op een PHP-framework</li><li><b>Incorrecte metingen:</b> de website meet conversiedata incompleet en deelt deze gebrekkig met advertentieplatformen. IDF heeft bevestigd dat dit probleem niet kan worden opgelost.</li></ol><div class="wsub">Kosten</div><ul class="jl"><li><b>Hoge kosten:</b> elke wijziging betaald via het websitebureau</li></ul></div><div class="wak nw"><div class="wim"><img src="../jaarplan-2027/beeld/insify-home.jpg" alt="Homepage Insify"><span>insify.nl</span></div><h4 class="hic"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span>Voordelen nieuwe webapp</span></h4><div class="wsub">Gebruik</div><ul class="jl"><li><b>E&eacute;n ge&iuml;ntegreerd platform</b> (incl. klantportaal en e-mailsysteem) waarin je zelf wijzigingen uitvoert en alle data beheert</li><li><b>Tracking:</b> server-side tracking zorgt voor correcte conversiemetingen</li><li><b>Schaalbaar:</b> voeg niet &eacute;&eacute;n pagina toe, maar honderd tegelijk</li><li>Agentic website-optimalisatie</li><li><b>Veilig:</b> gebruik van Node.js-framework</li></ul><div class="wsub">Kosten</div><ul class="jl"><li>Geen wachttijd en wijzigingskosten</li></ul></div></div><div class="wnu2"><span class="wn-l">Waarom nu?</span><svg class="wn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Klaar voor agentic AI, net als veel concurrenten al gedaan hebben</b><p>Als oplossing voor de gedaalde conversie: +15% conversie, herstel van de terugloop, goed voor +120 aanmeldingen per jaar.</p></div><div class="wn-m"><b>+120</b><span>aanmeldingen per jaar</span></div></div><div class="msb msb5 msbn"><div class="kdm"><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Klantdatamodellering</b>Met klantdata brengen we exitsignalen in kaart en doen we deelnemers gepersonaliseerde aanbiedingen, zodat ze langer lid blijven. Elke maand langer lid levert &euro;20,66 op.</div><div><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Doorlooptijd</b>ontwerp en bouw januari tot en met april, live in mei</div><div><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Verwachte resultaten</b>Naast talloze praktische voordelen verwachten we een herstel van de conversieratio (+15% terug naar 1,2%) met 120 aanmeldingen per jaar.</div><div class="msp"><b class="bic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg>Prijskaartje <em class="ind">indicatief</em></b>&euro;18.500 eenmalig, plus &euro;450 per maand voor beheer<div class="mkp"><b>+120</b> aanmeldingen per jaar &middot; terugverdiend <b>&plusmn;10&nbsp;mnd</b> na livegang</div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">03</span><h1>De demo</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Website</h1>
+        <p class="intro">De nieuwe website staat als demo klaar, met voorbeeldgegevens. Er wordt niets opgeslagen of verstuurd.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app</span></div><img src="beeld/demo-home.jpg" alt="Homepage van de demo"></figure><figure class="dm-f dm-2 "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/zo-zit-het</span></div><img src="beeld/demo-video.jpg" alt="Videopagina"></figure></div><div class="dm-t"><ul class="jl"><li><b>Homepage:</b> slogan, knop naar de samensteller, reviews en deelnemersverhalen</li><li><b>Vangnet in &eacute;&eacute;n overzicht:</b> inkomen bij ziekte, ongevallen, pensioen en spaarpot</li><li><b>Per beroep:</b> branchepagina&rsquo;s met voorbeelden die passen bij het vak</li><li><b>Video&rsquo;s:</b> alle reeksen en video&rsquo;s van het YouTube-kanaal</li><li><b>Cookies:</b> statistiek altijd, marketing pas na toestemming (Consent Mode)</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Samensteller en aanvraag</h1>
+        <p class="intro">Een deelnemer stelt het vangnet zelf samen en meldt zich in een paar stappen aan.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/aanvragen</span></div><img src="beeld/demo-samensteller.jpg" alt="Samensteller in de demo"></figure></div><div class="dm-t"><ul class="jl"><li><b>Zelf samenstellen:</b> kies je inleg en verdeel die over de onderdelen</li><li><b>Direct inzicht:</b> wat je krijgt bij ziekte, bij een ongeval en voor je pensioen</li><li><b>Aanvraag in stappen:</b> gegevens, controle en betaling van het inschrijfgeld via iDEAL</li><li><b>Mini-samensteller:</b> op elke productpagina, met een link naar de volledige samensteller</li><li><b>E&eacute;n bedragentabel:</b> bedragen en regels staan op &eacute;&eacute;n plek</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app/aanvragen</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app/aanvragen" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Keuzegids en Zo&euml;</h1>
+        <p class="intro">Hulp bij kiezen, dag en nacht. De keuzegids en Zo&euml; geven uitleg, geen persoonlijk advies.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/keuzegids</span></div><img src="beeld/demo-keuzegids.jpg" alt="Keuzegids in de demo"></figure><figure class="dm-f dm-2 dm-smal"><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app</span></div><img src="beeld/demo-zoe.jpg" alt="Chat met Zo&euml;"></figure></div><div class="dm-t"><ul class="jl"><li><b>Keuzegids:</b> zes korte vragen naar het vangnet dat bij je past</li><li><b>Zo&euml;:</b> digitale assistent op elke pagina en in Mijn ZO</li><li><b>Kennis:</b> Zo&euml; gebruikt de kennisbank, het reglement en de bedragen</li><li><b>Naar een mens:</b> doorverwijzen naar bellen, WhatsApp of mail</li><li><b>Geen medische vragen:</b> Zo&euml; vraagt nooit naar gezondheidsgegevens</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app/keuzegids</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app/keuzegids" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Kennisbank en informatie</h1>
+        <p class="intro">Heldere informatie voor ondernemers, opgebouwd voor zoekmachines en AI-antwoorden.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/kennisbank</span></div><img src="beeld/demo-kennisbank.jpg" alt="Kennisbank in de demo"></figure><figure class="dm-f dm-2 "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/verplichte-aov</span></div><img src="beeld/demo-verplichte-aov.jpg" alt="Pagina verplichte AOV"></figure></div><div class="dm-t"><ul class="jl"><li><b>Kennisbank:</b> artikelen per onderwerp, met zoeken en uitgelichte artikelen</li><li><b>Verplichte AOV:</b> informatiepagina met een tijdlijn van wie wanneer uitkeert</li><li><b>Actueel en FAQ:</b> nieuws en veelgestelde vragen op &eacute;&eacute;n plek</li><li><b>Content via AI:</b> teksten wijzigen via de AI-assistent, met voorbeeld en akkoord</li><li><b>GEO:</b> structuur en bronnen zodat AI-tools ZO kunnen citeren</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app/kennisbank</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app/kennisbank" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Mijn ZO</h1>
+        <p class="intro">Het nieuwe deelnemersportaal: alles over je vangnet op &eacute;&eacute;n plek.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/mijn</span></div><img src="beeld/demo-mijn.jpg" alt="Overzicht in Mijn ZO"></figure><figure class="dm-f dm-2 "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/mijn/vangnet</span></div><img src="beeld/demo-mijn-vangnet.jpg" alt="Mijn vangnet"></figure></div><div class="dm-t"><ul class="jl"><li><b>Overzicht:</b> vangnet, gegevens, snelle acties en antwoord op vragen</li><li><b>Mijn vangnet:</b> inleg en verdeling, inleg wijzigen met de samensteller</li><li><b>Ziek en beter melden:</b> gezondheidsgegevens apart en versleuteld opgeslagen</li><li><b>Geld:</b> spaarpot, betalingen, uitbetalingen en facturen</li><li><b>Veilig inloggen:</b> met tweestapsverificatie en berichten aan het team</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app/mijn</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app/mijn" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>ZO CRM</h1>
+        <p class="intro">De beheeromgeving voor het ZO-team: deelnemers, meldingen en de collectieve pot.</p>
+      </div>
+      <div class="body "><div class="dm"><div class="dm-beeld"><figure class="dm-f "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/beheer/deelnemers</span></div><img src="beeld/demo-crm.jpg" alt="Deelnemers in het CRM"></figure><figure class="dm-f dm-2 "><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.vercel.app/beheer/ziekmeldingen</span></div><img src="beeld/demo-crm-ziek.jpg" alt="Ziek en beter in het CRM"></figure></div><div class="dm-t"><ul class="jl"><li><b>Deelnemers:</b> zoeken, filteren en gegevens bijwerken</li><li><b>Ziek en beter:</b> fase, wachttijd en schenking per melding</li><li><b>Wijzigingen en berichten:</b> verzoeken van deelnemers afhandelen</li><li><b>Collectieve pot:</b> saldo en mutaties per dag</li><li><b>Inzage vastgelegd:</b> elke inzage in gezondheidsgegevens wordt gelogd</li></ul>
+      <div class="dm-l"><span>Bekijk in de demo</span><b>zelfstandigondernemers.vercel.app/beheer</b><a class="kpl-btn" href="https://zelfstandigondernemers.vercel.app/beheer" target="_blank" rel="noopener">Open de demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">04</span><h1>Needs</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Needs: data</h1>
+        <p class="intro">De gegevens die we van ZO nodig hebben om de webapp te vullen en live te zetten.</p>
+      </div>
+      <div class="body "><table class="bt ivt ndt"><thead><tr><th>Data</th><th>Wat precies</th><th>Waarvoor</th></tr></thead><tbody><tr><td>Deelnemers</td><td>Export uit het ondernemersportaal: deelnemers, gekozen vangnet, inleg, startdatum en status</td><td>Mijn ZO en CRM vullen</td></tr><tr><td>Saldi en transacties</td><td>Saldo van spaarpot en buffer, betalingen en uitbetalingen per deelnemer</td><td>Saldo en betaaloverzicht in Mijn ZO</td></tr><tr><td>Ziekmeldingen</td><td>Lopende en afgesloten meldingen, met fase en schenking</td><td>Ziek en beter melden, CRM</td></tr><tr><td>Wachtwoorden</td><td>Versleutelde wachtwoorden en het gebruikte algoritme</td><td>Inloggen zonder nieuw wachtwoord</td></tr><tr><td>Incasso&rsquo;s</td><td>Lopende machtigingen en betaalstatus per deelnemer</td><td>Incasso zonder onderbreking</td></tr><tr><td>Collectieve pot</td><td>Saldo, mutaties en ziektepercentage per maand</td><td>Pot-overzicht en berekeningen</td></tr><tr><td>Reglement en bedragen</td><td>Actueel reglement, bedragentabel, kortingscodes en tipgevers</td><td>Samensteller en aanvraag</td></tr><tr><td>Berichten en e-mail</td><td>Berichtenhistorie, contacten en e-maillijsten</td><td>Berichten in Mijn ZO, nieuwsbrief</td></tr><tr><td>Content</td><td>Deelnemersverhalen, foto&rsquo;s en artikelen (via de CMS-API)</td><td>Website en kennisbank</td></tr><tr><td>Partnerafspraken</td><td>Welke gegevens Knab, Insify, ALICIA en Brand New Day krijgen, en hoe</td><td>Koppelingen met partners</td></tr><tr><td>Juridisch</td><td>Privacyverklaring, cookieverklaring en verwerkersovereenkomsten</td><td>Livegang</td></tr></tbody></table></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Needs: systemen en toegang</h1>
+        <p class="intro">De systemen waar we nog toegang toe nodig hebben, en wat we al hebben.</p>
+      </div>
+      <div class="body "><table class="bt ivt ndt nds"><thead><tr><th>Systeem</th><th>Waarvoor</th><th>Benodigde toegang</th><th>Status</th></tr></thead><tbody><tr><td>Ondernemersportaal</td><td>mijnondernemersvangnet.nl: export en uitfaseren</td><td>Beheerders- of exporttoegang</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Mollie</td><td>iDEAL, maandelijkse incasso en machtigingen</td><td>Account met API-sleutels en webhooks</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>E-mailsysteem</td><td>Contacten en lijsten overzetten</td><td>Exporttoegang</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Statamic CMS</td><td>Content, formulieren en kortingscodes</td><td>Beheerderstoegang; publieke API al bereikbaar</td><td><span class="nd nd-d">Deels</span></td></tr><tr><td>Hostinger</td><td>Mailboxen en transactiemail</td><td>Account en DNS-records (MX, SPF, DKIM, DMARC)</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Domeinen</td><td>zelfstandigondernemers.nl en mijnondernemersvangnet.nl</td><td>Registrar en DNS-beheer</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Apps</td><td>Verwijzen naar de nieuwe app</td><td>App Store Connect en Google Play</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Chatbot Zo&euml;</td><td>Overnemen of vervangen</td><td>Broncode, instructies en account van het taalmodel</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>YouTube</td><td>Nieuwe video&rsquo;s automatisch tonen</td><td>API-sleutel voor het kanaal</td><td><span class="nd nd-n">Nodig</span></td></tr><tr><td>Sms-dienst</td><td>Tweestapsverificatie bij inloggen</td><td>Account bij een sms-dienst</td><td><span class="nd nd-k">Te kiezen</span></td></tr><tr><td>Meta</td><td>Server-side meten (Conversions API)</td><td>Toegangstoken voor de pixel</td><td><span class="nd nd-d">Deels</span></td></tr><tr><td>Tracking</td><td>Google Tag Manager, GA4 en advertentieplatformen</td><td>Beheerrechten</td><td><span class="nd nd-j">Hebben we</span></td></tr><tr><td>Bouw en hosting</td><td>Code, hosting en database in de EU</td><td>GitHub, Vercel en Supabase</td><td><span class="nd nd-j">Hebben we</span></td></tr></tbody></table></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><span class="ts-nr">05</span><h1>Planning &amp;<br>investering</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
+
   <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
@@ -1884,6 +2014,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
   </section>
+
   <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
@@ -1895,6 +2026,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
   </section>
+
   <section class="sheet">
     <div class="page">
       <div class="topbar"></div>
@@ -1916,16 +2048,63 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
     </div>
   </section>
 
+  <section class="sheet">
+    <div class="page tussen">
+      <div class="topbar"></div>
+      <div class="ts-in"><h1>Bijlage</h1></div>
+      <div class="ts-top"><img class="ts-zo" src="../jaarplan-2027/beeld/zo-logo-wit.png" alt="Zelfstandig Ondernemers"><img class="ts-fck" src="../jaarplan-2027/beeld/fc-klap-wit.png" alt="FC Klap"></div>
+      <img class="ts-fm" src="../jaarplan-2027/beeld/fm-logo-wit.png" alt="Flii Media">
+    </div>
+  </section>
 
-    
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Bedragen en regels</h1>
+        <p class="intro">Overgenomen uit de huidige vangnet-samensteller op zelfstandigondernemers.nl. In het nieuwe platform staan ze in &eacute;&eacute;n bedragentabel.</p>
+      </div>
+      <div class="body "><div class="bdg"><table class="bt ivt bdt"><thead><tr><th>Inleg per maand</th><th>&euro;75</th><th>&euro;150</th><th>&euro;225</th><th>&euro;350</th></tr></thead><tbody>
+<tr><td>Inkomen bij ziekte<small>inclusief administratiekosten</small></td><td>&euro;45</td><td>&euro;65</td><td>&euro;85</td><td>&euro;105</td></tr>
+<tr><td>Netto inkomen bij ziekte<small>per maand, 2 jaar</small></td><td>&euro;1.000</td><td>&euro;2.000</td><td>&euro;3.000</td><td>&euro;4.000</td></tr>
+<tr><td>Ongevallenverzekering</td><td>&euro;10</td><td>&euro;20</td><td>&euro;20</td><td>&euro;20</td></tr>
+<tr><td>Uitkering bij ongeval<small>50% bij overlijden</small></td><td>&euro;100.000</td><td>&euro;200.000</td><td>&euro;200.000</td><td>&euro;200.000</td></tr>
+<tr><td>Pensioen</td><td>&euro;0</td><td>&euro;35</td><td>&euro;60</td><td>&euro;115</td></tr>
+<tr><td>Sparen<small>buffer in je spaarpot</small></td><td>&euro;20</td><td>&euro;30</td><td>&euro;60</td><td>&euro;110</td></tr>
+</tbody></table><div class="bdr"><h4>Regels in de samensteller en aanvraag</h4><ul class="jl"><li>Standaardverdeling per inleg; binnen de inleg is het deel voor inkomen bij ziekte te kiezen van &euro;45 tot &euro;125 (tot &euro;5.000 netto per maand)</li><li>Ongevallenverzekering &euro;0, &euro;10 of &euro;20; pensioen in stappen van &euro;5; sparen minimaal &euro;25 (&euro;10 bij een inleg van &euro;75)</li><li>Eenmalige inschrijfkosten &euro;125 excl. btw (&euro;151,25 incl.), lager met een kortingscode of via een tipgever</li><li>Schenkingsduur 2 jaar per ziektebeeld; geen schenking bij een ziektebeeld van v&oacute;&oacute;r de start</li><li>Netto inkomen bij ziekte is een indicatie en hangt af van het actuele ziektepercentage</li><li>Incasso door Stichting Beheer Derdengelden Voorzieningenvangnet, vanaf eind van de maand v&oacute;&oacute;r de startdatum; per maand opzegbaar</li></ul></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
 
-  
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Koppelingen</h1>
+        <p class="intro">Per partij wat het platform koppelt en welke toegang nodig is, op basis van een scan van de huidige website en het ondernemersportaal.</p>
+      </div>
+      <div class="body "><div class="kpg"><table class="bt ivt kpt"><thead><tr><th>Partners en diensten</th><th>Koppeling</th><th>Benodigde toegang</th></tr></thead><tbody><tr><td>Mollie</td><td>Betaalprovider: iDEAL voor het inschrijfgeld, maandelijkse incasso&rsquo;s en openstaande betalingen</td><td>Mollie-account met API-sleutels en webhooks; lopende machtigingen overzetten</td></tr><tr><td>Knab</td><td>Crowdsurance-deelnemers in hetzelfde platform</td><td>Afspraken en gegevensuitwisseling met Knab, technisch contactpersoon</td></tr><tr><td>Insify</td><td>Aanvullende AOV; ziekmelden ook bij Insify</td><td>Partnerafspraak en eventuele doorgifte van aanvragen</td></tr><tr><td>ALICIA</td><td>Blijvende AOV tot 67: interesse in de aanvraag</td><td>Hoe aanvragen nu worden doorgegeven (e-mail of API), contactpersoon</td></tr><tr><td>Brand New Day</td><td>Pensioenrekening; maandelijkse overboeking door de stichting</td><td>Koppelproces en rekeninggegevens, eventuele API</td></tr><tr><td>Chatbot Zo&euml;</td><td>Bestaande AI-chatbot op het ondernemersportaal</td><td>Broncode, instructies, kennisbronnen en het account van het taalmodel</td></tr><tr><td>Hostinger</td><td>Nieuwe e-mailserver: mailboxen en transactiemail</td><td>Hostinger-account en DNS-records (MX, SPF, DKIM, DMARC)</td></tr><tr><td>Tracking</td><td>Google Tag Manager, GA4 en de advertentieplatformen</td><td>Beheerrechten; Flii heeft deze al</td></tr></tbody></table><table class="bt ivt kpt"><thead><tr><th>Overzetten en uitfaseren</th><th>Koppeling</th><th>Benodigde toegang</th></tr></thead><tbody><tr><td>Ondernemersportaal</td><td>mijnondernemersvangnet.nl: deelnemers, producten, saldi, ziekmeldingen, berichten</td><td>Klantdata-export door Flii, met versleutelde wachtwoorden en het gebruikte algoritme</td></tr><tr><td>E-mailsysteem</td><td>Contacten, lijsten en verzonden berichten</td><td>Export van contacten en lijsten</td></tr><tr><td>Statamic CMS</td><td>Pagina&rsquo;s, kennisbank, actueel, FAQ, deelnemersverhalen, formulieren en kortingscodes</td><td>Publieke API (al bereikbaar) en beheerderstoegang voor formulieren en kortingscodes</td></tr><tr><td>Apps</td><td>Mijn Ondernemersvangnet in de App Store en Google Play</td><td>App Store Connect en Google Play, om naar de nieuwe app te verwijzen</td></tr><tr><td>Domeinen</td><td>zelfstandigondernemers.nl en mijnondernemersvangnet.nl</td><td>Toegang tot registrar en DNS-beheer</td></tr></tbody></table></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page">
+      <div class="topbar"></div>
+      <div class="head"><img class="zo-logo" src="../jaarplan-2027/beeld/zo-logo.png" alt="Zelfstandig Ondernemers"><div class="kicker">Zelfstandig Ondernemers &middot; Voorstel nieuwe webapp</div>
+        <h1>Migratie en gegevens</h1>
+        <p class="intro">Alle gegevens van deelnemers gaan veilig over naar het nieuwe platform. Het huidige portaal, e-mailsysteem en CMS worden daarna uitgefaseerd.</p>
+      </div>
+      <div class="body "><div class="wvg wvg23"><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><b>Klantdata</b><p>Export uit het huidige portaal en e-mailsysteem: deelnemers, producten, saldi, ziekmeldingen, transacties en berichten</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><b>Wachtwoorden</b><p>Nooit leesbaar opgeslagen: bestaande versleutelde wachtwoorden overnemen, of bij de eerste keer inloggen een nieuw wachtwoord via een e-maillink</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><b>Gezondheidsgegevens</b><p>Apart en versleuteld, alleen in te zien door bevoegde ZO-medewerkers; elke inzage wordt vastgelegd en alles staat in de EU</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><b>Content</b><p>Alle pagina&rsquo;s, kennisbank, actueel, FAQ en deelnemersverhalen via de CMS-API; oude adressen worden doorgestuurd</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><b>Bedragen en reglement</b><p>Bedragentabel uit de huidige samensteller; reglement, ziek- en betermelden worden overgenomen</p></div><div class="wvk"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span><b>Overstap</b><p>Proefmigratie in april, livegang in mei zonder onderbreking van incasso&rsquo;s en ziekmeldingen; het oude portaal blijft tot juni als terugval</p></div></div></div>
+      <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
+    </div>
+  </section>
 </div>
 
 <nav class="nav-deck">
   <button class="nd-pijl" id="nd-vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Waarom</button><button class="nd-tab">Wat we bouwen</button><button class="nd-tab">Mijn ZO</button><button class="nd-tab">Bedragen en regels</button><button class="nd-tab">Koppelingen</button><button class="nd-tab">Migratie</button><button class="nd-tab">Keuzes vooraf</button><button class="nd-tab">Planning</button><button class="nd-tab">Beheer &amp; onderhoud</button><button class="nd-tab">Investering</button></div>
-  <span class="nd-tel" id="nd-tel">1 / 23</span>
+  <div class="nd-tabs"><button class="nd-tab actief">Cover</button><button class="nd-tab">Te bespreken</button><button class="nd-tab">1. Beslispunten</button><button class="nd-tab">Keuzes vooraf</button><button class="nd-tab">2. Waar we staan</button><button class="nd-tab">Waarom</button><button class="nd-tab">3. De demo</button><button class="nd-tab">Website</button><button class="nd-tab">Samensteller</button><button class="nd-tab">Keuzegids en Zo&euml;</button><button class="nd-tab">Kennisbank</button><button class="nd-tab">Mijn ZO</button><button class="nd-tab">ZO CRM</button><button class="nd-tab">4. Needs</button><button class="nd-tab">Needs: data</button><button class="nd-tab">Needs: systemen</button><button class="nd-tab">5. Planning &amp; investering</button><button class="nd-tab">Planning</button><button class="nd-tab">Beheer &amp; onderhoud</button><button class="nd-tab">Investering</button><button class="nd-tab">6. Bijlage</button><button class="nd-tab">Bedragen en regels</button><button class="nd-tab">Koppelingen</button><button class="nd-tab">Migratie</button></div>
+  <span class="nd-tel" id="nd-tel">1 / 24</span>
   <button class="nd-pijl" id="nd-volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </nav>
 
@@ -2015,6 +2194,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 [].forEach.call(c.querySelectorAll('span'),function(s){var t=s.textContent.replace(/^[0-9+]+/,'').trim();s.setAttribute('role','button');s.tabIndex=0;
 function go(){var b=[].find.call(document.querySelectorAll('button.nd-tab'),function(x){return x.textContent.replace(/^[0-9]+\.\s*/,'').trim()===t;});if(b)b.click();}
 s.addEventListener('click',go);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});})();</script>
-
+<script>(function(){[].forEach.call(document.querySelectorAll('.tbk'),function(k){function go(){var b=[].find.call(document.querySelectorAll('button.nd-tab'),function(x){return x.textContent.trim()===k.dataset.tab;});if(b)b.click();}
+k.addEventListener('click',go);k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});})();</script>
 </body>
 </html>
