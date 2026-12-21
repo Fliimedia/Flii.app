@@ -1894,6 +1894,29 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
 .nv-fm .nv-t span{color:#2F5BA8;}
 .nv p{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted);}
 .nv-f{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;color:var(--zo);margin-top:auto;}
+
+/* AI-integraties: echte Claude-schermafbeelding en rustigere kaarten */
+.cls{margin:0;border-radius:12px;overflow:hidden;background:#1F1F1F;box-shadow:0 22px 44px -26px rgba(2,26,69,.55);}
+.cls img{display:block;width:100%;height:auto;}
+.ai-st3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.ai-st3 li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:10px;padding:10px 12px;position:relative;}
+.ai-st3 li+li::before{content:"";position:absolute;left:-8px;top:50%;width:8px;height:2px;background:#F1A93B;}
+.ai-st3 .ai-n{flex:none;width:22px;height:22px;font-size:11px;display:inline-flex;margin-top:1px;}
+.ai-st3 b{display:block;font-size:13px;color:var(--zo);}
+.ai-st3 p{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.35;}
+.ai2{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);}
+.ai2 .dm-f.ai-f img{height:262px;}
+.ai2 .ai-k2{justify-content:flex-start;gap:12px;}
+.ai2 .ai-k2 .ai-st3{margin-top:auto;}
+.ai2 .nvs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:8px 10px;}
+.ai2 .nvs-kop{grid-column:1 / -1;writing-mode:horizontal-tb;transform:none;text-align:left;font-size:10.5px;color:var(--zo);}
+.ai2 .nvs-kop span{color:var(--muted-2);font-weight:600;letter-spacing:.08em;margin-left:4px;}
+.ai2 .nv{padding:12px 14px;gap:6px;}
+.ai2 .nv-t span{font-size:10px;padding:3px 8px;border-radius:99px;background:#fff;}
+.ai2 .nv-zo .nv-t span{background:#F1A93B;color:var(--zo);}
+.ai2 .nv-f{margin:auto 0 0;padding-top:8px;border-top:1px solid rgba(2,26,69,.1);display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ai2 .nv-f dt{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);}
+.ai2 .nv-f dd{margin:1px 0 0;font-size:11.5px;font-weight:700;color:var(--zo);}
 /* Klantdata */
 .kdm .krs{display:flex;flex-direction:column;gap:8px;}
 .kmr{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border-radius:12px;padding:10px 12px;}
@@ -2050,16 +2073,9 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:40px;letter
         <figure class="dm-f ai-f"><div class="dm-bar"><i></i><i></i><i></i><span>zelfstandigondernemers.nl</span></div><img src="beeld/demo-zoe.jpg" alt="Chat met Zo&euml;"></figure>
         <ul class="jl"><li><b>Overal:</b> op elke pagina en in Mijn ZO</li><li><b>Kennis:</b> kennisbank, reglement en de actuele bedragen</li><li><b>Grenzen:</b> uitleg, geen advies; vraagt nooit naar gezondheid</li></ul></div>
       <div class="ai-k ai-k2"><div class="ai-kop"><span class="icb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span><div><span class="ai-a">Voor het ZO-team</span><b>Wijzigen via Claude</b></div></div>
-        <div class="ai-cl"><figure class="cl"><div class="cl-bar"><i></i><i></i><i></i><span>Claude</span></div>
-  <div class="cl-in">
-    <div class="cl-u">Zet de nieuwe inschrijfactie op de homepage, boven de samensteller.</div>
-    <div class="cl-tool"><span>Zelfstandig Ondernemers</span>lees_pagina &middot; wijzig_pagina</div>
-    <div class="cl-a">Ik heb een concept gemaakt: een balk met de actie boven de samensteller op de homepage. Bekijk het voorbeeld:<br><u>zelfstandigondernemers.nl/voorbeeld/home</u><br>Zal ik het publiceren?</div>
-    <div class="cl-u">Ja, publiceer maar.</div>
-    <div class="cl-tool"><span>Zelfstandig Ondernemers</span>publiceer_pagina</div>
-    <div class="cl-a">Staat live. De publicatie is vastgelegd in het logboek.</div>
-  </div></figure><div class="ai-st2"><div><span class="ai-n">1</span><b>Vraag</b><p>In gewone taal, in Claude</p></div><div><span class="ai-n">2</span><b>Voorbeeld</b><p>Concept met voorbeeldlink</p></div><div><span class="ai-n">3</span><b>Akkoord</b><p>Live en vastgelegd in het logboek</p></div></div></div></div>
-      <div class="nvs"><div class="nvs-kop">Soorten wijzigingen</div><div class="nv nv-zo"><div class="nv-t"><b>Micro</b><span>ZO zelf, via Claude</span></div><p>Teksten, afbeeldingen, vragen en antwoorden, nieuwsberichten en acties op bestaande pagina&rsquo;s</p><div class="nv-f"><span>Direct, na jouw akkoord</span><span>Inbegrepen</span></div></div><div class="nv nv-fm"><div class="nv-t"><b>Minor</b><span>Flii Media</span></div><p>Nieuwe pagina in een bestaande categorie, bedragen en regels, kleine aanpassingen aan een onderdeel</p><div class="nv-f"><span>Op verzoek</span><span>Inbegrepen in beheer</span></div></div><div class="nv nv-fm"><div class="nv-t"><b>Major</b><span>Flii Media</span></div><p>Nieuwe functies, nieuwe paginacategorie&euml;n en nieuwe koppelingen</p><div class="nv-f"><span>Maximaal een week</span><span>Apart begroot</span></div></div></div>
+        <figure class="cls"><img src="beeld/claude-wijzigen.png" alt="Claude met het project Zelfstandig Ondernemers: een wijziging aanvragen in gewone taal"></figure>
+        <ol class="ai-st3"><li><span class="ai-n">1</span><div><b>Vraag</b><p>In gewone taal, in Claude</p></div></li><li><span class="ai-n">2</span><div><b>Voorbeeld</b><p>Concept met voorbeeldlink</p></div></li><li><span class="ai-n">3</span><div><b>Akkoord</b><p>Live en vastgelegd in het logboek</p></div></li></ol></div>
+      <div class="nvs"><div class="nvs-kop">Soorten wijzigingen <span>en wie ze uitvoert</span></div><div class="nv nv-zo"><div class="nv-t"><b>Micro</b><span>ZO zelf, via Claude</span></div><p>Teksten, afbeeldingen, vragen en antwoorden, nieuwsberichten en acties op bestaande pagina&rsquo;s</p><dl class="nv-f"><div><dt>Doorlooptijd</dt><dd>Direct, na jouw akkoord</dd></div><div><dt>Kosten</dt><dd>Inbegrepen</dd></div></dl></div><div class="nv nv-fm"><div class="nv-t"><b>Minor</b><span>Flii Media</span></div><p>Nieuwe pagina in een bestaande categorie, bedragen en regels, kleine aanpassingen aan een onderdeel</p><dl class="nv-f"><div><dt>Doorlooptijd</dt><dd>Op verzoek</dd></div><div><dt>Kosten</dt><dd>Inbegrepen in beheer</dd></div></dl></div><div class="nv nv-fm"><div class="nv-t"><b>Major</b><span>Flii Media</span></div><p>Nieuwe functies, nieuwe paginacategorie&euml;n en nieuwe koppelingen</p><dl class="nv-f"><div><dt>Doorlooptijd</dt><dd>Maximaal een week</dd></div><div><dt>Kosten</dt><dd>Apart begroot</dd></div></dl></div></div>
     </div></div>
       <div class="foot"><span class="fine">Eigendom van FC Klap &middot; vertrouwelijk</span></div>
     </div>
