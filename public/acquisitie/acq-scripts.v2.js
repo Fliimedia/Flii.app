@@ -215,35 +215,44 @@
   SCRIPTS.interviews = {
     titel: "Interviews", start: "bellen",
     stappen: basis({
-      opening: "Goedemiddag, u spreekt met [naam] van Flii Media. Spreek ik met [eigenaar], de eigenaar van [bedrijf]?",
-      onderwerp: "de salon",
-      toestemming: "Ik bel met een wat ongebruikelijke vraag. Ik interview ondernemers in de beautybranche rond Amstelveen over hoe zij hun bedrijf hebben opgebouwd. Mag ik u in een halve minuut vertellen wat ik zoek?",
-      na_toestemming: "verzoek",
-      plannen: "Leuk! Past het u beter in de salon of in een videocall? En komt volgende week doordeweeks uit, liever 's ochtends of 's middags?",
-      plannen_nee: "Liever later",
-      plannen_nee_naar: "later",
+      opening: "Goedemiddag, u spreekt met [naam] van Flii Media. Spreek ik met de eigenaar van [bedrijf]?",
+      onderwerp: "een interview met de eigenaar",
+      plannen: "Leuk! We komen bij u langs in de salon. Komt volgende week uit, en liever 's ochtends of 's middags?",
+      plannen_nee: "Mail het eerst even",
       agenda_afspraak: "Interview",
+      sturen_titel: "Mailen",
+      sturen: "Prima, u hoeft niet meteen te beslissen. Ik mail u wat informatie en bel over een paar dagen terug. Naar welk e-mailadres mag het?",
       eigen: {
-        verzoek: {
+        toestemming: {
           titel: "Verzoek",
-          zeg: "Ik ben benieuwd naar uw verhaal: hoe u bent begonnen, wat goed ging, waar u tegenaan liep, en hoe u aan nieuwe klanten komt, ook online. Zou u het leuk vinden om daar een half uurtje over te praten?",
-          opties: [o("Ja, leuk", "plannen"), o("Waar is het voor?", "doel"), o("Nu even niet", "later"), o("Nee", "eind_nee")]
+          zeg: "Wij zijn een marketing- en mediabureau hier in Amstelveen en interviewen lokale ondernemers over hoe ze begonnen zijn, waar ze tegenaan lopen en waar ze trots op zijn. Daar maken we een korte video van voor onze kanalen. Voor u is dat gratis zichtbaarheid, en u mag de video zelf ook gebruiken. Het duurt 10 tot 15 minuten. Lijkt het u leuk om mee te doen?",
+          opties: [o("Ja, leuk", "plannen"), o("Twijfelt", "twijfel"), o("Mail het even", "sturen"), o("Nee", "eind_nee"), o("Niet meer bellen", "eind_nietbellen")]
         },
-        doel: {
-          titel: "Waarom",
-          zeg: "Ik wil beter begrijpen waar ondernemers in de beauty tegenaan lopen, ook bij online marketing: doet u dat zelf, besteedt u het uit of komt u er niet aan toe? Uw naam gebruik ik alleen als u dat goed vindt.",
-          opties: [o("Ja, doe mee", "plannen"), o("Nee", "eind_nee")]
+        twijfel: {
+          titel: "Twijfel",
+          zeg: "Begrijpelijk. Waar zit uw twijfel?",
+          opties: [o("Geen tijd", "twijfel_tijd"), o("Niet voor de camera", "twijfel_camera"), o("Wat is het addertje?", "twijfel_addertje"), o("Wil erover nadenken", "sturen")]
         },
-        later: {
-          titel: "Nu even niet",
-          zeg: "Helemaal begrijpelijk. Mag ik u over een paar maanden nog eens bellen?",
-          opties: [o("Ja", "eind_later"), o("Nee", "eind_nee")]
+        twijfel_tijd: {
+          titel: "Twijfel: tijd",
+          zeg: "Het is maar een kwartiertje, op een moment dat u uitkomt. Ook voor openingstijd of na sluitingstijd. Zullen we iets prikken?",
+          opties: [o("Ja", "plannen"), o("Mail het even", "sturen"), o("Nee", "eind_nee")]
+        },
+        twijfel_camera: {
+          titel: "Twijfel: camera",
+          zeg: "Het is een ontspannen gesprek, geen optreden. U ziet de video voordat we hem delen. Zou u het zo wel willen proberen?",
+          opties: [o("Ja", "plannen"), o("Mail het even", "sturen"), o("Nee", "eind_nee")]
+        },
+        twijfel_addertje: {
+          titel: "Twijfel: addertje",
+          zeg: "Er is er geen. Het is gratis en vrijblijvend. Zullen we iets prikken?",
+          opties: [o("Ja", "plannen"), o("Mail het even", "sturen"), o("Nee", "eind_nee")]
         }
       }
     })
   };
-  /* Interviews heeft geen verkoopdeel: eindstappen zonder route erheen laten we weg. */
-  ["eind_sturen", "eind_heeftal"].forEach(function (k) { delete SCRIPTS.interviews.stappen[k]; });
+  /* Interviews heeft geen verkoopdeel: stappen zonder route erheen laten we weg. */
+  ["later", "eind_later", "eind_heeftal"].forEach(function (k) { delete SCRIPTS.interviews.stappen[k]; });
 
   window.FliiScripts = SCRIPTS;
 })();
