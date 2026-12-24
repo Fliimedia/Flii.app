@@ -1,5 +1,5 @@
 /* flii.app acquisitie: funneloverzicht (/acquisitie/) en leadlijsten (/acquisitie/<lijst>/).
-   Toegang via de beheerderslogin (portal). Fases en belpogingen per lead staan op de server (acq-bel.v1.js). */
+   Toegang via de beheerderslogin (portal). Fases en belpogingen per lead staan op de server (acq-bel.v2.js). */
 (function () {
   "use strict";
 

@@ -1,0 +1,106 @@
+{
+ "lijst": "interviews",
+ "titel": "Interviews",
+ "leads": [
+  {
+   "id": "beauty-by-linda-lie",
+   "naam": "Beauty by Linda Lie",
+   "branche": "Schoonheidssalon",
+   "adres": "Binderij 7Y, 1185 ZH Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 13155296",
+   "website": "http://www.beautybylindalie.nl/",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "charm-way-pmu",
+   "naam": "Charm Way PMU",
+   "branche": "Schoonheidssalon",
+   "adres": "De Uitvlugt 67, 1188 JR Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 50627685",
+   "website": "https://charm-pmu.nl/",
+   "eigenaar": "Irina",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "mt-studio",
+   "naam": "MT Studio",
+   "branche": "Schoonheidssalon",
+   "adres": "Burgemeester Rijnderslaan 308, 1185 MC Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 14361330",
+   "website": "https://michelleturner.nl/",
+   "eigenaar": "Michelle Turner",
+   "signaal": "Brow lamination"
+  },
+  {
+   "id": "city-beauty-center",
+   "naam": "City Beauty Center",
+   "branche": "Schoonheidssalon",
+   "adres": "Binnenhof 59, 1181 ZJ Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 337 9254",
+   "website": "http://www.citybeautycenter.nl/",
+   "signaal": "Lash lift en brow lamination"
+  },
+  {
+   "id": "fanash-beauty",
+   "naam": "Fanash Beauty",
+   "branche": "Schoonheidssalon",
+   "adres": "Binnenhof 63, 1181 ZJ Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 87167738",
+   "website": "https://www.fanashbeauty.nl/"
+  },
+  {
+   "id": "dolls-beauty",
+   "naam": "Dolls Beauty",
+   "branche": "Schoonheidssalon",
+   "adres": "Rembrandtweg 151, 1181 GG Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 15360537",
+   "website": "http://www.dollsbeauty.nl/",
+   "signaal": "Lash lift en brow lamination"
+  },
+  {
+   "id": "bei-brows",
+   "naam": "Bei Brows",
+   "branche": "Schoonheidssalon",
+   "adres": "Vijverlaan 2, 1182 BZ Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 83484072",
+   "website": "https://beibrowsandcare.com/",
+   "eigenaar": "Petra"
+  },
+  {
+   "id": "tara-beauty-center",
+   "naam": "Tara Beauty Center",
+   "branche": "Schoonheidssalon",
+   "adres": "De Beerebijt 12, 1181 MN Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 345 7280",
+   "website": "http://www.tarabeautycenter.nl/",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "confident-beauty-bar",
+   "naam": "Confident Beauty Bar",
+   "branche": "Schoonheidssalon",
+   "adres": "Eleanor Rooseveltlaan 2A, 1183 CL Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 15460854",
+   "website": "https://confidentbrows.salonized.com/"
+  },
+  {
+   "id": "akanxa-beauty-wellness",
+   "naam": "Akanxa Beauty & Wellness",
+   "branche": "Schoonheidssalon",
+   "adres": "Kostverlorenhof 14, 1183 HE Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 6 57875249",
+   "website": "https://akanxa.nl/",
+   "signaal": "Brow lamination"
+  }
+ ]
+}

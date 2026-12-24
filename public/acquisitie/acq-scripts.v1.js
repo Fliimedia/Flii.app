@@ -1,5 +1,5 @@
 /* Belscripts per acquisitielijst. Gedeeld door het cold call script (/acquisitie/script/) en de leadlijsten.
-   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v1.js). */
+   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v2.js). */
 (function () {
   "use strict";
 
