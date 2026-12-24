@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Mijn werkrooster</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rooster">
+<link rel="manifest" href="/rooster/manifest.webmanifest"><link rel="icon" href="/rooster/icon-192.png"><link rel="apple-touch-icon" href="/rooster/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#e8294a;--bg:#fff;--ink:#0f0e0c;--mut:#6b6866;--line:#e2dfd9;--soft:#f5f4f1;--redt:#c4183a;--bd:#8f8b84}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f0e0c;--ink:#fff;--mut:#aaa69f;--line:#33302c;--soft:#1c1a17;--redt:#ff6f88;--bd:#77726a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f0e0c;--ink:#fff;--mut:#aaa69f;--line:#33302c;--soft:#1c1a17;--redt:#ff6f88;--bd:#77726a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,.big{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5vw,42px)}h2{font-size:21px}p{margin:0}.mut{color:var(--mut)}.big{font-size:clamp(34px,6vw,52px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border-radius:100px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--ink)}.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{max-width:1180px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(104px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+header img{width:44px;display:block}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{color:var(--mut);text-decoration:none;font-size:clamp(11px,3.1vw,14px);font-weight:500;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+nav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+nav a[aria-current]{color:var(--ink);font-weight:700}nav a[aria-current]::before{background:var(--red)}
+nav .dk{display:none}
+@media(min-width:900px){nav .dk{display:flex}nav .mb{display:none}.app{display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:52px;padding:36px 32px 64px}
+header{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;margin:0;position:sticky;top:36px;align-self:start}header img{width:56px;margin-bottom:28px}
+nav{position:static;display:block;border:0;width:100%}nav a{flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;min-height:44px}
+header .set{border:0;padding:0;margin-top:20px;color:var(--mut)}}
+.set[aria-current]{border-color:var(--ink);color:var(--ink)}
+#msg{padding:16px;background:var(--soft);border-radius:12px;margin-bottom:20px}
+</style>
+<div class="app"><header><a href="#start" aria-label="Start"><img alt="Flii Media" src="/rooster/logo.png"></a>
+<nav aria-label="Menu"><a href="#start">Start</a><a href="#rooster">Rooster</a><a href="#uren">Uren</a><a href="#salaris">Salaris</a><a class="dk" href="#overzicht">Maandoverzicht</a><a href="#taken">Taken</a><a class="dk" href="#afspraken">Afspraken</a><a class="dk" href="#verlof">Verlof en ziekte</a><a class="dk" href="#reiskosten">Reiskosten</a><a class="mb" href="#meer">Meer</a></nav>
+<a class="btn set" href="#instellingen">Instellingen</a></header>
+<main><div id="msg" role="status">Je gegevens worden geladen.</div><div id="view"></div></main></div>
+<style>
+#view{display:grid;gap:22px}
+.home{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:640px){.home{grid-template-columns:repeat(2,minmax(0,1fr))}.home .hero{grid-column:1/-1}}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start;color:inherit;text-decoration:none}
+.hero{background:var(--ink);color:var(--bg);border:0;padding:clamp(22px,4vw,38px);text-align:left;justify-items:start;justify-content:stretch;width:100%;border-radius:18px;font-weight:400}
+.hero .big{font-size:clamp(42px,10vw,84px)}
+.lab{display:flex;gap:9px;align-items:center;font-weight:500}
+.bar{height:12px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:var(--line)}.bar b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:100px;padding:3px}.seg button{border:0;min-height:40px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.day .d{font-weight:700;font-size:24px;line-height:1.1;font-family:'Bricolage Grotesque','DM Sans',sans-serif}.day .d small{display:block;font:500 14px/1.4 'DM Sans',sans-serif;color:var(--mut)}
+.day.now .d{color:var(--redt)}.day .c{display:grid;gap:8px}.day .add{justify-self:start;border-color:transparent;color:var(--mut);padding:8px 12px}
+.sh{width:100%;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;font-weight:400;border:1px solid var(--line);background:var(--soft)}
+.sh strong{font-size:20px}.sh.w{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sh span:last-child{grid-column:1/-1}
+.ap{width:100%;border-radius:14px;padding:11px 16px;display:grid;grid-template-columns:9px auto minmax(0,1fr);gap:12px;justify-content:start;text-align:left;font-weight:400;overflow-wrap:anywhere}
+.mon{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));gap:3px}
+.mon>span{font-size:13px;color:var(--mut);text-align:center;padding:4px 0}.mon>button{border-radius:10px;padding:5px 1px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:13px;line-height:1.2;border-color:transparent;background:var(--soft)}
+.mon>button.out{opacity:.45}.mon>button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.mon .t{background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 0;width:100%;text-align:center;font-size:clamp(11px,3.1vw,12.5px);letter-spacing:-.03em}.mon .t.o{background:var(--line);color:var(--ink)}
+.mon .n{font-weight:700;font-size:14px}.mon .today .n{color:var(--redt)}.mon .p{display:none}
+@media(min-width:700px){.mon{gap:6px}.mon>button{min-height:104px;padding:9px}.mon .t br{display:none}.mon .p{display:block}}
+table{width:100%;border-collapse:collapse}td,th{padding:13px 6px;border-top:1px solid var(--line);text-align:right}th{font-weight:500;color:var(--mut);font-size:14px;border:0}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tfoot td{border-top:2px solid var(--ink);font-weight:700}
+.pos{font-weight:700}.neg{color:var(--redt);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kpi .big{font-size:clamp(23px,5.4vw,42px)}.kpi p{font-size:14px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.task .ck{width:28px;height:28px;min-height:0;padding:0;border:2px solid var(--ink);position:relative}.task .ck::after{content:"";position:absolute;inset:-9px}.task .ck[aria-checked=true]{background:var(--ink)}.task .ck[aria-checked=true]::before{content:"";width:10px;height:5px;border:solid var(--bg);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.task .tx{border:0;border-radius:8px;padding:12px 0;display:block;text-align:left;font-weight:400;overflow-wrap:anywhere;background:none}.tx b{font-weight:500}.done b{text-decoration:line-through;color:var(--mut)}.late{color:var(--redt);font-weight:500}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+dialog{border:0;border-radius:20px;padding:24px;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0009}
+form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}form>*{grid-column:1/-1}form>.half{grid-column:auto}
+label{display:grid;gap:5px;font-weight:500;font-size:15px}input,select,textarea{width:100%;min-height:46px;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;font-weight:400}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red);margin:0}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.err{color:var(--redt);font-weight:500}.err:empty{display:none}
+.wd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;border-top:1px solid var(--line);padding:8px 0}.wd .chk{grid-column:1/-1}.wd:not(:has(:checked)) label:not(.chk){display:none}
+@media(min-width:640px){.wd{grid-template-columns:130px repeat(3,minmax(0,1fr));align-items:end}.wd .chk{grid-column:auto}}
+@media(max-width:480px){.row{gap:6px}main .row button,main .row .btn{padding-inline:13px;font-size:15px}}
+.menu a{display:flex;align-items:center;min-height:60px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:19px;font-weight:500}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0;height:100%}.file:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.tot td{border-top:2px solid var(--ink);font-weight:700}caption{text-align:left;font:700 21px/1.2 'Bricolage Grotesque','DM Sans',sans-serif;padding-bottom:8px}
+section.s{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:14px;max-width:640px}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:100px;padding:8px 10px 8px 20px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border:0;text-decoration:underline;padding:6px 10px}#toast span{padding:8px 10px 8px 0}
+</style>
+<style>
+#slot{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#slot[hidden]{display:none}
+#slot form{width:min(340px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#slot img{width:72px;margin-bottom:8px}#slot input{letter-spacing:.3em;font-size:22px;min-height:54px}
+</style>
+<div id="slot"><form id="slotf" novalidate><img src="/rooster/logo.png" alt="Flii Media"><h1 id="slott">Mijn werkrooster</h1><p id="slotp" role="status">Laden</p><div id="slotv" hidden style="display:none;gap:16px"><label id="slotl">Pincode<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12"></label><button class="pri" id="slotb">Openen</button></div></form></div>
+<script>
+/* Eigen inlog en opslag. De app zelf gebruikt dezelfde aanroepen als in Claude. */
+{
+const API='https://zuhxlabepqkjnyprdeub.supabase.co/functions/v1/rooster/',KEY='flii-rooster',q=s=>document.getElementById(s);
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+let token=get(KEY);
+const call=async(a,body,t=token)=>{const c=new AbortController,w=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API+a,{method:body?'POST':'GET',signal:c.signal,cache:'no-store',headers:{...(body?{'Content-Type':'application/json'}:{}),...(t?{Authorization:'Bearer '+t}:{})},body:body?JSON.stringify(body):undefined}),d=await r.json().catch(()=>({}));if(!r.ok)throw{status:r.status,code:d.error||'fout'};return d}finally{clearTimeout(w)}};
+const uitgelogd=()=>{set(KEY,null);location.reload()};
+window.roosterPin=(oud,nieuw)=>call('pin',{oud,nieuw});
+window.roosterUit=()=>call('logout',{}).catch(()=>{}).then(uitgelogd);
+/* gegevens: ophalen bij openen, bij terugkeren en elke minuut */
+const subs=[];let docs=null,schrijf=0,bezig=0;
+const deel=()=>subs.forEach(([c,f])=>f({metadata:{fromCache:false},docs:docs.filter(d=>d.col===c).map(d=>({id:d.id,data:()=>d.data}))}));
+const haal=async()=>{const n=schrijf,d=(await call('docs')).docs;if(n===schrijf&&!bezig||!docs){docs=d;deel()}};
+const stil=()=>{if(docs&&document.visibilityState==='visible')haal().catch(e=>{if(e.status===401)uitgelogd()})};
+document.addEventListener('visibilitychange',stil);addEventListener('online',stil);setInterval(stil,60000);
+const bewaar=async(p,data)=>{const[id,col]=p.split('/').reverse();schrijf++;bezig++;try{await call('doc',{col,id,data});docs=docs.filter(d=>d.col!==col||d.id!==id);if(data)docs.push({col,id,data})}catch(e){if(e.status===401)uitgelogd();throw e}finally{schrijf++;bezig--}};
+const db={collection:p=>({onSnapshot:f=>{subs.push([p.split('/').pop(),f]);queueMicrotask(deel)}}),doc:p=>({set:v=>bewaar(p,v),delete:()=>bewaar(p,null)})};
+const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar;charset=utf-8':'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+/* pincode */
+const tekst=t=>q('slotp').textContent=t,veld=on=>{q('slotv').hidden=!on;q('slotv').style.display=on?'grid':'none'};
+const open=new Promise(klaar=>{
+ const start=async()=>{tekst('Laden');veld(false);try{await haal();q('slot').hidden=true;klaar()}catch(e){if(e.status===401){token=null;set(KEY,null);return vraag()}tekst('Geen verbinding. Controleer je internet.');q('slotf').onsubmit=e=>{e.preventDefault();start()};q('slotl').style.display='none';q('slotb').textContent='Opnieuw proberen';veld(true)}};
+ const vraag=async()=>{let st;try{st=await call('status')}catch{tekst('Geen verbinding. Controleer je internet en vernieuw de pagina.');return}
+  let admin=null;if(!st.ingesteld){try{const s=JSON.parse(get('flii-dash-session')||'null');if(s?.role==='admin'&&s.exp>Date.now())admin=s.token}catch{}if(!admin)return location.replace('/client/?next='+encodeURIComponent('/rooster/'))}
+  q('slotl').style.display='';tekst(admin?'Kies een eigen pincode van minimaal 6 cijfers.':'Voer je pincode in.');q('slotb').textContent=admin?'Pincode instellen':'Openen';q('pin').autocomplete=admin?'new-password':'current-password';q('pin').value='';veld(true);q('pin').focus();let eerste=null;
+  q('slotf').onsubmit=async e=>{e.preventDefault();const pin=q('pin').value.trim();if(!/^\d{6,12}$/.test(pin))return tekst('Gebruik 6 tot 12 cijfers.');
+   if(admin&&!eerste){eerste=pin;q('pin').value='';q('pin').focus();return tekst('Voer dezelfde pincode nog een keer in.')}
+   if(admin&&pin!==eerste){eerste=null;q('pin').value='';return tekst('De pincodes zijn niet gelijk. Kies opnieuw een pincode.')}
+   q('slotb').disabled=true;try{token=(await call(admin?'setup':'login',admin?{admin,pin}:{pin},null)).token;set(KEY,token);q('slotb').disabled=false;start()}
+   catch(x){q('slotb').disabled=false;q('pin').value='';eerste=null;if(x.status===403)return location.replace('/client/?next='+encodeURIComponent('/rooster/'));if(x.status===409)return vraag();tekst(x.status===401?'Deze pincode klopt niet.':x.status===429?'Te veel pogingen. Probeer het over 15 minuten opnieuw.':'Er ging iets mis. Probeer het opnieuw.')}}};
+ token?start():vraag()});
+window.claude={use:async n=>{if(n==='mcp')return null;if(n==='downloads')return downloads;await open;return n==='user'?{id:async()=>'ik'}:n==='db'?db:null}};
+}
+</script>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- Datum en tijd ---------- */
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date()),nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const dow=s=>D(s).getDay()||7,mon=s=>add(s,1-dow(s));
+const weekNr=s=>{const th=D(add(mon(s),3)),y=th.getFullYear();return 1+Math.round((D(mon(iso(th)))-D(mon(y+'-01-04')))/6048e5)};
+const m1=s=>s.slice(0,8)+'01',mEnd=s=>{const d=D(s);return iso(new Date(d.getFullYear(),d.getMonth()+1,0,12))};
+const addM=(s,n)=>{const d=D(s);return iso(new Date(d.getFullYear(),d.getMonth()+n,1,12))};
+const f=(s,o)=>D(s).toLocaleDateString('nl-NL',o);
+const long=s=>f(s,{weekday:'long',day:'numeric',month:'long'}),short=s=>f(s,{weekday:'short',day:'numeric',month:'short'}),mName=s=>f(s,{month:'long',year:'numeric'});
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const rel=s=>s===today()?'Vandaag':s===add(today(),1)?'Morgen':cap(long(s));
+const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
+const hm=m=>{const a=Math.abs(Math.round(m)),h=Math.floor(a/60),r=a%60;return h||!r?h+' u'+(r?' '+r:''):r+' min'};
+const sg=m=>{m=Math.round(m);return m?`<span class="${m>0?'pos':'neg'}">${m>0?'+':'\u2212'}${hm(m)}</span>`:'0 u'};
+const eur=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n);
+const pz=p=>!p?'geen pauze':p%60?p+' min pauze':p/60+' uur pauze';
+const DAG=['','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+const KIND={werk:'Dienst',extra:'Extra uren',ziek:'Ziek',vakantie:'Vakantie',feestdag:'Feestdag',vrijbet:'Vrije dag, betaald',vrij:'Vrij, niet betaald',geruild:'Geruilde dienst'};
+const PRIO={hoog:'Hoog',normaal:'Normaal',laag:'Laag'};
+
+const hc={};
+const hol=s=>{const y=+s.slice(0,4);if(!hc[y]){
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114;
+ const p=y+'-'+pad(Math.floor(q/31))+'-'+pad(q%31+1),kd=dow(y+'-04-27')===7?26:27;
+ hc[y]={[y+'-01-01']:['Nieuwjaarsdag',1],[add(p,-2)]:['Goede Vrijdag',0],[p]:['Eerste paasdag',1],[add(p,1)]:['Tweede paasdag',1],[y+'-04-'+kd]:['Koningsdag',1],[y+'-05-05']:['Bevrijdingsdag',0],[add(p,39)]:['Hemelvaartsdag',1],[add(p,49)]:['Eerste pinksterdag',1],[add(p,50)]:['Tweede pinksterdag',1],[y+'-12-25']:['Eerste kerstdag',1],[y+'-12-26']:['Tweede kerstdag',1]}}
+ return hc[y][s]};
+
+/* ---------- Opslag: een document per item, privé per gebruiker ---------- */
+const COL=['instellingen','diensten','taken','afspraken','reiskosten','agenda'],raw={},pend={},data={},chain={},loaded=new Set();let base=null,db=null;
+COL.forEach(c=>{raw[c]=new Map;pend[c]=new Map;data[c]=new Map});
+const merge=c=>{const m=new Map(raw[c]);pend[c].forEach((v,k)=>v===null?m.delete(k):m.set(k,v));data[c]=m};
+const put=(c,id,v)=>{
+ pend[c].set(id,v);merge(c);render();
+ const key=c+'/'+id,job=async()=>{try{const r=db.doc(base+'/lists/'+c+'/'+id);v===null?await r.delete():await r.set(v);
+  v===null?raw[c].delete(id):raw[c].set(id,v);if(pend[c].get(id)===v)pend[c].delete(id);merge(c);return true}
+  catch(e){console.error(e);if(pend[c].get(id)===v){pend[c].delete(id);merge(c);render();toast('Niet opgeslagen.','Opnieuw proberen',()=>put(c,id,v))}}};
+ return chain[key]=(chain[key]||Promise.resolve()).then(job)};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+/* ---------- Rekenen ---------- */
+const versions=()=>[...data.instellingen].filter(([k])=>k.startsWith('c-')).map(([id,v])=>({...v,id})).sort((a,b)=>a.from<b.from?-1:1);
+const contract=s=>versions().filter(v=>v.from<=s).pop();
+const pay=()=>({mode:'laatste',day:25,weekend:'voor',ot:'zelfde',pct:100,soort:'bruto',inh:0,...data.instellingen.get('betaal')});
+const holFree=()=>data.instellingen.get('feest')?.vrij??true;
+const len=x=>min(x.end)-min(x.start)-(+x.pause||0);
+const cday=s=>{const c=contract(s);if(!c)return 0;const t=Object.values(c.days).reduce((a,x)=>a+len(x),0);return t?(c.days[dow(s)]?len(c.days[dow(s)])/t:0)*c.hours*60:c.hours*60/7};
+const fixedOn=s=>{const x=contract(s)?.days[dow(s)];if(!x)return null;const h=hol(s),off=h?.[1]&&holFree();return{id:'f-'+s,date:s,start:x.start,end:x.end,pause:x.pause,kind:off?'feestdag':'werk',note:''}};
+const shifts=s=>{const r=[];data.diensten.forEach((v,id)=>{if(v.date===s)r.push({...v,id})});if(!data.diensten.has('f-'+s)){const x=fixedOn(s);x&&r.push(x)}return r.sort((a,b)=>a.start<b.start?-1:1)};
+const paid=x=>x.kind==='vrij'?0:len(x),works=x=>['werk','extra','geruild'].includes(x.kind);
+const sum=(a,b)=>{const r={paid:0,con:0,done:0,k:{},over:0,min:0},wk={};const t=today(),n=nowMin();for(let s=a;s<=b;s=add(s,1)){const c0=cday(s),p0=r.paid;r.con+=c0;for(const x of shifts(s)){const p=paid(x);r.paid+=p;if(p)r.k[x.kind]=(r.k[x.kind]||0)+p;if(s<t||s===t&&min(x.end)<=n)r.done+=p}const w=mon(s);wk[w]=(wk[w]||0)+r.paid-p0-c0}Object.values(wk).forEach(d=>{d=Math.round(d);d>0?r.over+=d:r.min-=d});r.diff=Math.round(r.paid-r.con);return r};
+const nextShift=()=>{let s=today();for(let i=0;i<400;i++,s=add(s,1))for(const x of shifts(s))if(works(x)&&(i||min(x.end)>nowMin()))return x};
+const payday=m=>{const p=pay();let e=mEnd(m),s=p.mode==='laatste'?e:m.slice(0,8)+pad(Math.min(+p.day,+e.slice(8)));
+ if(p.mode==='laatste')while(dow(s)>5||hol(s)?.[1])s=add(s,-1);
+ else if(p.weekend!=='zelfde')while(dow(s)>5||hol(s)?.[1])s=add(s,p.weekend==='voor'?-1:1);return s};
+const reis=()=>({km:0,tarief:.25,uit:'zelfde',...data.instellingen.get('reis')});
+const trips=m=>[...data.reiskosten].map(([id,v])=>({...v,id})).filter(t=>t.date.slice(0,7)===m.slice(0,7)).sort((a,b)=>a.date<b.date?-1:1);
+const tripSum=m=>trips(m).reduce((a,t)=>a+Math.round(t.bedrag*100),0)/100;
+const payFor=m=>{const p=pay(),c=contract(mEnd(m))||{salary:0,hours:0},om=p.ot==='zelfde'?m:addM(m,-1),bal=sum(om,mEnd(om)).diff,ot=Math.max(0,bal),hour=c.hours?c.salary*12/52/c.hours:0,extra=ot/60*hour*p.pct/100,total=c.salary+extra,q=reis(),tm=q.uit==='vorige'?addM(m,-1):m,tr=q.uit==='los'?0:tripSum(tm),net=p.soort==='bruto'&&+p.inh?total*(1-p.inh/100):null;
+ return{date:payday(m),m,om,bal,ot,hour,extra,total,base:+c.salary,p,net,tm,tr,los:q.uit==='los',end:(net??total)+tr}};
+const nextPay=()=>{let m=addM(today(),-1);while(payday(m)<today())m=addM(m,1);return payFor(m)};
+const hourly=()=>{const c=contract(today());return c?.hours?c.salary*12/52/c.hours:0};
+
+/* ---------- Schermen ---------- */
+const ui={view:'start',mode:'week',date:today(),um:m1(today()),om:m1(today()),rm:m1(today()),vy:+today().slice(0,4),list:''};
+const apps=s=>[...data.afspraken].map(([id,v])=>({...v,id})).filter(a=>!s||a.date===s).sort((a,b)=>a.date+a.time<b.date+b.time?-1:1);
+const tasks=()=>[...data.taken].map(([id,v])=>({...v,id})).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:Object.keys(PRIO).indexOf(a.prio)-Object.keys(PRIO).indexOf(b.prio));
+const shH=x=>`<button class="sh ${works(x)?'w':''}" data-a="shift" data-i="${esc(x.id)}" data-d="${x.date}"><strong>${x.start} - ${x.end}</strong><span>${hm(paid(x))}</span><span>${KIND[x.kind]}, ${pz(+x.pause)}${x.who?', met '+esc(x.who):''}${x.orig?', was '+short(x.orig.date)+' '+x.orig.start+' - '+x.orig.end:''}${x.note?', '+esc(x.note):''}</span></button>`;
+const apH=(a,d)=>`<button class="ap" data-a="app" data-i="${esc(a.id)}"><i class="dot" style="margin-top:8px"></i><strong>${d?short(a.date)+'<br>':''}${esc(a.time)}${a.end?' - '+esc(a.end):''}</strong><span>${esc(a.title)}${a.who?`<br><span class="mut">Met ${esc(a.who)}</span>`:''}${a.note&&d?`<br><span class="mut" style="white-space:pre-line">${esc(a.note)}</span>`:''}</span></button>`;
+const tkH=t=>{const late=!t.done&&t.due&&t.due<today();return`<div class="task ${t.done?'done':''}"><button class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="${esc(t.title)} afvinken" data-a="tick" data-i="${esc(t.id)}"></button><button class="tx" data-a="task" data-i="${esc(t.id)}"><b>${esc(t.title)}</b><br><span class="mut">${[t.due?`<span class="${late?'late':''}">${late?'Te laat, ':''}${t.due===today()?'vandaag':short(t.due)}</span>`:'',t.prio==='hoog'?'<i class="dot"></i> Hoge prioriteit':PRIO[t.prio]+'e prioriteit',esc(t.list)].filter(Boolean).join(' &middot; ').replace('Normaale','Normale').replace('Laage','Lage')}</span></button></div>`};
+const dayC=s=>{const h=hol(s);return`${h?`<span class="mut">${h[0]}</span>`:''}${[...data.diensten.values()].filter(x=>x.orig?.date===s&&x.date!==s).map(x=>`<span class="mut">Geruild naar ${short(x.date)}</span>`).join('')}${shifts(s).map(shH).join('')}${apps(s).map(a=>apH(a)).join('')}`};
+const calB='<button data-a="cal">Zet in mijn agenda</button>';
+const addRow=`<div class="row"><button data-a="shift">Dienst toevoegen</button><button data-a="app">Afspraak toevoegen</button><button data-a="swap">Dienst ruilen</button><button data-a="period">Verlof of ziek melden</button>${calB}</div>`;
+
+const RS={km:'Kilometers',ov:'Openbaar vervoer',overig:'Overig'},num=n=>(+n).toLocaleString('nl-NL',{maximumFractionDigits:2});
+const mNav=k=>`<div class="row"><button data-a="mn" data-d="${k}" data-i="-1">Vorige</button><button data-a="mn" data-d="${k}" data-i="0">Deze maand</button><button data-a="mn" data-d="${k}" data-i="1">Volgende</button></div>`;
+const vac=y=>{const e=data.instellingen.get('verlof')?.[y],t=today(),d=y<+t.slice(0,4)?y+'-12-31':y>+t.slice(0,4)?y+'-01-01':t;return{eigen:e!=null,uren:(e??4*(contract(d)?.hours||0))*60}};
+const V={
+start(){const n=nextShift(),w=mon(today()),h=sum(w,add(w,6)),p=nextPay(),mx=Math.max(h.paid,h.con,1),tk=tasks().filter(t=>!t.done&&t.due&&t.due<=today()),ap=apps(today());
+ return`<h1>${cap(long(today()))}</h1><div class="home">
+ ${n?`<button class="hero card" data-a="shift" data-i="${esc(n.id)}" data-d="${n.date}"><span class="lab"><i class="dot"></i>Volgende dienst</span><span class="big">${n.start} - ${n.end}</span><span>${rel(n.date)}, ${pz(+n.pause)}, ${hm(paid(n))} betaald</span></button>`:`<div class="hero card"><span class="lab"><i class="dot"></i>Volgende dienst</span><p>Geen dienst gepland.</p></div>`}
+ <a class="card" href="#uren"><span class="lab">Uren in week ${weekNr(today())}</span><span class="big">${hm(h.paid)}</span><span class="bar"><i style="width:${h.paid/mx*100}%"></i><b style="width:${h.done/mx*100}%"></b></span><span class="mut">${hm(h.done)} geweest, contract ${hm(h.con)}${h.diff?', '+(h.diff>0?hm(h.diff)+' overuren':hm(h.diff)+' minuren'):''}</span></a>
+ <a class="card" href="${data.instellingen.has('betaal')?'#salaris':'#instellingen'}"><span class="lab">Volgende uitbetaling</span><span class="big">${eur(p.end)}</span><span class="mut">${rel(p.date)}, ${p.net!=null?'netto (schatting)':p.p.soort}</span>${data.instellingen.has('betaal')?'':'<span class="late">Voorlopige datum. Stel je uitbetalingsdag in.</span>'}</a>
+ <div class="card"><h2>Taken van vandaag</h2><div>${tk.map(tkH).join('')||'<p class="mut">Geen taken voor vandaag.</p>'}</div><button data-a="task" style="justify-self:start">Taak toevoegen</button></div>
+ <div class="card"><h2>Afspraken van vandaag</h2>${ap.map(a=>apH(a)).join('')||'<p class="mut">Geen afspraken vandaag.</p>'}<button data-a="app" style="justify-self:start">Afspraak toevoegen</button></div></div>`},
+rooster(){const wk=ui.mode==='week',w=mon(ui.date),e=add(w,6);
+ const top=`<div class="row sp"><h1>${wk?'Week '+weekNr(w):cap(mName(ui.date))}</h1><div class="seg"><button data-a="mode" data-i="week" aria-pressed="${wk}">Week</button><button data-a="mode" data-i="maand" aria-pressed="${!wk}">Maand</button></div></div>
+ <div class="row sp"><p class="mut">${wk?`${f(w,w.slice(0,7)===e.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'long'})} t/m ${f(e,{day:'numeric',month:'long',year:'numeric'})}, ${hm(sum(w,e).paid)} betaald`:hm(sum(m1(ui.date),mEnd(ui.date)).paid)+' betaald'}</p><div class="row"><button data-a="nav" data-i="-1">Vorige</button><button data-a="nav" data-i="0">Vandaag</button><button data-a="nav" data-i="1">Volgende</button></div></div>`;
+ if(wk)return top+`<div>${[0,1,2,3,4,5,6].map(i=>{const s=add(w,i);return`<div class="day ${s===today()?'now':''}"><div class="d"><small>${cap(f(s,{weekday:'short'}))}</small>${+s.slice(8)}<small>${f(s,{month:'short'})}</small></div><div class="c">${dayC(s)||'<button class="add" data-a="shift" data-d="'+s+'">Dienst toevoegen</button>'}</div></div>`}).join('')}</div>`+addRow;
+ let g='<span>Wk</span>'+DAG.slice(1).map(d=>`<span>${d.slice(0,2)}</span>`).join('');
+ for(let s=mon(m1(ui.date));s<=mEnd(ui.date);s=add(s,7)){g+=`<span style="align-self:center">${weekNr(s)}</span>`;for(let i=0;i<7;i++){const d=add(s,i),x=shifts(d),a=apps(d);
+  g+=`<button data-a="pick" data-d="${d}" aria-label="${long(d)}${x.map(q=>', '+KIND[q.kind]+' '+q.start+' tot '+q.end).join('')}${a.length?', '+a.length+' afspraak':''}" aria-pressed="${d===ui.date}" class="${d.slice(0,7)!==ui.date.slice(0,7)?'out':''} ${d===today()?'today':''}"><span class="n">${+d.slice(8)}</span>${x.map(q=>`<span class="t ${works(q)?'':'o'}">${q.start}<br> ${q.end}<span class="p">${works(q)?pz(+q.pause):KIND[q.kind].split(',')[0]}</span></span>`).join('')}${a.length?'<i class="dot"></i>':''}</button>`}}
+ return top+`<div class="mon">${g}</div><div class="day" style="grid-template-columns:minmax(0,1fr)"><h2>${cap(long(ui.date))}</h2><div class="c">${dayC(ui.date)||'<p class="mut">Geen dienst of afspraak.</p>'}</div></div>`+addRow},
+uren(){const a=ui.um,b=mEnd(a),t=sum(a,b),rows=[];for(let s=mon(a);s<=b;s=add(s,7))rows.push([s,sum(s,add(s,6))]);
+ return`<div class="row sp"><h1>${cap(mName(a))}</h1><div class="row"><button data-a="um" data-i="-1">Vorige</button><button data-a="um" data-i="0">Deze maand</button><button data-a="um" data-i="1">Volgende</button></div></div>
+ <div class="kpi"><div><p class="mut">Betaald</p><p class="big">${hm(t.paid)}</p></div><div><p class="mut">Contract</p><p class="big">${hm(t.con)}</p></div><div><p class="mut">${t.diff<0?'Minuren':'Overuren'}</p><p class="big">${sg(t.diff)}</p></div></div>
+ <p class="mut">${Object.entries(t.k).map(([k,v])=>KIND[k]+' '+hm(v)).join(', ')||'Geen uren in deze maand.'}</p>
+ <table><thead><tr><th>Week</th><th>Betaald</th><th>Contract</th><th>Over of min</th></tr></thead><tbody>${rows.map(([s,r])=>`<tr><td><b>${weekNr(s)}</b> <span class="mut">${f(s,{day:'numeric',month:'short'})}</span></td><td>${hm(r.paid)}</td><td>${hm(r.con)}</td><td>${sg(r.diff)}</td></tr>`).join('')}</tbody></table>
+ <p class="mut">Het maandtotaal telt alleen de dagen in ${f(a,{month:'long'})}. Een week kan in een andere maand doorlopen.</p>`},
+salaris(){const p=nextPay();
+ return`<h1>Salaris</h1><div class="hero card"><span class="lab"><i class="dot"></i>${rel(p.date)}</span><span class="big">${eur(p.end)}</span><span>${p.net!=null?'Netto verwacht (schatting)':'Verwacht, '+p.p.soort}</span></div>
+ ${data.instellingen.has('betaal')?'':'<p><span class="late">Deze datum is voorlopig.</span> <a href="#instellingen" style="color:inherit">Stel je uitbetalingsdag in</a></p>'}
+ <table><tbody><tr><td>Uurloon</td><td>${eur(hourly())}</td></tr><tr><td>Maandsalaris</td><td>${eur(p.base)}</td></tr><tr><td>Overuren ${f(p.om,{month:'long'})}<br><span class="mut">${hm(p.ot)} x ${eur(p.hour*p.p.pct/100)} (${+p.p.pct}%)</span></td><td>${eur(p.extra)}</td></tr></tbody>
+ <tfoot><tr><td>Totaal ${p.p.soort}</td><td>${eur(p.total)}</td></tr>${p.net!=null?`<tr><td>Na ${+p.p.inh}% inhouding</td><td>${eur(p.net)}</td></tr>`:''}${p.tr?`<tr><td>Reiskosten ${f(p.tm,{month:'long'})}</td><td>${eur(p.tr)}</td></tr><tr><td>Totaal met reiskosten</td><td>${eur(p.end)}</td></tr>`:''}</tfoot></table><div><a class="btn" href="#overzicht">Bekijk het maandoverzicht</a></div>
+ ${p.bal<0?`<p class="mut">Je staat in ${f(p.om,{month:'long'})} op ${hm(p.bal)} minuren. Die gaan niet van je maandsalaris af.</p>`:''}`},
+overzicht(){const m=ui.om,t=sum(m,mEnd(m)),p=payFor(m),k=t.k,h=(l,v)=>v?`<tr><td>${l}</td><td>${hm(v)}</td></tr>`:'',ex=[];for(let d=m;d<=mEnd(m);d=add(d,1))ex.push(...shifts(d).filter(x=>x.kind==='extra'||x.kind==='geruild'));
+ return`<div class="row sp"><h1>${cap(mName(m))}</h1>${mNav('om')}</div>
+ <table><caption>Uren</caption><tbody>${h('Gewone diensten',k.werk)}${h('Geruilde diensten',k.geruild)}${h('Extra uren',k.extra)}${h('Vakantie',k.vakantie)}${h('Vrije dagen, betaald',k.vrijbet)}${h('Ziek',k.ziek)}${h('Feestdagen',k.feestdag)}</tbody><tbody><tr class="tot"><td>Totaal betaalde uren</td><td>${hm(t.paid)}</td></tr><tr><td>Contracturen</td><td>${hm(t.con)}</td></tr><tr><td>Overuren</td><td>${hm(t.over)}</td></tr><tr><td>Minuren</td><td>${hm(t.min)}</td></tr><tr class="tot"><td>Saldo</td><td>${sg(t.diff)}</td></tr></tbody></table>
+ <table><caption>Verwacht salaris</caption><tbody><tr><td>Uitbetaling</td><td>${f(p.date,{day:'numeric',month:'long',year:'numeric'})}</td></tr><tr><td>Uurloon</td><td>${eur(p.hour)}</td></tr><tr><td>Maandsalaris</td><td>${eur(p.base)}</td></tr><tr><td>Overuren ${f(p.om,{month:'long'})}<br><span class="mut">${hm(p.ot)} x ${eur(p.hour*p.p.pct/100)}</span></td><td>${eur(p.extra)}</td></tr><tr class="tot"><td>Totaal ${p.p.soort}</td><td>${eur(p.total)}</td></tr>${p.net!=null?`<tr><td>Na ${+p.p.inh}% inhouding (schatting)</td><td>${eur(p.net)}</td></tr>`:''}<tr><td>Reiskosten ${f(p.tm,{month:'long'})}${p.los?'<br><span class="mut">Apart uitbetaald</span>':''}</td><td>${eur(p.los?tripSum(m):p.tr)}</td></tr><tr class="tot"><td>Totaal verwacht</td><td>${eur(p.end)}</td></tr></tbody></table>
+ <div><h2 style="margin-bottom:10px">Geruild en extra</h2><div class="day" style="grid-template-columns:minmax(0,1fr)"><div class="c">${ex.map(x=>`<span class="mut">${cap(long(x.date))}</span>`+shH(x)).join('')||'<p class="mut">Geen geruilde of extra diensten.</p>'}</div></div></div>`},
+verlof(){const y=ui.vy,L=['vakantie','vrijbet','vrij','ziek'],l=[...data.diensten].map(([id,v])=>({...v,id})).filter(x=>L.includes(x.kind)&&+x.date.slice(0,4)===y).sort((a,b)=>a.date<b.date?-1:1),T=k=>l.filter(x=>x.kind===k),H=k=>T(k).reduce((a,x)=>a+len(x),0),v=vac(y),g=[];
+ l.forEach(x=>{const q=x.groep&&g.find(z=>z[0].groep===x.groep&&z[0].kind===x.kind);q?q.push(x):g.push([x])});const n=k=>new Set(T(k).map(x=>x.date)).size,dn=k=>n(k)+(n(k)===1?' dienst':' diensten');
+ return`<div class="row sp"><h1>Verlof en ziekte ${y}</h1><div class="row"><button data-a="vy" data-i="-1">${y-1}</button><button data-a="vy" data-i="1">${y+1}</button></div></div>
+ <div class="kpi"><div><p class="mut">Vakantietegoed</p><p class="big">${hm(v.uren)}</p></div><div><p class="mut">Opgenomen en gepland</p><p class="big">${hm(H('vakantie'))}</p></div><div><p class="mut">Nog over</p><p class="big ${v.uren<H('vakantie')?'neg':''}">${v.uren<H('vakantie')?'\u2212':''}${hm(v.uren-H('vakantie'))}</p></div></div>
+ ${v.eigen?'':'<p class="mut">Dit tegoed is het wettelijk minimum: vier keer je contracturen per week.</p>'}
+ <div class="row"><button class="pri" data-a="period">Verlof of ziek melden</button><button data-a="vac">Tegoed aanpassen</button></div>
+ <table><thead><tr><th>Soort</th><th>Diensten</th><th>Uren</th></tr></thead><tbody>${L.slice(1).map(k=>`<tr><td>${KIND[k]}</td><td>${n(k)}</td><td>${hm(H(k))}</td></tr>`).join('')}</tbody></table>
+ <div>${g.reverse().map(q=>{const a=q[0],b=q[q.length-1];return`<div class="row sp" style="border-top:1px solid var(--line);padding:12px 0"><span style="flex:1 1 200px"><b>${KIND[a.kind]}</b><br><span class="mut">${a.van?short(a.van)+(a.tot!==a.van?' t/m '+short(a.tot):''):short(a.date)+(b!==a?' t/m '+short(b.date):'')}, ${q.length} ${q.length===1?'dienst':'diensten'}, ${hm(q.reduce((s,x)=>s+len(x),0))}${a.note?'<br>'+esc(a.note):''}</span></span><button data-a="delg" data-i="${esc(q.map(x=>x.id).join(' '))}" aria-label="${KIND[a.kind]} ${short(a.date)} verwijderen">Verwijderen</button></div>`}).join('')||'<p class="mut">Nog niets gemeld in dit jaar.</p>'}</div>`},
+reiskosten(){const m=ui.rm,l=trips(m),q=reis();
+ return`<div class="row sp"><h1>Reiskosten</h1>${mNav('rm')}</div><div><p class="mut">${cap(mName(m))}</p><p class="big">${eur(tripSum(m))}</p></div>
+ <div class="row"><button class="pri" data-a="trip">Reis toevoegen</button><button data-a="fill">Vul gewerkte dagen in</button><button data-a="tset">Afstand en tarief</button></div>
+ <p class="mut">${q.km?`${num(q.km)} km per werkdag, ${eur(q.tarief)} per km`:'Stel eerst je afstand per werkdag in.'}</p>
+ <div>${l.map(t=>`<button class="ap" style="grid-template-columns:minmax(0,1fr) auto;margin-bottom:8px;justify-content:stretch" data-a="trip" data-i="${esc(t.id)}"><span><b>${cap(short(t.date))}</b><br><span class="mut">${RS[t.soort]}${t.soort==='km'?`, ${num(t.km)} km x ${eur(t.tarief)}`:''}${t.note?', '+esc(t.note):''}</span></span><strong>${eur(t.bedrag)}</strong></button>`).join('')||'<p class="mut">Geen reizen in deze maand.</p>'}</div>`},
+meer(){return`<h1>Meer</h1><div class="menu">${[['afspraken','Afspraken'],['overzicht','Maandoverzicht'],['verlof','Verlof en ziekte'],['reiskosten','Reiskosten'],['instellingen','Instellingen en back-up']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</div>`},
+taken(){const all=tasks(),ls=[...new Set(all.map(t=>t.list).filter(Boolean))].sort();if(!ls.includes(ui.list))ui.list='';const q=all.filter(t=>!ui.list||t.list===ui.list),o=q.filter(t=>!t.done),d=q.filter(t=>t.done),t=today();
+ const grp=[['Te laat',o.filter(x=>x.due&&x.due<t)],['Vandaag',o.filter(x=>x.due===t)],['Later',o.filter(x=>x.due>t)],['Zonder deadline',o.filter(x=>!x.due)]];
+ return`<div class="row sp"><h1>Taken</h1><div class="row">${calB}<button class="pri" data-a="task">Taak toevoegen</button></div></div>${ls.length?`<div class="row">${['',...ls].map(l=>`<button data-a="list" data-i="${esc(l)}" class="${l===ui.list?'pri':''}" aria-pressed="${l===ui.list}">${esc(l||'Alle lijsten')}</button>`).join('')}</div>`:''}
+ ${o.length?grp.filter(g=>g[1].length).map(g=>`<div><h2 style="margin-bottom:10px">${g[0]}</h2>${g[1].map(tkH).join('')}</div>`).join(''):`<p class="mut">Geen open taken.</p>`}${d.length?`<details id="dn" ${ui.dn?'open':''}><summary>Afgerond (${d.length})</summary>${d.map(tkH).join('')}</details>`:''}`},
+afspraken(){const a=apps(),t=today(),n=a.filter(x=>x.date>=t),o=a.filter(x=>x.date<t).reverse();
+ return`<div class="row sp"><h1>Afspraken</h1><div class="row">${calB}<button class="pri" data-a="app">Afspraak toevoegen</button></div></div><div style="display:grid;gap:8px">${n.map(x=>apH(x,1)).join('')||'<p class="mut">Geen geplande afspraken.</p>'}</div>${o.length?`<details id="od" ${ui.od?'open':''}><summary>Geweest (${o.length})</summary><div style="display:grid;gap:8px">${o.map(x=>apH(x,1)).join('')}</div></details>`:''}`},
+instellingen(){const c=contract(today())||versions()[0]||{hours:'',salary:'',days:{}},p=pay(),vs=versions();const sel=(id,l,v,o,h)=>`<label class="${h?'half':''}">${l}<select id="${id}">${o.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ return`<h1>Instellingen</h1>
+ <section class="s"><h2>Uitbetaling</h2><form id="fp" novalidate>${sel('p-mode','Uitbetalingsdag',p.mode,[['laatste','Laatste werkdag van de maand'],['dag','Vaste dag van de maand']])}
+ <label data-dag>Dag van de maand<input id="p-day" type="number" inputmode="numeric" min="1" max="31" value="${+p.day}"></label><div data-dag>${sel('p-weekend','Valt die in het weekend of op een feestdag',p.weekend,[['voor','Werkdag ervoor'],['na','Werkdag erna'],['zelfde','Zelfde dag']])}</div>
+ ${sel('p-soort','Maandsalaris is',p.soort,[['bruto','Bruto'],['netto','Netto']],1)}<label class="half" data-inh>Inhouding in %<input id="p-inh" type="number" inputmode="decimal" min="0" max="99" step="any" value="${+p.inh}"></label>
+ <label class="half">Overurentarief in %<input id="p-pct" type="number" inputmode="decimal" min="0" max="400" step="any" value="${+p.pct}"></label>${sel('p-ot','Overuren uitbetaald',p.ot,[['zelfde','In dezelfde maand'],['vorige','Een maand later']],1)}
+ <p class="err" role="alert"></p><div><button class="pri">Uitbetaling opslaan</button></div></form></section>
+ <section class="s"><h2>Contract en vast rooster</h2><form id="fc" novalidate><label class="half">Uren per week<input id="c-hours" type="number" inputmode="decimal" min="0" max="60" step="any" value="${c.hours}"></label><label class="half">Salaris per maand (€)<input id="c-salary" type="number" inputmode="decimal" min="0" step="any" value="${c.salary}"></label>
+ <div>${DAG.slice(1).map((n,i)=>{const x=c.days[i+1],k='c-'+(i+1);return`<div class="wd"><label class="chk"><input type="checkbox" id="${k}-on" ${x?'checked':''}>${n}</label><label>Begin<input type="time" id="${k}-s" value="${x?.start||'09:00'}"></label><label>Einde<input type="time" id="${k}-e" value="${x?.end||'17:00'}"></label><label>Pauze (min)<input type="number" inputmode="numeric" min="0" id="${k}-p" value="${x?+x.pause:30}"></label></div>`}).join('')}</div>
+ <label>Geldt vanaf<input type="date" id="c-from" value="${today()}"></label><p class="mut">Alles van voor deze datum blijft zoals het was.</p><p class="err" role="alert"></p><div><button class="pri">Contract opslaan</button></div></form>
+ ${vs.length>1?`<div>${vs.map((v,i)=>`<div class="row sp" style="border-top:1px solid var(--line);padding:8px 0"><span>${i?'Vanaf '+f(v.from,{day:'numeric',month:'long',year:'numeric'}):'Eerste contract'}: ${+v.hours} uur, ${eur(+v.salary)}</span>${i?`<button data-a="delc" data-i="${esc(v.id)}">Verwijderen</button>`:''}</div>`).join('')}</div>`:''}</section>
+ <section class="s"><h2>Feestdagen</h2><label class="chk"><input type="checkbox" id="h-on" ${holFree()?'checked':''}>Vaste diensten op feestdagen zijn betaald vrij</label></section>
+ <section class="s"><h2>Back-up</h2><div class="row"><button data-a="exp">Exporteer mijn gegevens</button><label class="btn file">Importeer<input type="file" id="imp" accept=".json,application/json"></label></div></section>
+ <section class="s"><div class="row"><button data-a="pin">Pincode wijzigen</button><button data-a="uit">Uitloggen</button></div></section>`}
+};
+const sync=()=>{const m=$('#p-mode');if(!m)return;document.querySelectorAll('[data-dag]').forEach(e=>e.style.display=m.value==='dag'?'':'none');$('[data-inh]').style.display=$('#p-soort').value==='bruto'?'':'none'};
+let dirty=false,ready=false;
+const render=force=>{if(!ready)return;if(ui.view==='instellingen'&&dirty&&!force)return;
+ const a=document.activeElement,k=a?.dataset?.a?`[data-a="${a.dataset.a}"]`+(a.dataset.i!=null?`[data-i="${CSS.escape(a.dataset.i)}"]`:'')+(a.dataset.d?`[data-d="${a.dataset.d}"]`:''):a?.id?'#'+CSS.escape(a.id):'';
+ $('#view').innerHTML=V[ui.view]();sync();document.querySelectorAll('nav a,.set').forEach(l=>l.hash==='#'+ui.view||l.hash==='#meer'&&['afspraken','overzicht','verlof','reiskosten'].includes(ui.view)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+ if(k&&!$('#dlg').open)$('#view').querySelector(k)?.focus({preventScroll:true})};
+const route=()=>{const h=location.hash.slice(1);if(V[h]||!h){dirty=false;ui.view=h||'start';render(1);scrollTo(0,0)}};
+
+/* ---------- Meldingen en formulieren ---------- */
+let tt;const toast=(t,b,fn)=>{const e=$('#toast');e.replaceChildren(Object.assign(document.createElement('span'),{textContent:t}));if(b){const x=Object.assign(document.createElement('button'),{textContent:b});x.onclick=()=>{e.hidden=true;fn()};e.append(x)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,b?8000:3000)};
+const del=(c,id,t)=>{const old=data[c].get(id);put(c,id,null);toast(t,'Ongedaan maken',()=>put(c,id,old))};
+let cur=null;
+const form=(type,args,title,fields,vals,save,extra)=>{cur={type,args};const d=$('#dlg');
+ d.innerHTML=`<form novalidate><h2>${title}</h2>${fields.map(([k,l,t,o,h])=>`<label class="${h?'half':''}">${l}${t==='select'?`<select id="d-${k}">${Object.entries(o).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select>`:t==='area'?`<textarea id="d-${k}" rows="3"></textarea>`:`<input id="d-${k}" ${t==='decimal'?'type="number" step="any" min="0" inputmode="decimal"':`type="${t}"`} ${t==='number'?'min="0" inputmode="numeric"':''} ${o?`list="dl-${k}"`:''} autocomplete="off">${o?`<datalist id="dl-${k}">${o.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`}</label>`).join('')}<p class="err" role="alert"></p><div class="row"><button class="pri">Opslaan</button><button type="button" data-x>Annuleren</button>${extra?`<button type="button" data-del>${extra[0]}</button>`:''}</div></form>`;
+ fields.forEach(([k])=>$('#d-'+k).value=vals[k]??'');
+ d.querySelector('[data-x]').onclick=()=>d.close();if(extra)d.querySelector('[data-del]').onclick=()=>{d.close();extra[1]()};
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();const v={};fields.forEach(([k])=>v[k]=$('#d-'+k).value.trim());const er=save(v);if(er){const q=d.querySelector('.err');if(q)q.textContent=er}else d.close()};
+ if(!d.open)d.showModal()};
+$('#dlg').addEventListener('close',()=>{cur=null;render()});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')&&e.offsetY<0)$('#dlg').close()});
+const chkT=(s,e,p=0)=>!s||!e?'Vul een begin- en eindtijd in.':min(e)<=min(s)?'De eindtijd moet na de begintijd liggen.':!(p>=0)||min(e)-min(s)<=p?'De pauze is langer dan de dienst.':'';
+const kinds=k=>{const o={...KIND};if(k!=='geruild')delete o.geruild;return o};
+const strip=({id,...x})=>x;
+const O={
+shift({i,d}){const def=ui.view==='rooster'?(ui.mode==='maand'||mon(ui.date)===mon(today())?ui.date:mon(ui.date)):today();
+ const stored=data.diensten.has(i),fx=i?.startsWith('f-'),x=stored?data.diensten.get(i):fx?fixedOn(i.slice(2)):null,v=x||{date:d||def,start:'09:00',end:'13:00',pause:0,kind:'extra',note:''};
+ form('shift',{i,d},x?'Dienst aanpassen':'Dienst toevoegen',[['kind','Soort','select',kinds(v.kind)],['date','Datum','date'],['start','Begin','time',0,1],['end','Einde','time',0,1],['pause','Onbetaalde pauze (minuten)','number'],...(v.kind==='geruild'?[['who','Geruild met','text']]:[]),['note','Reden of notitie','text']],v,n=>{if(!n.date)return'Vul een datum in.';n.pause=+n.pause;const e=chkT(n.start,n.end,n.pause);if(e)return e;if(!n.note&&(n.kind==='extra'||n.kind==='geruild'))return'Vul een reden in.';const o=stored?strip(data.diensten.get(i)):{};if(n.kind!==o.kind)['orig','who','groep','van','tot'].forEach(k=>delete o[k]);put('diensten',i||nid(),{...o,...n})},
+ stored?[fx?'Vaste dienst herstellen':'Verwijderen',()=>del('diensten',i,fx?'Vaste dienst hersteld.':'Dienst verwijderd.')]:null)},
+period(){form('period',{},'Verlof of ziek melden',[['kind','Soort','select',{vakantie:'Vakantie',vrijbet:KIND.vrijbet,vrij:KIND.vrij,ziek:'Ziek'}],['a','Van','date',0,1],['b','Tot en met','date',0,1],['note','Notitie','text']],{kind:'vakantie',a:today(),b:today()},n=>{if(!n.a||!n.b||n.b<n.a)return'Controleer de datums.';if(n.b>add(n.a,366))return'Kies een periode van maximaal een jaar.';const l=[],groep=nid();for(let s=n.a;s<=n.b;s=add(s,1))for(const x of shifts(s))if(x.kind==='werk'&&x.id.startsWith('f-'))l.push(x);if(!l.length)return'In deze periode staan geen vaste diensten.';
+ const old=l.map(x=>[x.id,data.diensten.get(x.id)??null]);l.forEach(({id,...x})=>put('diensten',id,{...x,kind:n.kind,note:n.note,groep,van:n.a,tot:n.b}));toast(l.length+(l.length>1?' diensten':' dienst')+' aangepast.','Ongedaan maken',()=>old.forEach(([k,v])=>put('diensten',k,v)))})},
+swap(){const o={};for(let d=add(today(),-14);d<=add(today(),60);d=add(d,1))for(const x of shifts(d))if(works(x))o[x.id]=x;const k=Object.keys(o);if(!k.length)return toast('Er zijn geen diensten om te ruilen.');const v=o[k.find(i=>o[i].date>=today())||k[0]];
+ form('swap',{},'Dienst ruilen',[['id','Deze dienst geef je weg','select',Object.fromEntries(k.map(i=>[esc(i),short(o[i].date)+', '+o[i].start+' - '+o[i].end]))],['date','Je werkt in plaats daarvan op','date'],['start','Begin','time',0,1],['end','Einde','time',0,1],['pause','Onbetaalde pauze (minuten)','number'],['who','Geruild met','text'],['note','Reden','text']],{...v,date:'',note:'',who:''},n=>{if(!n.date)return'Vul de nieuwe datum in.';const x=o[n.id];n.pause=+n.pause;const e=chkT(n.start,n.end,n.pause);if(e)return e;if(!n.note)return'Vul een reden in.';const{id,...w}=n;put('diensten',id,{...w,kind:'geruild',orig:x.orig||{date:x.date,start:x.start,end:x.end}})});
+ $('#d-id').onchange=e=>{const x=o[e.target.value];['start','end','pause'].forEach(q=>$('#d-'+q).value=x[q])}},
+vac(){const y=ui.vy;form('vac',{},'Vakantietegoed '+y,[['u','Uren in dit jaar, inclusief uren van vorig jaar','decimal']],{u:vac(y).uren/60},n=>{const u=+n.u;if(n.u===''||!(u>=0&&u<=2000))return'Vul een aantal uren in.';put('instellingen','verlof',{...data.instellingen.get('verlof'),[y]:u})})},
+tset(){const q=reis();form('tset',{},'Afstand en tarief',[['km','Kilometers per werkdag, heen en terug','decimal'],['tarief','Vergoeding per kilometer (€)','decimal'],['uit','Uitbetaling','select',{zelfde:'Met het salaris van dezelfde maand',vorige:'Met het salaris een maand later',los:'Los van het salaris'}]],{...q,km:q.km||''},n=>{const v={km:+n.km,tarief:+n.tarief,uit:n.uit};if(!(v.km>=0&&v.km<=2000)||!(v.tarief>=0&&v.tarief<=10))return'Controleer de afstand en het tarief.';put('instellingen','reis',v)})},
+trip({i}){const x=data.reiskosten.get(i),q=reis();form('trip',{i},x?'Reis aanpassen':'Reis toevoegen',[['date','Datum','date',0,1],['soort','Soort','select',RS,1],['km','Kilometers, heen en terug','decimal'],['bedrag','Bedrag (€)','decimal'],['note','Omschrijving','text']],x||{date:ui.rm===m1(today())?today():ui.rm,soort:'km',km:q.km||''},n=>{if(!n.date)return'Vul een datum in.';const v={date:n.date,soort:n.soort,note:n.note};if(n.soort==='km'){v.km=+n.km;v.tarief=x?.tarief??q.tarief;if(!(v.km>0&&v.km<=5000))return'Vul de kilometers in.';v.bedrag=Math.round(v.km*v.tarief*100)/100}else{v.bedrag=Math.round(n.bedrag*100)/100;if(!(v.bedrag>0&&v.bedrag<1e5))return'Vul een bedrag in.'}put('reiskosten',i||nid(),v)},x&&['Verwijderen',()=>del('reiskosten',i,'Reis verwijderd.')]);tripF()},
+cal(){const h=rem(),o={0:'Geen',10:'10 minuten vooraf',30:'30 minuten vooraf',60:'1 uur vooraf',120:'2 uur vooraf',1440:'1 dag vooraf'};form('cal',{},'Zet in mijn agenda',[['dienst','Herinnering voor diensten','select',o],['afspraak','Herinnering voor afspraken','select',o],['taak','Herinnering voor deadlines','select',o]],h,n=>{saveRem(n);ics();return' '});
+ const d=$('#dlg');d.querySelector('.pri').textContent='Download agendabestand';
+ d.querySelector('h2').insertAdjacentHTML('afterend','<p class="mut">Diensten, afspraken en deadlines van de komende 60 dagen.</p>')},
+task({i}){const x=data.taken.get(i),ls=[...new Set(tasks().map(t=>t.list).filter(Boolean))];form('task',{i},x?'Taak aanpassen':'Taak toevoegen',[['title','Taak','text'],['due','Deadline','date',0,1],['prio','Prioriteit','select',PRIO,1],['list','Lijst','text',ls]],x||{prio:'normaal',list:ui.list,due:ui.view==='start'?today():''},n=>{if(!n.title)return'Vul een taak in.';put('taken',i||nid(),{done:false,...x,...n})},x&&['Verwijderen',()=>del('taken',i,'Taak verwijderd.')])},
+app({i,d}){const x=data.afspraken.get(i);form('app',{i,d},x?'Afspraak aanpassen':'Afspraak toevoegen',[['title','Titel','text'],['date','Datum','date'],['time','Begin','time',0,1],['end','Einde (optioneel)','time',0,1],['who','Met wie','text'],['note','Notities','area']],x||{date:d||(ui.view==='rooster'&&ui.mode==='maand'?ui.date:today()),time:'10:00'},n=>{if(!n.title)return'Vul een titel in.';if(!n.date||!n.time)return'Vul een datum en tijd in.';if(n.end&&n.end<=n.time)return'De eindtijd moet na de begintijd liggen.';put('afspraken',i||nid(),n)},x&&['Verwijderen',()=>del('afspraken',i,'Afspraak verwijderd.')])}
+};
+const tripF=()=>{const k=$('#d-soort');if(cur?.type!=='trip')return;const g=()=>{$('#d-km').parentElement.style.display=k.value==='km'?'':'none';$('#d-bedrag').parentElement.style.display=k.value==='km'?'none':''};k.onchange=g;g()};
+/* ---------- Agenda ---------- */
+const rem=()=>({dienst:60,afspraak:30,taak:1440,...data.instellingen.get('herinnering')});
+const saveRem=n=>{const v={dienst:+n.dienst,afspraak:+n.afspraak,taak:+n.taak};if(JSON.stringify(v)!==JSON.stringify(data.instellingen.get('herinnering')))put('instellingen','herinnering',v)};
+const calItems=()=>{const r=[],h=rem(),t=today(),e=add(t,60),n=pad(new Date().getHours())+':'+pad(new Date().getMinutes()),ok=(d,q)=>d>t&&d<e||d===t&&q>n;
+ for(let d=t;d<e;d=add(d,1))for(const x of shifts(d))if(works(x)&&ok(d,x.start))r.push({k:'d-'+x.id,title:x.kind==='werk'?'Dienst':KIND[x.kind],date:d,a:x.start,b:x.end,note:[pz(+x.pause),x.who&&'Geruild met '+x.who,x.note].filter(Boolean).join('\n'),min:h.dienst});
+ apps().forEach(x=>{if(!ok(x.date,x.time))return;const m=Math.min(min(x.time)+60,1439);r.push({k:'a-'+x.id,title:x.title,date:x.date,a:x.time,b:x.end||(m>min(x.time)?pad(Math.floor(m/60))+':'+pad(m%60):'23:59'),note:[x.who&&'Met '+x.who,x.note].filter(Boolean).join('\n'),min:h.afspraak})});
+ tasks().forEach(x=>{if(!x.done&&x.due&&ok(x.due,'09:00'))r.push({k:'t-'+x.id,title:'Deadline: '+x.title,date:x.due,a:'09:00',b:'09:15',note:x.list||'',min:h.taak,free:1})});
+ return r.filter(x=>x.a<x.b)};
+const ask=(title,text,btns)=>{const d=$('#dlg');cur=null;d.innerHTML=`<h2>${title}</h2><p style="margin:14px 0 20px" role="status"></p><div class="row"></div>`;d.querySelector('p').textContent=text;btns.forEach(([t,fn],i)=>{const b=document.createElement('button');b.textContent=t;if(!i&&fn)b.className='pri';b.onclick=()=>fn?fn():d.close();d.querySelector('.row').append(b)});if(!d.open)d.showModal()};
+let dl=null,mc=null;const GC='Google Calendar';
+const saveFile=async(filename,data,okT)=>{if(!dl)return ask('Downloaden lukt hier niet','Open de app in je browser en probeer het opnieuw.',[['Sluiten']]);try{await dl.save({filename,data});$('#dlg').close();toast(okT)}catch(e){if(e?.code==='declined')return;console.error(e);ask('Downloaden lukt hier niet',e?.code==='rate_limited'?'Wacht even en probeer het opnieuw.':'Open de app in je browser op je laptop en probeer het opnieuw.',[['Sluiten']])}};
+const ics=()=>{const l=calItems();if(!l.length)return ask('Niets om toe te voegen','Er staan geen diensten, afspraken of deadlines in de komende 60 dagen.',[['Sluiten']]);
+ const q=t=>t.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c),dt=(d,t)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00',fold=t=>{const c=[...t],o=[];while(c.length)o.push(c.splice(0,36).join(''));return o.join('\r\n ')},st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Flii Media//Mijn werkrooster//NL','CALSCALE:GREGORIAN',...l.flatMap(x=>['BEGIN:VEVENT','UID:'+x.k+'@mijn-werkrooster','DTSTAMP:'+st,'DTSTART:'+dt(x.date,x.a),'DTEND:'+dt(x.date,x.b),'SUMMARY:'+q(x.title),...(x.note?['DESCRIPTION:'+q(x.note)]:[]),...(x.free?['TRANSP:TRANSPARENT']:[]),...(x.min?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x.title),'TRIGGER:-PT'+x.min+'M','END:VALARM']:[]),'END:VEVENT']),'END:VCALENDAR'];
+ return saveFile('werkrooster.ics',out.map(fold).join('\r\n')+'\r\n','Agendabestand gedownload.')};
+const calErr=e=>{console.error(e);const c=e?.code;ask('Google Agenda is niet bijgewerkt',c==='needs_reauth'?'Verbind Google Calendar opnieuw bij de connectors in je Claude-instellingen.':['server_not_connected','server_not_found','selection_required'].includes(c)?'Google Calendar is niet verbonden met Claude. Controleer de connectors in je Claude-instellingen, of gebruik het agendabestand.':['not_in_manifest','approval_required','blocked_by_policy','not_granted','cancelled'].includes(c)?'De app heeft geen toestemming gekregen voor je agenda.':'Er ging iets mis bij Google Calendar. Probeer het later opnieuw.',[['Opnieuw proberen',planCal],['Agendabestand',ics],['Sluiten']])};
+const MK=k=>'[werkrooster:'+k+']';
+const planCal=async()=>{if(!mc)return ask('Google Agenda is hier niet beschikbaar','Gebruik het agendabestand om alles in je agenda te zetten.',[['Agendabestand',ics],['Sluiten']]);
+ ask('Zet in mijn agenda','Je agenda wordt vergeleken.',[['Sluiten']]);
+ try{const ev=[];let pg;do{const x=(await mc.callTool(GC,'list_events',{startTime:today()+'T00:00:00',endTime:add(today(),61)+'T00:00:00',timeZone:'Europe/Amsterdam',pageSize:250,...(pg?{pageToken:pg}:{})})).payload;if(!x||typeof x!=='object')throw{code:'upstream_error'};ev.push(...(x.events||[]));pg=x.nextPageToken}while(pg);
+  const have=new Map,dup=[],byId=new Map(ev.map(e=>[e.id,e]));data.agenda.forEach((v,k)=>{if(byId.has(v.event))have.set(k,v.event)});
+  ev.forEach(e=>{const k=/\[werkrooster:([\w-]+)\]/.exec(e.description||'')?.[1];if(!k)return;have.has(k)&&have.get(k)!==e.id?dup.push([null,e.id]):have.set(k,e.id)});
+  const want=calItems().map(x=>({k:x.k,args:{summary:x.title,startTime:x.date+'T'+x.a+':00',endTime:x.date+'T'+x.b+':00',timeZone:'Europe/Amsterdam',description:(x.note?esc(x.note).replace(/\n/g,'<br>')+'<br><br>':'')+'Mijn werkrooster '+MK(x.k),visibility:'private',availability:x.free?'AVAILABILITY_FREE':'AVAILABILITY_BUSY',...(x.min?{overrideReminders:[{method:'popup',minutes:x.min}]}:{useDefaultReminders:false})}}));
+  const ks=new Set(want.map(x=>x.k)),nw=want.filter(x=>!have.has(x.k)),up=want.filter(x=>have.has(x.k)&&data.agenda.get(x.k)?.hash!==JSON.stringify(x.args)),
+  /* een dienst van vandaag die al begonnen is, blijft staan */
+  rm=[...have].filter(([k,id])=>{const s=byId.get(id)?.start;return!ks.has(k)&&new Date(s?.dateTime||s?.date||0)>new Date}).concat(dup);
+  if(!nw.length&&!up.length&&!rm.length)return ask('Je agenda is bijgewerkt','Er is niets veranderd sinds de vorige keer.',[['Sluiten']]);
+  const pl=(n,t)=>n?n+' '+t:'';ask('Zet in mijn agenda','In je Google Agenda: '+[pl(nw.length,'toevoegen'),pl(up.length,'bijwerken'),pl(rm.length,'verwijderen')].filter(Boolean).join(', ')+'. Alleen afspraken uit deze app worden aangepast.',[['Doorgaan',()=>runCal(nw,up,rm,have)],['Annuleren']])
+ }catch(e){calErr(e)}};
+let busy=false;const runCal=async(nw,up,rm,have)=>{if(busy)return;busy=true;const n=nw.length+up.length+rm.length;let i=0;const st=()=>{const p=$('#dlg p[role=status]');if(p)p.textContent=`${++i} van ${n} bezig. Laat de app open.`};ask('Je agenda wordt bijgewerkt','Bezig.',[]);
+ try{for(const x of nw){st();const p=(await mc.callTool(GC,'create_event',x.args)).payload,id=p?.id||p?.event?.id;if(id)await put('agenda',x.k,{event:id,hash:JSON.stringify(x.args)})}
+  for(const x of up){st();const id=have.get(x.k);await mc.callTool(GC,'update_event',{eventId:id,...x.args});await put('agenda',x.k,{event:id,hash:JSON.stringify(x.args)})}
+  for(const[k,id]of rm){st();await mc.callTool(GC,'delete_event',{eventId:id});if(k&&data.agenda.has(k))await put('agenda',k,null)}
+  ask('Je agenda is bijgewerkt','Wijzig je later iets in de app, klik dan opnieuw op "Zet in mijn agenda".',[['Sluiten']])}catch(e){calErr(e)}finally{busy=false}};
+/* ---------- Back-up ---------- */
+const isD=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&iso(D(v))===v,isT=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v),isN=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,tx=(v,n=500)=>typeof v==='string'?v.slice(0,n):'',isI=v=>typeof v==='string'&&/^[\w-]{1,80}$/.test(v),has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const okS=x=>x&&isT(x.start)&&isT(x.end)&&isN(+x.pause||0,0,1440)&&!chkT(x.start,x.end,+x.pause||0);
+const CL={
+diensten:x=>{if(!isD(x.date)||!okS(x)||!has(KIND,x.kind))return;const o={date:x.date,start:x.start,end:x.end,pause:+x.pause||0,kind:x.kind,note:tx(x.note)};if(x.who)o.who=tx(x.who);if(isI(x.groep))o.groep=x.groep;if(isD(x.van)&&isD(x.tot)){o.van=x.van;o.tot=x.tot}if(x.orig&&isD(x.orig.date)&&isT(x.orig.start)&&isT(x.orig.end))o.orig={date:x.orig.date,start:x.orig.start,end:x.orig.end};return o},
+taken:x=>tx(x.title)&&(!x.due||isD(x.due))&&has(PRIO,x.prio)?{title:tx(x.title),due:x.due||'',prio:x.prio,list:tx(x.list),done:!!x.done}:null,
+afspraken:x=>tx(x.title)&&isD(x.date)&&isT(x.time)&&(!x.end||isT(x.end))?{title:tx(x.title),date:x.date,time:x.time,end:x.end||'',who:tx(x.who),note:tx(x.note,5000)}:null,
+reiskosten:x=>{if(!isD(x.date)||!has(RS,x.soort)||!isN(x.bedrag,0,1e5))return;const o={date:x.date,soort:x.soort,bedrag:x.bedrag,note:tx(x.note)};if(x.soort==='km'){if(!isN(x.km,0,5000)||!isN(x.tarief,0,10))return;o.km=x.km;o.tarief=x.tarief}return o},
+instellingen:(x,id)=>{if(id.startsWith('c-')){if(!isD(x.from)||id!=='c-'+x.from||!isN(x.hours,.01,60)||!isN(x.salary,0,1e6)||!x.days||typeof x.days!=='object')return;const days={};for(const[k,v]of Object.entries(x.days)){if(!/^[1-7]$/.test(k)||!okS(v))return;days[k]={start:v.start,end:v.end,pause:+v.pause||0}}return{from:x.from,hours:x.hours,salary:x.salary,days}}
+ if(id==='betaal')return['laatste','dag'].includes(x.mode)&&isN(x.day,1,31)&&['voor','na','zelfde'].includes(x.weekend)&&['zelfde','vorige'].includes(x.ot)&&['bruto','netto'].includes(x.soort)&&isN(x.pct,0,1e4)&&isN(x.inh,0,99.99)?{mode:x.mode,day:x.day,weekend:x.weekend,ot:x.ot,soort:x.soort,pct:x.pct,inh:x.inh}:null;
+ if(id==='feest')return{vrij:!!x.vrij};if(id==='reis')return isN(x.km,0,2000)&&isN(x.tarief,0,10)&&['zelfde','vorige','los'].includes(x.uit)?{km:x.km,tarief:x.tarief,uit:x.uit}:null;
+ if(id==='verlof'){const e=Object.entries(x).filter(([k,v])=>/^\d{4}$/.test(k)&&isN(v,0,2000));return e.length?Object.fromEntries(e):null}
+ if(id==='herinnering')return['dienst','afspraak','taak'].every(k=>isN(x[k],0,40320))?{dienst:x.dienst,afspraak:x.afspraak,taak:x.taak}:null}};
+const exp=()=>saveFile('werkrooster-back-up-'+today()+'.json',JSON.stringify({app:'mijn-werkrooster',versie:1,gemaakt:new Date().toISOString(),gegevens:Object.fromEntries(Object.keys(CL).map(c=>[c,Object.fromEntries(data[c])]))},null,1),'Back-up gedownload.');
+const same=(a,b)=>{const n=v=>v&&typeof v==='object'?Object.keys(v).sort().map(k=>[k,n(v[k])]):v;return JSON.stringify(n(a))===JSON.stringify(n(b))};
+const imp=async file=>{let j;const bad=()=>ask('Dit bestand kan niet worden geïmporteerd','Kies een back-up die je met deze app hebt gemaakt. Er is niets veranderd.',[['Sluiten']]);if(file.size>2e7)return bad();try{j=JSON.parse(await file.text())}catch{return bad()}
+ if(j?.app!=='mijn-werkrooster'||j.versie!==1||!j.gegevens||typeof j.gegevens!=='object')return bad();const w=[];let skip=0,eq=0,ow=0;
+ for(const c in CL)for(const[id,x]of Object.entries(j.gegevens[c]||{})){const v=isI(id)&&x&&typeof x==='object'?CL[c](x,id):null;if(!v){skip++;continue}const old=data[c].get(id);if(same(old&&CL[c](old,id),v))eq++;else{if(old)ow++;w.push([c,id,v])}}
+ const sk=skip?` ${skip} onleesbare onderdelen worden overgeslagen.`:'';if(!w.length)return ask('Niets te importeren','Alles uit deze back-up staat al in je app.'+sk,[['Sluiten']]);
+ ask('Back-up importeren',`${w.length-ow} onderdelen toevoegen, ${ow} vervangen door de versie uit de back-up. Wat alleen in je app staat, blijft staan.${sk}`,[['Importeren',async()=>{ask('Back-up importeren','Bezig.',[]);let n=0;for(const[c,id,v]of w){if(!await put(c,id,v)&&!(await new Promise(r=>setTimeout(r,2500)),await put(c,id,v)))break;n++;const p=$('#dlg p[role=status]');if(p)p.textContent=`${n} van ${w.length} opgeslagen. Laat de app open.`}
+  dirty=false;ask(n===w.length?'Back-up geïmporteerd':'Import gestopt',`${n} van ${w.length} onderdelen opgeslagen.${n<w.length?' Importeer hetzelfde bestand opnieuw om verder te gaan.':''}`,[['Sluiten']])}],['Annuleren']])};
+const ACT={...O,exp,uit:()=>window.roosterUit(),pin(){form('pin',{},'Pincode wijzigen',[['oud','Huidige pincode','password'],['n1','Nieuwe pincode (6 tot 12 cijfers)','password'],['n2','Nieuwe pincode herhalen','password']],{},n=>{if(!/^\d{6,12}$/.test(n.n1))return'Kies een nieuwe pincode van 6 tot 12 cijfers.';if(n.n1!==n.n2)return'De nieuwe pincodes zijn niet gelijk.';const b=$('#dlg .pri'),z=t=>{const e=$('#dlg .err');if(e)e.textContent=t};b.disabled=true;window.roosterPin(n.oud,n.n1).then(()=>{$('#dlg').close();toast('Pincode gewijzigd.')}).catch(e=>{b.disabled=false;z(e.status===422?'De huidige pincode klopt niet.':e.status===429?'Te veel pogingen. Probeer het over 15 minuten opnieuw.':'Er ging iets mis. Probeer het opnieuw.')});return'Bezig'});cur=null;$('#dlg').querySelectorAll('input').forEach(e=>e.inputMode='numeric')},
+mn({i,d}){ui[d]=i==='0'?m1(today()):addM(ui[d],+i);render()},vy({i}){ui.vy+=+i;render()},
+delg({i}){const l=i.split(' ').map(k=>[k,data.diensten.get(k)]);l.forEach(([k])=>put('diensten',k,null));toast('Verwijderd.','Ongedaan maken',()=>l.forEach(([k,v])=>put('diensten',k,v)))},
+fill(){const q=reis();if(!q.km)return O.tset();const e=mEnd(ui.rm),has=new Set(trips(ui.rm).map(t=>t.date)),l=[];for(let d=ui.rm;d<=e&&d<=today();d=add(d,1))if(!has.has(d)&&shifts(d).some(works))l.push(d);if(!l.length)return toast('Geen nieuwe gewerkte dagen gevonden.');
+ l.forEach(d=>put('reiskosten','w-'+d,{date:d,soort:'km',km:q.km,tarief:q.tarief,bedrag:Math.round(q.km*q.tarief*100)/100,note:'Woon-werk'}));toast(l.length+(l.length===1?' dag':' dagen')+' ingevuld.','Ongedaan maken',()=>l.forEach(d=>put('reiskosten','w-'+d,null)))},
+mode({i}){ui.mode=i;render()},pick({d}){ui.date=d;render()},list({i}){ui.list=i;render()},
+nav({i}){ui.date=i==='0'?today():ui.mode==='week'?add(ui.date,7*i):addM(ui.date,+i);render()},
+um({i}){ui.um=i==='0'?m1(today()):addM(ui.um,+i);render()},
+tick({i}){const t=data.taken.get(i);if(t)put('taken',i,{...t,done:!t.done})},
+delc({i}){dirty=false;del('instellingen',i,'Contract verwijderd.')}};
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]({i:b.dataset.i,d:b.dataset.d})});
+$('#view').addEventListener('toggle',e=>{if(e.target.id)ui[e.target.id]=e.target.open},true);
+$('#view').addEventListener('input',e=>{if(e.target.id==='h-on'||e.target.id==='imp')return;if(ui.view==='instellingen')dirty=true;sync()});
+$('#view').addEventListener('change',e=>{if(e.target.id==='imp'){const x=e.target.files[0];e.target.value='';if(x)imp(x);return}if(e.target.id==='h-on'){put('instellingen','feest',{vrij:e.target.checked});toast('Opgeslagen.')}});
+$('#view').addEventListener('submit',e=>{e.preventDefault();const g=k=>$('#'+k).value,er=t=>e.target.querySelector('.err').textContent=t;
+ const other=()=>{const o=e.target.id==='fp'?'#fc':'#fp';return[...$(o).elements].some(x=>x.id&&(x.type==='checkbox'?x.checked!==x.defaultChecked:x.tagName==='SELECT'?!x.selectedOptions[0].defaultSelected:x.value!==x.defaultValue))};
+ if(e.target.id==='fp'){const v={mode:g('p-mode'),day:+g('p-day'),weekend:g('p-weekend'),soort:g('p-soort'),inh:+g('p-inh'),pct:+g('p-pct'),ot:g('p-ot')};if(!(v.day>=1&&v.day<=31))return er('Kies een dag van 1 tot en met 31.');if(!(v.inh>=0&&v.inh<100)||!(v.pct>=0))return er('Controleer de percentages.');er('');dirty=other();put('instellingen','betaal',v)}
+ else{const v={from:g('c-from'),hours:+g('c-hours'),salary:+g('c-salary'),days:{}};if(!v.from)return er('Vul een ingangsdatum in.');if(!(v.hours>0)||!(v.salary>=0))return er('Vul je uren en salaris in.');for(let i=1;i<8;i++)if($(`#c-${i}-on`).checked){const x={start:g(`c-${i}-s`),end:g(`c-${i}-e`),pause:+g(`c-${i}-p`)},t=chkT(x.start,x.end,x.pause);if(t)return er(DAG[i]+': '+t);v.days[i]=x}
+  if(!versions().length)v.from='2000-01-01';er('');dirty=other();put('instellingen','c-'+v.from,v)}
+ toast('Opgeslagen.')});
+addEventListener('hashchange',route);
+let last='';setInterval(()=>{const k=today()+nowMin();if(k!==last&&!$('#dlg').open&&(ui.view==='start')){last=k;render()}},15000);
+
+/* ---------- Starten ---------- */
+const msg=t=>{$('#msg').hidden=!t;$('#msg').textContent=t};
+const boot=async st=>{
+ if(st?.ui)Object.assign(ui,st.ui);
+ const slow=setTimeout(()=>ready||msg('Laden duurt langer dan normaal. Controleer je internetverbinding.'),10000);
+ const[d,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await u?.id();
+ if(!d||!id){clearTimeout(slow);return msg('Je rooster kon niet worden geopend. Vernieuw de pagina.')}
+ db=d;base='data/users/'+id;window.claude.use('downloads').then(x=>dl=x);window.claude.use('mcp').then(x=>mc=x);
+ const done=()=>{if(ready)return;clearTimeout(slow);ready=true;msg('');const h=location.hash.slice(1);if(V[h])ui.view=h;else if(!versions().length)ui.view='instellingen';render(1);
+  if(st?.dlg&&O[st.dlg.type]){O[st.dlg.type](st.dlg.args);st.dlg.v.forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v});tripF()}
+  if(st?.set&&ui.view==='instellingen'){st.set.forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.type==='checkbox'?e.checked=v:e.value=v});dirty=true;sync()}};
+ COL.forEach(c=>db.collection(base+'/lists/'+c).onSnapshot(s=>{raw[c]=new Map(s.docs.map(x=>[x.id,x.data()]));merge(c);if(s.docs.length||!s.metadata?.fromCache)loaded.add(c);if(loaded.size===COL.length)ready?render():done()},e=>{console.error(e);msg('Je gegevens konden niet worden geladen. Open de app opnieuw.')}))};
+const hot=window.claude?.hot,vals=r=>[...r.querySelectorAll('input,select,textarea')].filter(e=>e.id&&e.id!=='h-on'&&e.type!=='file').map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]);
+hot?.snapshot?.(()=>({ui:{...ui},dlg:cur&&{...cur,v:vals($('#dlg'))},set:dirty?vals($('#view')):null}));
+const go=st=>boot(st).catch(e=>{console.error(e);msg('De app kon niet starten'+(e?.code?' ('+e.code+')':'')+'. Vernieuw de pagina.')});
+hot?.ready?hot.ready(go):go(hot?.data);
+}
+</script></body></html>

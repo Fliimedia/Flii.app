@@ -1,0 +1,5 @@
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+  Header set X-Frame-Options "DENY"
+</IfModule>
