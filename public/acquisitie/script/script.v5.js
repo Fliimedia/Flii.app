@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  /* Het script hangt af van de lijst (?lijst=...), standaard Website. Teksten staan in acq-scripts.v2.js. */
+  /* Het script hangt af van de lijst (?lijst=...), standaard Website. Teksten staan in acq-scripts.v3.js. */
   var LIJST = new URLSearchParams(location.search).get("lijst") || "website";
   if (!window.FliiScripts[LIJST]) LIJST = "website";
   var SCRIPT = window.FliiScripts[LIJST];

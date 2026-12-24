@@ -7,7 +7,8 @@
     { href: "/acquisitie/social-advertising/", titel: "Social advertising" },
     { href: "/acquisitie/social-content/", titel: "Social content creation" },
     { href: "/acquisitie/search-llm/", titel: "Search & LLM advertising" },
-    { href: "/acquisitie/interviews/", titel: "Interviews" },
+    { href: "/acquisitie/interviews/", titel: "Interviews Amstelveen" },
+    { href: "/acquisitie/interviews-de-pijp/", titel: "Interviews De Pijp" },
     { href: "/acquisitie/pakketten/", titel: "Pakketten" },
     { href: "/acquisitie/script/", titel: "Cold call script" }
   ];

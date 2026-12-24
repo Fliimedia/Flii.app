@@ -1,0 +1,104 @@
+{
+ "lijst": "interviews-de-pijp",
+ "titel": "Interviews De Pijp",
+ "leads": [
+  {
+   "id": "annilash",
+   "naam": "AnniLash",
+   "branche": "Schoonheidssalon",
+   "adres": "Van Woustraat 236H, 1073 NC Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 40020060",
+   "website": "https://www.annilashnailbrow.nl/",
+   "eigenaar": "Anni Vu",
+   "signaal": "Lash lift en brow lamination"
+  },
+  {
+   "id": "mehr-lashes",
+   "naam": "Mehr Lashes",
+   "branche": "Schoonheidssalon",
+   "adres": "Ruysdaelkade 245A, 1072 AX Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 45009503",
+   "website": "https://www.mehrlashes.nl/",
+   "signaal": "Lash lift en brow lamination"
+  },
+  {
+   "id": "the-glam-lab",
+   "naam": "The Glam Lab",
+   "branche": "Schoonheidssalon",
+   "adres": "Toldwarsstraat 2H, 1073 RR Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 46695666",
+   "website": "https://theglamlab.nl/",
+   "signaal": "Lash lift en brow lamination"
+  },
+  {
+   "id": "its-a-beauty-affair",
+   "naam": "It's a beauty affair",
+   "branche": "Schoonheidssalon",
+   "adres": "Van Woustraat 195-197, 1074 AN Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 39006356",
+   "website": "https://itsabeautyaffair.nl/",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "derma-beauty",
+   "naam": "Derma Beauty",
+   "branche": "Schoonheidssalon",
+   "adres": "Ceintuurbaan 231H (souterrain), 1074 CW Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 30455918",
+   "website": "https://dermabeautybymalgorzata.mytreatwell.nl/",
+   "eigenaar": "Malgorzata",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "nena-co",
+   "naam": "Nena & Co",
+   "branche": "Schoonheidssalon",
+   "adres": "Ceintuurbaan 23, 1072 ES Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 221 9129",
+   "website": "http://www.nenaco.nl/",
+   "signaal": "Lash lift"
+  },
+  {
+   "id": "flawless-treatments",
+   "naam": "Flawless Treatments",
+   "branche": "Schoonheidssalon",
+   "adres": "Sarphatipark 22H, 1072 PB Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 81910627",
+   "website": "https://www.flawlesstreatments.nl/"
+  },
+  {
+   "id": "dualista",
+   "naam": "Dualista",
+   "branche": "Schoonheidssalon",
+   "adres": "Eerste Jan van der Heijdenstraat 115H, 1072 TN Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 33970032",
+   "website": "http://dualista.com/"
+  },
+  {
+   "id": "beauty-lounge-amsterdam",
+   "naam": "Beauty Lounge Amsterdam",
+   "branche": "Schoonheidssalon",
+   "adres": "Van Woustraat 167, 1074 AL Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 675 3535",
+   "website": "http://www.beautylounge.amsterdam/"
+  },
+  {
+   "id": "yana-savciuc-beauty-studio",
+   "naam": "Yana Savciuc Beauty Studio",
+   "branche": "Schoonheidssalon",
+   "adres": "Ceintuurbaan 231H, 1074 CW Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 84105654",
+   "website": "https://yanasavciuc.nl/"
+  }
+ ]
+}

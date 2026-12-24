@@ -1,5 +1,5 @@
 /* Belscripts per acquisitielijst. Gedeeld door het cold call script (/acquisitie/script/) en de leadlijsten.
-   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v2.js). */
+   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v3.js). */
 (function () {
   "use strict";
 
@@ -212,8 +212,9 @@
     })
   };
 
-  SCRIPTS.interviews = {
-    titel: "Interviews", start: "bellen",
+  function interviews(titel, bureau, wie) {
+    var sc = {
+    titel: titel, start: "bellen",
     stappen: basis({
       opening: "Goedemiddag, u spreekt met [naam] van Flii Media. Spreek ik met de eigenaar van [bedrijf]?",
       onderwerp: "een interview met de eigenaar",
@@ -225,7 +226,7 @@
       eigen: {
         toestemming: {
           titel: "Verzoek",
-          zeg: "Wij zijn een marketing- en mediabureau hier in Amstelveen en interviewen lokale ondernemers over hoe ze begonnen zijn, waar ze tegenaan lopen en waar ze trots op zijn. Daar maken we een korte video van voor onze kanalen. Voor u is dat gratis zichtbaarheid, en u mag de video zelf ook gebruiken. Het duurt 10 tot 15 minuten. Lijkt het u leuk om mee te doen?",
+          zeg: "Wij zijn een marketing- en mediabureau " + bureau + " en interviewen " + wie + " over hoe ze begonnen zijn, waar ze tegenaan lopen en waar ze trots op zijn. Daar maken we een korte video van voor onze kanalen. Voor u is dat gratis zichtbaarheid, en u mag de video zelf ook gebruiken. Het duurt 10 tot 15 minuten. Lijkt het u leuk om mee te doen?",
           opties: [o("Ja, leuk", "plannen"), o("Twijfelt", "twijfel"), o("Mail het even", "sturen"), o("Nee", "eind_nee"), o("Niet meer bellen", "eind_nietbellen")]
         },
         twijfel: {
@@ -252,7 +253,11 @@
     })
   };
   /* Interviews heeft geen verkoopdeel: stappen zonder route erheen laten we weg. */
-  ["later", "eind_later", "eind_heeftal"].forEach(function (k) { delete SCRIPTS.interviews.stappen[k]; });
+  ["later", "eind_later", "eind_heeftal"].forEach(function (k) { delete sc.stappen[k]; });
+    return sc;
+  }
+  SCRIPTS.interviews = interviews("Interviews Amstelveen", "hier in Amstelveen", "lokale ondernemers");
+  SCRIPTS["interviews-de-pijp"] = interviews("Interviews De Pijp", "uit Amstelveen", "ondernemers uit de regio");
 
   window.FliiScripts = SCRIPTS;
 })();
