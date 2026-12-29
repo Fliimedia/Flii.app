@@ -10,7 +10,7 @@ const sleutel = (l) => JSON.stringify(l.slice(-8));
 mount(document.getElementById('chat'), {
   groet: 'Hoi, ik ben Flynn. Waar kan ik je mee helpen?',
   voorbeelden: ['Wat doet Flii Media?', 'Past mijn vraag bij jullie?', 'Wie werken er bij Flii?'],
-  onder: 'Flynn is een AI en spreekt met een kopie van Stens stem. Gesprekken bewaren we 30 dagen als tekst.',
+  onder: 'Gespreksgeschiedenis wordt na 30 dagen verwijderd',
   stopt: sluit,
   async vraag(log, opTekst, signal) {
     const eerder = log.slice(0, -1), q = log[log.length - 1].content;

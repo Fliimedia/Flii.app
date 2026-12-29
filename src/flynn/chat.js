@@ -9,7 +9,7 @@ const css = `
   --serif:ui-serif,"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
   font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-canvas{display:block;width:100%;pointer-events:none}
+canvas{display:block;width:100%}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}

@@ -2,6 +2,7 @@
 // createFlynn(canvas) geeft terug:
 //   mode = 'idle' | 'listen' (typen) | 'hear' (spraak) | 'think' | 'speak'
 //   mouth(open 0..1, rond 0..1), look(x, y), frame('full' | 'bust'), onFrame(fn), dispose()
+// Tikken op Flynn = porren (hij schrikt en veert op), ingedrukt houden = aaien (ogen dicht, leunt tegen je hand).
 import * as THREE from 'three';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -297,7 +298,7 @@ export function createFlynn(canvas, opt = {}) {
   const ro = new ResizeObserver(fit); ro.observe(canvas);
 
   /* ---------- beweging ---------- */
-  const st = { open: 0, round: 0, tOpen: 0, tRound: 0, lx: 0, ly: 0, hx: 0, hy: 0, hz: 0, ex: 0, ey: 0, blink: 0, nextBlink: 1.5, sx: 0, sy: 0, nextSac: 1, tilt: 0, nextTilt: 3, energy: 0, gest: 1, wijd: 0, blij: 0 };
+  const st = { open: 0, round: 0, tOpen: 0, tRound: 0, lx: 0, ly: 0, hx: 0, hy: 0, hz: 0, ex: 0, ey: 0, blink: 0, nextBlink: 1.5, sx: 0, sy: 0, nextSac: 1, tilt: 0, nextTilt: 3, energy: 0, gest: 1, wijd: 0, blij: 0, por: 0, porV: 0, porZ: 0, schrik: 0, aai: 0, aaiX: 0, aaiY: 0 };
   const hooks = [], damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   const M4 = new THREE.Matrix4();
   let T = 0;
@@ -305,15 +306,44 @@ export function createFlynn(canvas, opt = {}) {
     mode: 'idle', look(x, y) { st.lx = clamp(x, -1, 1); st.ly = clamp(y, -1, 1); },
     mouth(o, r = 0) { st.tOpen = clamp(o); st.tRound = clamp(r); },
     frame(f) { if (f !== shot) { shot = f; fit(); } }, onFrame(f) { hooks.push(f); }, render: (dt = 0.016) => step(dt),
-    dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); },
+    dispose() { cancelAnimationFrame(raf); stopAai(); ro.disconnect(); io.disconnect(); renderer.dispose(); },
   };
 
+  /* aanraken */
+  let druk = null, aait = false;
+  const punt = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, r }; };
+  const raak = (e) => { // zit de vinger op Flynn zelf, niet op de lege ruimte ernaast?
+    const p = punt(e), vis = 2 * (camera.position.z - 0.5) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const x = (p.x - 0.5) * vis * camera.aspect, y = camera.position.y + (0.5 - p.y) * vis;
+    if (y > 1.95 || y < -2.05) return null;
+    return Math.abs(x) < (y > 1.3 ? 0.65 : y > 0.1 ? 1.02 : y > -1.6 ? 1.45 : 0.7) ? { x, y } : null;
+  };
+  const stopAai = () => { if (druk) clearTimeout(druk.t); druk = null; aait = false; canvas.style.cursor = ''; };
+  const por = (p) => { st.porV = 9; st.porZ = clamp(-p.x * 0.9, -0.5, 0.5) || 0.25; st.schrik = 1; st.blink = 0; st.nextBlink = 0.75; for (const w of vleugels) { w.t = 0.75; w.h = 0.32; } };
+  const neer = (e) => {
+    if (e.button || !e.isPrimary) return; const p = raak(e); if (!p) return;
+    stopAai(); try { canvas.setPointerCapture(e.pointerId); } catch {}
+    druk = { p, t: setTimeout(() => { aait = true; st.aaiX = p.x; st.aaiY = p.y; canvas.style.cursor = 'grabbing'; }, 280) };
+  };
+  const beweeg = (e) => {
+    if (aait) { const p = punt(e); st.aaiX = clamp((p.x - 0.5) * 3.2, -1.2, 1.2); }
+    else if (e.pointerType === 'mouse' && !druk) canvas.style.cursor = raak(e) ? 'grab' : '';
+  };
+  const op_ = () => { if (druk && !aait) por(druk.p); stopAai(); };
+  const menu = (e) => e.preventDefault();
+  canvas.addEventListener('pointerdown', neer); canvas.addEventListener('pointermove', beweeg);
+  canvas.addEventListener('pointerup', op_); canvas.addEventListener('pointercancel', stopAai); canvas.addEventListener('contextmenu', menu);
+  Object.assign(canvas.style, { touchAction: 'pan-y', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent', pointerEvents: 'auto' });
+
   function step(dt) {
+    // por: gedempte veer; aai: rustig in en uit
+    st.porV += (-190 * st.por - 11 * st.porV) * dt; st.por += st.porV * dt;
+    st.schrik = Math.max(0, st.schrik - dt / 0.7); st.aai = damp(st.aai, aait ? 1 : 0, aait ? 5 : 3, dt);
     T += dt; for (const f of hooks) f(dt);
     const talk = api.mode === 'speak', think = api.mode === 'think', typt = api.mode === 'listen', listen = typt || api.mode === 'hear', mv = calm ? 0.25 : 1;
 
     // mond: in rust een lichte glimlach, tijdens praten sluit hij echt bij m, b en p
-    const rust = talk ? 0 : think ? 0.05 : 0.17;
+    const rust = Math.max(talk ? 0 : think ? 0.05 : 0.17, 0.62 * smooth(0.25, 0.8, st.schrik) * (talk ? 0.4 : 1), talk ? 0 : 0.26 * st.aai);
     const doel = Math.max(rust, st.tOpen);
     st.open = damp(st.open, doel, talk ? (doel > st.open ? 34 : 26) : 8, dt);
     st.round = damp(st.round, st.tRound, 18, dt); st.energy = damp(st.energy, talk ? st.open : 0, 5, dt);
@@ -329,37 +359,43 @@ export function createFlynn(canvas, opt = {}) {
     if (think) { gx = 0.55 + 0.25 * Math.sin(T * 0.8); gy = 0.8; }
     if (typt) { gx *= 0.3; gy = -0.6; }
     if (talk) { gx *= 0.45; gy *= 0.3; }
+    if (st.aai > 0.05) { gx = mix(gx, 0, st.aai); gy = mix(gy, 0.1, st.aai); }
     st.ex = damp(st.ex, gx * 0.20 + st.sx, 15, dt); st.ey = damp(st.ey, gy * 0.20 + st.sy, 15, dt);
     if ((st.nextTilt -= dt) < 0) { st.nextTilt = 2.5 + Math.random() * 4; st.tilt = (Math.random() - 0.5) * (talk ? 0.20 : 0.24); }
     st.hy = damp(st.hy, gx * 0.42 + (talk ? Math.sin(T * 1.3) * 0.07 : 0), 4.2, dt);
     st.hx = damp(st.hx, -gy * 0.15 + (talk ? Math.sin(T * 2.1) * 0.03 - st.energy * 0.05 : 0), 5, dt);
     st.hz = damp(st.hz, listen ? 0.13 : think ? -0.11 : st.tilt, 3.2, dt);
-    kop.rotation.set(st.hx * mv, st.hy, st.hz * mv, 'YXZ');
-    const op = Math.sin(T * 1.6) * 0.008 * mv + st.energy * 0.022; kop.position.y = PIVOT + op;
+    // bij aaien leunt de kop tegen de hand en wiegt mee
+    const leun = st.aai * (-st.aaiX * 0.20 + Math.sin(T * 2.6) * 0.045 * mv);
+    kop.rotation.set(st.hx * mv - st.aai * 0.05 - st.por * 0.10, st.hy + st.aai * st.aaiX * 0.10, st.hz * mv * (1 - st.aai) + leun + st.porZ * st.por * 0.55, 'YXZ');
+    const op = Math.sin(T * 1.6) * 0.008 * mv + st.energy * 0.022 + st.por * 0.05; kop.position.y = PIVOT + op;
     uni.uKop.value.setFromMatrix4(M4.makeRotationFromEuler(kop.rotation)); uni.uOp.value = op;
-    kuif.rotation.set(-st.energy * 0.12, 0, Math.sin(T * 2.3) * 0.03 * mv - st.hz * 0.35);
+    kuif.rotation.set(-st.energy * 0.12, 0, Math.sin(T * 2.3) * 0.03 * mv - st.hz * 0.35 - st.porZ * st.por * 1.6);
 
     // knipperen
     if ((st.nextBlink -= dt) < 0) { st.blink = 1; st.nextBlink = Math.random() < 0.18 ? 0.28 : 2 + Math.random() * 3.6; }
     st.blink = Math.max(0, st.blink - dt / 0.22);
-    const dicht = Math.pow(Math.sin(Math.PI * clamp(st.blink)), 0.7);
-    st.wijd = damp(st.wijd, think ? 0.10 : listen ? 0.12 : 0, 6, dt); st.blij = damp(st.blij, talk ? 0.5 + 0.3 * Math.sin(T * 0.9) : 0.25, 3, dt);
+    const dicht = Math.max(Math.pow(Math.sin(Math.PI * clamp(st.blink)), 0.7), smooth(0.1, 0.9, st.aai));
+    st.wijd = damp(st.wijd, st.schrik > 0.3 ? 0.34 : think ? 0.10 : listen ? 0.12 : 0, 6, dt); st.blij = damp(st.blij, talk ? 0.5 + 0.3 * Math.sin(T * 0.9) : 0.25, 3, dt);
     for (const e of ogen) {
       e.u.uBlik.value.set(clamp(-e.s * 0.20 + st.ex, -0.34, 0.34), clamp(st.ey + 0.07, -0.24, 0.26));
-      e.u.uPupil.value = damp(e.u.uPupil.value, 0.46 + (listen ? 0.05 : think ? -0.04 : 0) + st.energy * 0.02, 4, dt);
-      e.op.rotation.x = mix(-1.00 - st.wijd * 1.6 - st.ey * 0.5, 0.30, dicht); e.neer.rotation.x = mix(1.42 - st.blij * 0.42, 0.26, dicht);
+      e.u.uPupil.value = damp(e.u.uPupil.value, 0.46 - 0.09 * smooth(0.2, 0.8, st.schrik) + (listen ? 0.05 : think ? -0.04 : 0) + st.energy * 0.02, 4, dt);
+      // gesloten bij aaien: de naad ligt hoog, als een lachend oog
+      const naad = mix(0, 0.34, st.aai);
+      e.op.rotation.x = mix(-1.00 - st.wijd * 1.6 - st.ey * 0.5, 0.30 - naad, dicht); e.neer.rotation.x = mix(1.42 - st.blij * 0.42, 0.26 - naad, dicht);
       e.op.rotation.z = -e.s * 0.10 * (1 - dicht); e.neer.rotation.z = -e.s * 0.10 * (1 - dicht);
     }
 
     // ademen en gebaren
     const br = Math.sin(T * 1.6) * mv;
     lijf.scale.set(1 + br * 0.006, 1, 1 + br * 0.012 + st.energy * 0.012);
-    flynn.rotation.set(0, st.hy * 0.10, Math.sin(T * 0.55) * 0.010 * mv);
+    flynn.scale.set(1 - st.por * 0.10, 1 + st.por * 0.11, 1 - st.por * 0.10); flynn.position.y = 2.02 * (flynn.scale.y - 1); // voeten blijven staan
+    flynn.rotation.set(0, st.hy * 0.10, Math.sin(T * 0.55) * 0.010 * mv + st.aai * -st.aaiX * 0.03 + st.porZ * st.por * 0.10);
     if (talk && (st.gest -= dt) < 0) { st.gest = 1.3 + Math.random() * 2; const w = vleugels[(Math.random() * 2) | 0]; w.t = 0.30 + Math.random() * 0.45; w.h = 0.7 + Math.random() * 0.6; }
     for (const w of vleugels) {
-      if ((w.h -= dt) < 0 || !talk) w.t = 0;
+      if ((w.h -= dt) < 0) w.t = 0;
       w.v = damp(w.v, w.t * mv, 5, dt);
-      w.piv.rotation.set(-w.v * 0.45, 0, w.s * (br * 0.012 + w.v * (1 + 0.12 * Math.sin(T * 9))));
+      w.piv.rotation.set(-w.v * 0.45, 0, w.s * (br * 0.012 + st.aai * 0.06 + w.v * (1 + 0.12 * Math.sin(T * 9))));
     }
     renderer.render(scene, camera);
   }
