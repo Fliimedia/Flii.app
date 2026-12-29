@@ -1,7 +1,7 @@
 // Flynn, het 3D-model van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
 // Bouwen: npm i --no-save three@0.170.0
-//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v4.js
-//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v3.js
+//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v5.js
+//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v4.js
 //
 // window.Flynn.uil(canvas, { klein })  tekent Flynn en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
@@ -12,7 +12,7 @@
 import { createFlynn } from './vogel.js';
 import { Stem } from './stem.js';
 
-const GROET = 'Hoi, ik ben Flynn, de virtuele medewerker van Flii Media. Waar kan ik je mee helpen?';
+const GROET = /^Hoi, ik ben Flynn\b.*Waar kan ik je mee helpen\?$/; // eerste zin van de agent, bij typen niet tonen
 const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
 const klem = (x) => Math.min(1, Math.max(0, x));
 
@@ -81,7 +81,7 @@ export async function gesprek({ tekst: typen = false, eerder = '', onTekst = () 
     onMessage(m) {
       const tekst = (m.message || '').trim().replace(/\s+apenstaartje\s+flii\s+punt\s+nl/gi, '@flii.nl');
       const wie = m.source === 'ai' || m.role === 'agent' ? 'assistant' : 'user';
-      if (!/[a-z0-9]/i.test(tekst) || (typen && (wie === 'user' || tekst === GROET))) return;
+      if (!/[a-z0-9]/i.test(tekst) || (typen && (wie === 'user' || GROET.test(tekst)))) return;
       if (wie === 'assistant') wacht?.ok(tekst);
       onTekst(wie, tekst);
     },
