@@ -19,11 +19,10 @@ body{background:var(--paper);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,
 button,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--mag);outline-offset:3px}
 .app{height:100dvh;max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) env(safe-area-inset-bottom);display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:14px;padding:18px 0 16px;border-bottom:1px solid var(--line)}
-.foto{position:relative;flex:none;width:60px;height:60px}
-.foto img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.foto::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--mag);opacity:0;transform:scale(calc(1 + var(--v,0)*.22));transition:opacity .2s}
-.app[data-stem="aan"] .foto::before{opacity:1}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+[hidden]{display:none!important}
+.uil{flex:none;height:clamp(110px,34dvh,330px);margin:6px 0 0;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.uil canvas{display:block;width:100%;height:100%;pointer-events:none}
 h1{font:800 24px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .top p{margin:3px 0 0;font-size:14px;color:var(--mid)}
 .home{margin-left:auto;font:800 20px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;padding:10px 0}
@@ -53,17 +52,17 @@ textarea::placeholder{color:var(--soft)}
 .app:not([data-stem="uit"]) .praat{display:none}
 .klein{margin:10px 0 14px;font-size:12.5px;color:var(--soft);text-align:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:460px){.k.praat span{display:none}.k.praat{width:52px;padding:0;justify-content:center}.foto{width:52px;height:52px}}
-@media(prefers-reduced-motion:reduce){.bezig i{animation:none}.foto::before{transform:none}}
+@media(max-width:460px){.k.praat span{display:none}.k.praat{width:52px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.bezig i{animation:none}}
 </style>
 </head>
 <body>
 <main class="app" data-stem="uit">
   <header class="top">
-    <div class="foto"><img src="/chat/flynn.v2.jpg" alt="Flynn" width="60" height="60"></div>
     <div><h1>Flynn</h1><p>Virtuele medewerker van Flii Media</p></div>
     <a class="home" href="https://flii.nl" aria-label="Naar flii.nl">flii<span>.</span></a>
   </header>
+  <div class="uil"><canvas id="uil" role="img" aria-label="Flynn"></canvas></div>
   <div class="log" id="log" role="log" aria-live="polite" aria-label="Gesprek met Flynn"></div>
   <div class="stem"><span id="stand" role="status">Verbinden</span><button type="button" id="demp" aria-pressed="false">Demp</button><button type="button" class="stop" id="stop">Stop</button></div>
   <form id="f">
@@ -74,6 +73,7 @@ textarea::placeholder{color:var(--soft)}
   </form>
   <p class="klein">Flynn is een AI en spreekt met een kopie van Stens stem. Gesprekken bewaren we 30 dagen als tekst.</p>
 </main>
-<script src="/chat/chat.v3.js" defer></script>
+<script src="/chat/flynn3d.v1.js" defer></script>
+<script src="/chat/chat.v4.js" defer></script>
 </body>
 </html>

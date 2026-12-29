@@ -1,0 +1,91 @@
+// Flynn, de 3D-uil van flii.app. Bron van public/chat/flynn3d.v1.js.
+// Bouwen: npm i --no-save three@0.170.0 && npx esbuild src/flynn/flynn.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v1.js
+//
+// window.Flynn.uil(canvas, { klein })  tekent de uil en geeft hem terug
+//   uil.denk(aan)      kijkt omhoog en wacht
+//   uil.zeg(tekst)     beweegt de mond bij een getypt antwoord, zonder geluid
+//   uil.stil()         stopt met praten
+//   uil.luister(g)     volgt het geluid van een ElevenLabs-gesprek, null = los
+// window.Flynn.gesprek(opties)         start een gesproken gesprek
+import { createOwl } from './uil.js';
+import { Stem } from './stem.js';
+
+const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
+const klem = (x) => Math.min(1, Math.max(0, x));
+
+function uil(canvas, { klein = 260 } = {}) {
+  const owl = createOwl(canvas, { accent: 0xe7255a });
+  let denkt = false, g = null, typ = -1e5, luid = 0, stilte = 9, piek = 0.25, vorig = 0;
+  const gemiddeld = (d, a, b) => { let s = 0; const i = Math.floor(a * d.length), j = Math.max(i + 1, Math.floor(b * d.length)); for (let k = i; k < j; k++) s += d[k]; return s / (j - i) / 255; };
+  const kader = () => { const k = canvas.clientHeight < klein ? 'bust' : 'full'; canvas.dataset.kader = k; owl.frame(k); };
+  new ResizeObserver(kader).observe(canvas);
+
+  const stem = new Stem({ mouth: (o, r) => { if (!g) owl.mouth(o, r); }, onFrame: (f) => owl.onFrame(f) });
+  stem.set(false);
+  owl.onFrame((dt) => {
+    if (g) {
+      // Echte stem: volume opent de snavel, de klankkleur bepaalt rond of breed.
+      let v = 0, rond = 0;
+      try {
+        v = g.getOutputVolume();
+        const d = g.getOutputByteFrequencyData();
+        if (d && d.length) { const laag = gemiddeld(d, 0, .06), midden = gemiddeld(d, .1, .3); rond = klem((laag - midden * 1.15) * 2.4); }
+      } catch { /* gesprek net gesloten */ }
+      piek = Math.max(v, piek - dt * 0.05, 0.12); luid = klem(v + 3 * Math.min(1, 1 / (60 * dt)) * (v - vorig)) / piek; vorig = v; // scherper: de meting loopt zelf wat achter
+      stilte = v > 0.015 ? 0 : stilte + dt;
+      const open = stilte > .12 ? 0 : klem((luid - .55) * 1.5);
+      owl.mouth(open, open > .1 ? rond : 0);
+    }
+    owl.mode = g ? (stilte < .45 ? 'speak' : 'hear') : stem.cur ? 'speak' : denkt ? 'think' : performance.now() - typ < 2500 ? 'listen' : 'idle';
+  });
+  addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect(); if (!r.width) return;
+    owl.look((e.clientX - r.left - r.width / 2) / (innerWidth * .45), -(e.clientY - r.top - r.height * .35) / (innerHeight * .5));
+  }, { passive: true });
+  return {
+    owl,
+    denk(aan) { denkt = aan; if (aan) stem.stop(); },
+    typt() { typ = performance.now(); },
+    zeg(tekst) {
+      denkt = false; stem.stop();
+      const kaal = tekst.replace(/[*_`#>]/g, '').replace(/^\s*-\s+/gm, '');
+      for (const z of kaal.match(/[^.!?\n]+(?:[.!?](?!\s)[^.!?\n]*)*[.!?]*/g) || []) if (z.trim()) stem.add(z.trim());
+    },
+    stil() { denkt = false; stem.stop(); },
+    luister(gesprek) { g = gesprek; denkt = false; stilte = 9; stem.stop(); if (!g) owl.mouth(0, 0); },
+  };
+}
+
+let lib = null;
+const laad = () => lib || (lib = new Promise((ok, nee) => {
+  if (window.ElevenLabsClient) return ok(window.ElevenLabsClient);
+  const s = document.createElement('script'); s.src = '/chat/el-client.v1450.js';
+  s.onload = () => ok(window.ElevenLabsClient); s.onerror = () => { lib = null; nee(new Error('script')); };
+  document.head.append(s);
+}));
+
+// Zelfde afspraken als /chat: eerst de microfoon, dan webrtc, anders websocket.
+async function gesprek({ eerder = '', onTekst, onStaat, onEinde }) {
+  if (!navigator.mediaDevices) throw new DOMException('', 'NotFoundError');
+  (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+  const L = await laad();
+  let klaar = false, sessie = null;
+  const einde = () => { if (!klaar) { klaar = true; onEinde(); } };
+  const opties = {
+    agentId: AGENT, textOnly: false, connectionType: 'webrtc',
+    onMessage(m) {
+      const tekst = (m.message || '').trim().replace(/\s+apenstaartje\s+flii\s+punt\s+nl/gi, '@flii.nl');
+      if (/[a-z0-9]/i.test(tekst)) onTekst(m.source === 'ai' || m.role === 'agent' ? 'assistant' : 'user', tekst);
+    },
+    onModeChange(m) { onStaat(m.mode === 'speaking' ? 'praat' : 'luistert'); },
+    onDisconnect: () => { if (sessie) einde(); },
+    onError: (e) => console.error('flynn', e),
+  };
+  try { sessie = await L.Conversation.startSession(opties); }
+  catch { opties.connectionType = 'websocket'; sessie = await L.Conversation.startSession(opties); }
+  if (eerder) sessie.sendContextualUpdate('Eerder in dit gesprek:\n' + eerder);
+  addEventListener('pagehide', () => sessie.endSession());
+  return { sessie, stuur: (t) => sessie.sendUserMessage(t), stop: () => { einde(); return Promise.resolve(sessie.endSession()).catch(() => {}); } };
+}
+
+window.Flynn = { uil, gesprek };
