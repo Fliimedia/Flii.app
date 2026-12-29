@@ -1,7 +1,7 @@
 // Flynn, het 3D-model van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
 // Bouwen: npm i --no-save three@0.170.0
-//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v8.js
-//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v7.js
+//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v9.js
+//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v8.js
 //
 // window.Flynn.uil(canvas)  tekent Flynn en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
