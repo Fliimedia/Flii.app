@@ -2,6 +2,7 @@
 // createFlynn(canvas) geeft terug:
 //   mode = 'idle' | 'listen' (typen) | 'hear' (spraak) | 'think' | 'speak'
 //   mouth(open 0..1, rond 0..1), look(x, y), frame('full' | 'bust'), onFrame(fn), dispose()
+// Met opt.vlieg komt hij eerst van links aanvliegen en landt hij (niet bij 'minder beweging').
 // Tikken op Flynn = porren (hij schrikt en veert op), ingedrukt houden = aaien (ogen dicht, leunt tegen je hand).
 import * as THREE from 'three';
 
@@ -196,7 +197,8 @@ export function createFlynn(canvas, opt = {}) {
   const rimR = new THREE.DirectionalLight(0xffd2b8, 3.0); rimR.position.set(5, 2.6, -3.4);
   const rimL = new THREE.DirectionalLight(0xffc6dc, 2.6); rimL.position.set(-5, 2.2, -3.6);
   const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(4, 0, 6);
-  scene.add(key, rimR, rimL, fill);
+  scene.add(key, key.target, rimR, rimL, fill);
+  const zon = key.position.clone();
 
   const bol = (sx, sy, sz, mat, seg = 32) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, seg, Math.round(seg * 0.75)), mat); m.scale.set(sx, sy, sz); m.castShadow = m.receiveShadow = true; return m; };
   const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
@@ -274,8 +276,9 @@ export function createFlynn(canvas, opt = {}) {
   });
 
   /* poten */
+  const poten = [];
   for (const s of [-1, 1]) {
-    const g = new THREE.Group(); g.position.set(s * 0.37, -1.50, 0.10); flynn.add(g);
+    const g = new THREE.Group(); g.position.set(s * 0.37, -1.50, 0.10); flynn.add(g); poten.push(g);
     const been = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.066, 0.44, 20), poot); been.position.y = -0.20; been.castShadow = been.receiveShadow = true; g.add(been);
     for (const [a, l] of [[-0.95, 0.30], [0.0, 0.30], [0.95, 0.30], [Math.PI, 0.20]]) {
       const t = new THREE.Group(); t.position.y = -0.445; t.rotation.y = a + s * 0.22; g.add(t);
@@ -309,10 +312,34 @@ export function createFlynn(canvas, opt = {}) {
     dispose() { cancelAnimationFrame(raf); stopAai(); ro.disconnect(); io.disconnect(); renderer.dispose(); },
   };
 
+  /* aanvliegen: plek en grootte in beeld (x, y, schaal), daarna omgerekend naar diepte */
+  const DUUR = 2.7;
+  let vlucht = opt.vlieg && !calm ? { t: 0, x: 0, y: 0, yaw: 0, rol: 0, slag: 0 } : null;
+  const baan = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)], false, 'centripetal');
+  function vlieg(dt) {
+    const f = vlucht; f.t += dt; const t = Math.min(1, f.t / DUUR), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+    const uit = half + 1.0, bocht = Math.min(half * 0.42, 1.35), p = baan.points;
+    p[0].set(-uit, 0.95, 0.34); p[1].set(-uit * 0.42, 0.02, 0.44); p[2].set(bocht, 0.30, 0.60); p[3].set(bocht * 0.35, 0.40, 0.86); p[4].set(0, 0, 1);
+    const u = mix(t, 1 - Math.pow(1 - t, 2), 0.55), a = baan.getPoint(u), k = a.z, C = camera.position;
+    const vx = dt ? (a.x - f.x) / dt : 0; f.x = a.x;
+    const land = smooth(0.70, 0.97, t), neer_ = smooth(0.90, 1, t); // afremmen, dan voeten op de grond
+    f.slag += dt * mix(23, 34, land); const s = Math.sin(f.slag), los = 1 - neer_;
+    flynn.position.set(C.x + (a.x - C.x) / k, C.y + (a.y - s * 0.05 * los - C.y) / k, C.z * (1 - 1 / k));
+    f.yaw = damp(f.yaw, clamp(vx * 0.42, -0.95, 0.95) * los, 7, dt); f.rol = damp(f.rol, clamp(-vx * 0.10, -0.34, 0.34) * los, 6, dt);
+    flynn.rotation.set(mix(0.50, -0.30, land) * los, f.yaw, f.rol, 'YXZ');
+    for (const w of vleugels) w.piv.rotation.set(-0.25 * los, w.s * 0.25 * Math.cos(f.slag) * los, w.s * (1.42 + 0.78 * s) * mix(1, 0.35, neer_));
+    for (const [i, g] of poten.entries()) g.rotation.x = mix(1.0 + 0.10 * Math.sin(f.slag * 0.5 + i * 2), -0.45, land) * los;
+    if (t === 1) { // landen: door de knieen en terugveren
+      vlucht = null; flynn.position.set(0, 0, 0); for (const g of poten) g.rotation.x = 0;
+      st.porV = -11; st.porZ = 0; st.nextBlink = 0.45; for (const w of vleugels) { w.v = 0.5; w.t = 0.45; w.h = 0.22; }
+    }
+    key.position.copy(zon).add(flynn.position); key.target.position.copy(flynn.position);
+  }
+
   /* aanraken */
   let druk = null, aait = false;
   const punt = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, r }; };
-  const raak = (e) => { // zit de vinger op Flynn zelf, niet op de lege ruimte ernaast?
+  const raak = (e) => { if (vlucht) return null; // zit de vinger op Flynn zelf, niet op de lege ruimte ernaast?
     const p = punt(e), vis = 2 * (camera.position.z - 0.5) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const x = (p.x - 0.5) * vis * camera.aspect, y = camera.position.y + (0.5 - p.y) * vis;
     if (y > 1.95 || y < -2.05) return null;
@@ -343,7 +370,7 @@ export function createFlynn(canvas, opt = {}) {
     const talk = api.mode === 'speak', think = api.mode === 'think', typt = api.mode === 'listen', listen = typt || api.mode === 'hear', mv = calm ? 0.25 : 1;
 
     // mond: in rust een lichte glimlach, tijdens praten sluit hij echt bij m, b en p
-    const rust = Math.max(talk ? 0 : think ? 0.05 : 0.17, 0.62 * smooth(0.25, 0.8, st.schrik) * (talk ? 0.4 : 1), talk ? 0 : 0.26 * st.aai);
+    const rust = Math.max(talk ? 0 : think ? 0.05 : 0.17, 0.62 * smooth(0.25, 0.8, st.schrik) * (talk ? 0.4 : 1), talk ? 0 : 0.26 * st.aai, vlucht ? 0.42 : 0);
     const doel = Math.max(rust, st.tOpen);
     st.open = damp(st.open, doel, talk ? (doel > st.open ? 34 : 26) : 8, dt);
     st.round = damp(st.round, st.tRound, 18, dt); st.energy = damp(st.energy, talk ? st.open : 0, 5, dt);
@@ -389,7 +416,7 @@ export function createFlynn(canvas, opt = {}) {
     // ademen en gebaren
     const br = Math.sin(T * 1.6) * mv;
     lijf.scale.set(1 + br * 0.006, 1, 1 + br * 0.012 + st.energy * 0.012);
-    flynn.scale.set(1 - st.por * 0.10, 1 + st.por * 0.11, 1 - st.por * 0.10); flynn.position.y = 2.02 * (flynn.scale.y - 1); // voeten blijven staan
+    flynn.scale.set(1 - st.por * 0.10, 1 + st.por * 0.11, 1 - st.por * 0.10); flynn.position.set(0, 2.02 * (flynn.scale.y - 1), 0); // voeten blijven staan
     flynn.rotation.set(0, st.hy * 0.10, Math.sin(T * 0.55) * 0.010 * mv + st.aai * -st.aaiX * 0.03 + st.porZ * st.por * 0.10);
     if (talk && (st.gest -= dt) < 0) { st.gest = 1.3 + Math.random() * 2; const w = vleugels[(Math.random() * 2) | 0]; w.t = 0.30 + Math.random() * 0.45; w.h = 0.7 + Math.random() * 0.6; }
     for (const w of vleugels) {
@@ -397,6 +424,7 @@ export function createFlynn(canvas, opt = {}) {
       w.v = damp(w.v, w.t * mv, 5, dt);
       w.piv.rotation.set(-w.v * 0.45, 0, w.s * (br * 0.012 + st.aai * 0.06 + w.v * (1 + 0.12 * Math.sin(T * 9))));
     }
+    if (vlucht) vlieg(dt);
     renderer.render(scene, camera);
   }
 
