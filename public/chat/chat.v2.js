@@ -52,7 +52,7 @@
     var eerder = regels.slice(-12).join("\n");
     var zelf = null;
     starten = sluit().then(laad).then(function (L) {
-      return L.Conversation.startSession({
+      var opties = {
         agentId: AGENT,
         textOnly: met === "tekst",
         connectionType: met === "tekst" ? "websocket" : "webrtc",
@@ -69,6 +69,12 @@
           if (bezig) { denk(false); mis(); }
         },
         onError: function (e) { console.error("flynn", e); }
+      };
+      return L.Conversation.startSession(opties).catch(function (e) {
+        // Achter sommige bedrijfsnetwerken lukt webrtc niet: dan via websocket.
+        if (met !== "stem" || app.dataset.stem === "uit") throw e;
+        opties.connectionType = "websocket";
+        return L.Conversation.startSession(opties);
       });
     }).then(function (g) {
       zelf = gesprek = g; soort = met; starten = null;
