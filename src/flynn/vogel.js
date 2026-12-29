@@ -67,7 +67,7 @@ const buigPos = `
 /* ---------- dons ---------- */
 
 // Dons is een stapel dunne schillen om de vorm; per schil blijven alleen de hogere plukjes over.
-const LANG = 0.17;
+const LANG = 0.055, HAAR = 0.215; // onderdons en losse haartjes
 const donsV = `varying float vL; uniform float uLang; uniform float uLagen;`;
 const donsF = `varying float vL; uniform sampler3D uRuis;
   uniform float uFijn;
@@ -82,7 +82,7 @@ const donsF = `varying float vL; uniform sampler3D uRuis;
     a = smoothstep(d - 0.08, d + 0.18, n) * mix(1.0, 0.45, vL * vL);
     float nv = clamp(abs(dot(normalize(N), normalize(Z))), 0.0, 1.0), rand = pow(1.0 - nv, 2.5);
     a *= mix(1.0, smoothstep(0.10, 0.48, nv), smoothstep(0.0, 0.25, vL));
-    float zacht = step(1.4, uFijn); k *= mix(mix(0.62, 1.55, vL), mix(0.92, 1.28, vL), zacht) * mix(mix(0.88, 1.08, n), 1.0, zacht); k += vec3(0.30, 0.045, 0.13) * rand * vL;
+    float zacht = step(1.4, uFijn); k *= mix(mix(0.72, 1.15, vL), mix(0.92, 1.28, vL), zacht) * mix(mix(0.88, 1.08, n), 1.0, zacht); k += vec3(0.30, 0.045, 0.13) * rand * vL;
   }`;
 let ruisT = null;
 function ruis3D() { // herhalende ruis, een keer berekend zodat de telefoon er niet aan hoeft te rekenen
@@ -124,48 +124,76 @@ const vrijGLSL = `
     return vV;
   }`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s));
 
-// losse haartjes langs de omtrek, naar de kijker gedraaid; midden op het lijf zijn ze onzichtbaar
-function sprietGeo(basis, aantal) {
+// hoe de vacht meebeweegt: verplaatsing van de punt, in haarlengtes
+const zwaaiGLSL = `
+  uniform vec3 uZwaai, uHand; uniform vec2 uDraai; uniform float uT, uWind;
+  vec3 zwaai(vec3 P) {
+    vec3 z = uZwaai + vec3(P.z, 0.0, -P.x) * mix(uDraai.x, uDraai.y, smoothstep(-0.62, 0.42, P.y));
+    z += uWind * vec3(sin(uT * 1.7 + P.y * 2.6 + P.x * 1.4), 0.35 * sin(uT * 2.3 + P.x * 3.1), cos(uT * 1.3 + P.y * 2.1));
+    vec2 h = P.xy - uHand.xy; float d = exp(-dot(h, h) * 2.6) * uHand.z * step(0.0, P.z); // de hand duwt de haartjes opzij en plat
+    return z + vec3(h * 1.5, -0.5) * d;
+  }`;
+
+// losse haartjes: verspreid over een vorm, in plukjes die samen een kant op vallen
+function sprietGeo(basis, aantal, plukken, H = 4) {
   const P = basis.attributes.position, N = basis.attributes.normal, I = basis.index, A = V(), B = V(), C = V(), som = [0]; let z = 99;
   const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < I.count; i += 3) { A.fromBufferAttribute(P, I.getX(i)); B.fromBufferAttribute(P, I.getX(i + 1)).sub(A); C.fromBufferAttribute(P, I.getX(i + 2)).sub(A); som.push(som[som.length - 1] + B.cross(C).length()); }
-  const tot = som[som.length - 1], aB = [], aN = [], aR = [];
-  for (let n = 0; n < aantal; n++) {
+  const tot = som[som.length - 1], prik = () => {
     const q = rnd() * tot; let lo = 0, hi = som.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; som[m] <= q ? lo = m : hi = m; }
     let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = [1 - u - v, u, v];
     A.set(0, 0, 0); C.set(0, 0, 0); for (let k = 0; k < 3; k++) { const i = I.getX(lo * 3 + k); A.addScaledVector(B.fromBufferAttribute(P, i), w[k]); C.addScaledVector(B.fromBufferAttribute(N, i), w[k]); }
-    C.normalize(); aB.push(A.x, A.y, A.z); aN.push(C.x, C.y, C.z); aR.push(rnd(), rnd() - 0.5, rnd() - 0.5);
+    C.normalize();
+  };
+  const pk = []; for (let n = 0; n < plukken; n++) { prik(); pk.push([A.x, A.y, A.z, rnd(), rnd() - 0.5]); }
+  const aB = new Float32Array(aantal * 3), aN = new Float32Array(aantal * 3), aR = new Float32Array(aantal * 3), aP = new Float32Array(aantal * 4);
+  for (let n = 0; n < aantal; n++) {
+    prik(); let best = pk[0], dm = 1e9; for (const k of pk) { const d = (k[0] - A.x) ** 2 + (k[1] - A.y) ** 2 + (k[2] - A.z) ** 2; if (d < dm) { dm = d; best = k; } }
+    aB.set([A.x, A.y, A.z], n * 3); aN.set([C.x, C.y, C.z], n * 3); aR.set([rnd(), rnd() - 0.5, rnd() - 0.5], n * 3); aP.set([best[0] - A.x, best[1] - A.y, best[2] - A.z, best[3]], n * 4);
   }
-  const g = new THREE.InstancedBufferGeometry(), pos = [], idx = [], H = 4;
+  const g = new THREE.InstancedBufferGeometry(), pos = [], idx = [];
   for (let j = 0; j <= H; j++) for (const x of [-0.5, 0.5]) pos.push(x, j / H, 0);
   for (let j = 0; j < H; j++) { const a = j * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.instanceCount = aantal;
-  for (const [n, a] of [['aB', aB], ['aN', aN], ['aR', aR]]) g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(a), 3));
+  for (const [n, a, k] of [['aB', aB, 3], ['aN', aN, 3], ['aR', aR, 3], ['aP', aP, 4]]) g.setAttribute(n, new THREE.InstancedBufferAttribute(a, k));
   return g;
 }
-function sprietMateriaal(uni) {
-  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, envMapIntensity: 0.9, side: THREE.DoubleSide });
+// deel: null = het lijf, anders { kleur, lang, kam, eind } voor schouder en veren
+function sprietMateriaal(uni, breed, deel = null) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, envMapIntensity: 0.9, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, uni);
+    Object.assign(s.uniforms, uni, { uBreed: breed }, deel ? { uKleur: { value: deel.kleur }, uKam: { value: deel.kam }, uLH: { value: deel.lang }, uEind: { value: deel.eind } } : {});
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\n attribute vec3 aB, aN, aR; varying vec3 vB; varying float vT; ${vrijGLSL} ${buigGLSL}`)
-      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = aN; if (aB.y < -0.10) objectNormal.y /= ${B}; objectNormal = normalize(kopM(kopW(aB.y)) * objectNormal);'.replace('${B}', BUIK.toFixed(2)))
+      .replace('#include <common>', `#include <common>\n attribute vec3 aB, aN, aR; attribute vec4 aP; varying vec3 vB; varying vec3 vT; uniform float uBreed; ${deel ? 'uniform vec3 uKam; uniform float uLH, uEind;' : ''} ${vrijGLSL} ${zwaaiGLSL} ${buigGLSL}`)
+      .replace('#include <beginnormal_vertex>', deel ? 'vec3 objectNormal = aN;' : `vec3 objectNormal = aN; if (aB.y < -0.10) objectNormal.y /= ${BUIK.toFixed(2)}; objectNormal = normalize(kopM(kopW(aB.y)) * objectNormal);`)
       .replace('#include <begin_vertex>', `
-        vB = aB; vT = position.y; float lv = vrij(aB), lang = ${LANG.toFixed(3)} * lv * (0.58 + 0.50 * aR.x);
-        vec3 transformed = aB + (aN * vT + (vec3(aR.y, 0.0, aR.z) * 0.75 - vec3(0.0, 0.75, 0.0)) * vT * vT) * lang; ${buigPos.replace('kopW(position.y)', 'kopW(aB.y)')}`)
+        float t = position.y; vB = aB; vT = vec3(t, aR.x, aP.w);
+        ${deel ? `
+        float lv = mix(1.0, 0.30, smoothstep(0.15, 0.85, aB.y * uEind)), lang = uLH * lv * (0.65 + 0.55 * aR.x); vec3 kam = uKam, mee = uZwaai * 0.35;`
+        : `
+        // voller op borst en wangen, korter op de kruin; per pluk verschillend
+        float voor = smoothstep(-0.2, 0.5, aB.z), lv = vrij(aB), vol = 0.80 + 0.36 * voor * exp(-pow((aB.y + 0.18) / 0.34, 2.0)) + 0.26 * exp(-pow((aB.y - 0.22) / 0.28, 2.0)) * smoothstep(0.5, 0.8, abs(aB.x)) - 0.16 * smoothstep(1.1, 1.5, aB.y);
+        float lang = ${HAAR.toFixed(3)} * lv * vol * (0.62 + 0.40 * aP.w + 0.34 * aR.x);
+        vec3 kam = normalize(vec3(aB.x * 0.45, -1.0, 0.0) + vec3(aP.w - 0.5, 0.0, 0.0) * 1.1), mee = zwaai(aB);`}
+        kam -= aN * dot(kam, aN); // langs de huid
+        vec3 as1 = ${deel ? 'aN * 0.26 + kam * 0.80' : 'aN * 0.62 + kam * 0.45'} + vec3(aR.y, aR.z, aR.y) * 0.34, as2 = kam * 0.42 - aN * 0.16 + mee;
+        vec3 weg = as1 * t + as2 * t * t; float wl = length(weg); weg *= min(1.0, 1.15 / max(wl, 0.001));
+        vec3 transformed = aB + weg * lang + aP.xyz * 0.62 * t * t * min(1.0, lv * 1.4);
+        ${deel ? '' : buigPos.replace('kopW(position.y)', 'kopW(aB.y)')}`)
       .replace('#include <project_vertex>', `
         vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); vec3 kijk = normalize(-mvPosition.xyz), nn = normalize(normalMatrix * objectNormal);
-        float nv = dot(nn, kijk), rand = smoothstep(0.62, 0.30, nv) * smoothstep(-0.55, -0.20, nv);
-        vec3 zij = cross(nn + normalMatrix * vec3(aR.y, -0.8 * vT, aR.z), kijk); zij /= max(length(zij), 0.001);
-        mvPosition.xyz += zij * position.x * 0.040 * rand * step(0.05, lv) * pow(1.0 - vT, 0.75);
+        vec3 zij = cross(normalize((modelViewMatrix * vec4(as1 + 2.0 * as2 * t, 0.0)).xyz), kijk); zij /= max(length(zij), 0.02);
+        mvPosition.xyz += zij * position.x * uBreed * ${deel ? '0.6' : '1.0'} * mix(0.55, 1.0, lv) * step(0.05, lv) * smoothstep(-0.55, -0.20, dot(nn, kijk)) * pow(1.0 - t, 0.7) * (0.8 + 0.5 * aR.x);
         gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vB; varying float vT;')
-      .replace('#include <color_fragment>', `
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n varying vec3 vB; varying vec3 vT; ${deel ? 'uniform vec3 uKleur;' : ''}`)
+      .replace('#include <color_fragment>', `${deel ? 'vec3 k = uKleur;' : `
         vec3 k = mix(vec3(0.420, 0.008, 0.078), vec3(0.480, 0.010, 0.128), smoothstep(-0.9, 1.3, vB.y));
-        k = mix(k, vec3(0.440, 0.062, 0.235), (1.0 - smoothstep(0.988, 1.0, length(vec2(vB.x / 0.84, (vB.y + 0.76) / 0.77)))) * step(0.0, vB.z));
-        diffuseColor.rgb = k * mix(0.80, 1.45, vT) + vec3(0.20, 0.03, 0.09) * vT;`)
+        k = mix(k, vec3(0.440, 0.062, 0.235), (1.0 - smoothstep(0.96, 1.02, length(vec2(vB.x / 0.84, (vB.y + 0.76) / 0.77)))) * step(0.0, vB.z));
+        k = mix(k, vec3(0.90, 0.13, 0.27), 0.55 * smoothstep(1.05, 0.25, length((vec2(abs(vB.x), vB.y) - vec2(0.735, 0.36)) / vec2(0.20, 0.135))) * step(0.0, vB.z));`}
+        diffuseColor.rgb = k * mix(0.62, 1.42, vT.x) * (0.84 + 0.18 * vT.y + 0.16 * vT.z) + vec3(0.13, 0.02, 0.06) * vT.x * vT.x;`)
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); // niet omklappen op de achterkant
   };
+  m.customProgramCacheKey = () => (deel ? 'spriet-deel' : 'spriet-lijf');
   return m;
 }
 
@@ -174,13 +202,13 @@ function huidMateriaal(uni, dons = 0) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni, dons ? { uRuis: { value: ruis3D() }, uFijn: { value: 1 }, uLang: { value: LANG }, uLagen: m.userData.lagen = { value: dons } } : {});
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${dons ? donsV + ' varying float vV;' + vrijGLSL : ''} ${buigGLSL}`)
+      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${dons ? donsV + ' varying float vV;' + vrijGLSL + zwaaiGLSL : ''} ${buigGLSL}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n if (position.y < -0.10) objectNormal.y /= ${BUIK.toFixed(2)}; objectNormal = normalize(kopM(kopW(position.y)) * objectNormal);`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position;
         #ifdef DONS
           vL = (float(gl_InstanceID) + 1.0) / uLagen; // rond ogen en snavel loopt het dons uit
           vV = vrij(position);
-          transformed += (normal * vL - vec3(0.0, 0.45 * vL * vL, 0.0)) * uLang * vV;
+          transformed += (normal * vL + (zwaai(position) * 0.6 - vec3(0.0, 0.45, 0.0)) * vL * vL) * uLang * vV;
         #endif
         ${buigPos}`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s)));
     s.fragmentShader = s.fragmentShader
@@ -347,16 +375,18 @@ export function createFlynn(canvas, opt = {}) {
   const donker = new THREE.MeshStandardMaterial({ color: 0x2a0a1b, roughness: 0.55 });
 
   const flynn = new THREE.Group(); scene.add(flynn);
-  const uni = { uKop: { value: new THREE.Matrix3() }, uOp: { value: 0 }, uOog: { value: new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...OOG.r, 'YXZ')).transpose()) } };
+  const uni = { uZwaai: { value: V(0, 0, 0) }, uHand: { value: V(0, 0, 0) }, uDraai: { value: new THREE.Vector2() }, uT: { value: 0 }, uWind: { value: calm ? 0 : 0.10 }, uKop: { value: new THREE.Matrix3() }, uOp: { value: 0 }, uOog: { value: new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...OOG.r, 'YXZ')).transpose()) } };
   const lijf = new THREE.Mesh(lijfGeo(lite ? 120 : 176, lite ? 96 : 140), huidMateriaal(uni));
   lijf.customDepthMaterial = diepteMateriaal(uni); lijf.castShadow = lijf.receiveShadow = true; lijf.frustumCulled = false;
   flynn.add(lijf);
-  const LAGEN = lite ? 14 : 22, donzen = [];
+  const LAGEN = lite ? 5 : 8, donzen = [];
   const plak = (geo, mat, ouder) => { const d = new THREE.Mesh(schillen(geo, LAGEN), mat); d.frustumCulled = false; d.receiveShadow = true; d.renderOrder = donzen.length; ouder.add(d); donzen.push(d); return d; };
   plak(lijfGeo(lite ? 72 : 96, lite ? 60 : 76), huidMateriaal(uni, LAGEN), lijf);
-  const spriet = new THREE.Mesh(sprietGeo(lijf.geometry, lite ? 6000 : 11000), sprietMateriaal(uni)); spriet.frustumCulled = false; lijf.add(spriet);
+  const breed = { value: lite ? 0.050 : 0.036 }, haren = [];
+  const beplant = (ouder, geo, n, plukken, deel) => { const h = new THREE.Mesh(sprietGeo(geo, n, plukken, lite ? 3 : 4), sprietMateriaal(uni, breed, deel)); h.frustumCulled = false; h.receiveShadow = true; ouder.add(h); haren.push(h); };
+  beplant(lijf, lijfGeo(72, 60), lite ? 13000 : 30000, lite ? 700 : 1100, null);
   const EEN = V(1, 1, 1), pluis = (m, lang, fijn = 1.5, schaal = EEN, geo = m.geometry) => plak(geo, donsMateriaal(m.material.color, schaal, lang, LAGEN, fijn), m);
-  const veertje = (g, l, b, dik, buig, mat, lang) => { const m = new THREE.Mesh(veerGeo(l, b, dik, buig), mat); m.castShadow = m.receiveShadow = true; g.add(m); pluis(m, lang, 1.7); return m; };
+  const veertje = (g, l, b, dik, buig, mat, lang) => { const m = new THREE.Mesh(veerGeo(l, b, dik, buig), mat); m.castShadow = m.receiveShadow = true; g.add(m); beplant(m, m.geometry, lite ? 260 : 620, 34, { kleur: mat.color, lang: 0.12, kam: V(0, 1, 0), eind: 1 / l }); return m; };
 
   const kop = new THREE.Group(); kop.position.y = PIVOT; kop.scale.setScalar(KOP); flynn.add(kop);
   const K = new THREE.Group(); K.position.y = -PIVOT; kop.add(K); // inhoud in lijfmaten
@@ -407,7 +437,8 @@ export function createFlynn(canvas, opt = {}) {
   const vleugels = [-1, 1].map((s) => {
     const piv = new THREE.Group(); piv.position.set(s * 0.92, -0.02, -0.02); piv.scale.set(0.95, 0.74, 0.86); flynn.add(piv);
     const v = new THREE.Group(); v.rotation.z = s * 0.17; piv.add(v);
-    const schouder = bol(0.155, 0.42, 0.33, roze, 40); schouder.position.set(s * 0.09, -0.38, 0); v.add(schouder); pluis(schouder, 0.07, 1.15, schouder.scale.clone(), new THREE.SphereGeometry(1, 28, 20));
+    const schouder = bol(0.155, 0.42, 0.33, roze, 40); schouder.position.set(s * 0.09, -0.38, 0); v.add(schouder);
+    { const sg = new THREE.SphereGeometry(1, 28, 20).scale(0.155, 0.42, 0.33), h = new THREE.Group(); h.position.copy(schouder.position); v.add(h); beplant(h, sg, lite ? 900 : 2200, 110, { kleur: roze.color, lang: 0.19, kam: V(0, -1, 0), eind: 0 }); }
     for (const [x, y, z, l, b, rz, mat] of [
       [0.03, -0.50, 0.10, 0.98, 0.150, -0.06, veer], [0.10, -0.50, 0.03, 0.96, 0.150, 0.08, roze], [0.155, -0.46, -0.05, 0.88, 0.142, 0.22, veer], [0.19, -0.40, -0.12, 0.76, 0.128, 0.37, roze],
       [0.075, -0.34, 0.17, 0.66, 0.145, -0.02, roze], [0.15, -0.32, 0.09, 0.62, 0.135, 0.16, roze],
@@ -502,6 +533,25 @@ export function createFlynn(canvas, opt = {}) {
   canvas.addEventListener('pointerup', op_); canvas.addEventListener('pointercancel', stopAai); canvas.addEventListener('contextmenu', menu);
   Object.assign(canvas.style, { touchAction: 'pan-y', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent', pointerEvents: 'auto' });
 
+  /* de vacht hangt aan een veer: hij blijft achter bij elke beweging en zwiept na */
+  const vv = { p: V(0, 0, 0), v: V(0, 0, 0), d: [0, 0], dv: [0, 0], x: null, yaw: 0, kop: 0 }, nu_ = V(0, 0, 0), doel_ = V(0, 0, 0);
+  function vacht(dt) {
+    if (dt <= 0) return; const kr = calm ? 0.25 : 1;
+    nu_.set(flynn.position.x + flynn.rotation.z * -0.8, flynn.position.y + st.por * 0.16 + kop.position.y, flynn.position.z);
+    const yaw = flynn.rotation.y, ky = yaw + kop.rotation.y - kop.rotation.z * 0.5;
+    if (!vv.x) { vv.x = nu_.clone(); vv.yaw = yaw; vv.kop = ky; }
+    doel_.copy(nu_).sub(vv.x).multiplyScalar(-0.24 * kr / dt).clampLength(0, 0.95); // achterblijven
+    const c = Math.cos(yaw), sn = Math.sin(yaw), wx = doel_.x; doel_.x = wx * c - doel_.z * sn; doel_.z = wx * sn + doel_.z * c;
+    const td = [clamp(-0.22 * kr * (yaw - vv.yaw) / dt, -0.8, 0.8), clamp(-0.26 * kr * (ky - vv.kop) / dt, -0.8, 0.8)];
+    vv.x.copy(nu_); vv.yaw = yaw; vv.kop = ky;
+    for (let i = 0, n = Math.ceil(dt / 0.012), h = dt / n; i < n; i++) {
+      for (const a of ['x', 'y', 'z']) { vv.v[a] += (210 * (doel_[a] - vv.p[a]) - 9 * vv.v[a]) * h; vv.p[a] += vv.v[a] * h; }
+      for (const k of [0, 1]) { vv.dv[k] += (210 * (td[k] - vv.d[k]) - 9 * vv.dv[k]) * h; vv.d[k] += vv.dv[k] * h; }
+    }
+    uni.uZwaai.value.copy(vv.p); uni.uDraai.value.set(vv.d[0], vv.d[1]); uni.uT.value = T;
+    uni.uHand.value.set(st.aaiX, clamp(st.aaiY + Math.sin(T * 2.6) * 0.12, -1.3, 1.5), st.aai * 1.7);
+  }
+
   function step(dt) {
     // por: gedempte veer; aai: rustig in en uit
     st.porV += (-190 * st.por - 11 * st.porV) * dt; st.por += st.porV * dt;
@@ -565,7 +615,17 @@ export function createFlynn(canvas, opt = {}) {
       w.piv.rotation.set(-w.v * 0.45, 0, w.s * (br * 0.012 + st.aai * 0.06 + w.v * (1 + 0.12 * Math.sin(T * 9))));
     }
     if (vlucht) vlieg(dt);
+    vacht(dt);
     renderer.render(scene, camera);
+  }
+
+  // te traag: eerst minder haartjes, dan zonder onderdons, dan pas glad
+  let trap = 0;
+  function lichter() {
+    trap++;
+    if (trap === 1) { breed.value *= 1.4; for (const h of haren) h.geometry.instanceCount = Math.ceil(h.geometry.instanceCount / 2); }
+    else if (trap === 2) for (const d of donzen) d.visible = false;
+    else for (const h of haren) h.visible = false;
   }
 
   // WebGL kan wegvallen op telefoons; dan niet blijven tekenen
@@ -578,8 +638,7 @@ export function createFlynn(canvas, opt = {}) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     if (!seen || lost || document.hidden || !W) { for (const f of hooks) f(dt); return; }
     step(dt);
-    slow += dt; if (++cnt === 50) { if (slow / 50 > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); fit(); } else if (slow / 50 > 0.045) for (const d of donzen) { // eerst minder lagen, dan pas glad
-      if (d.geometry.instanceCount > 8) { d.geometry.instanceCount = 8; d.material.userData.lagen.value = 8; } else d.visible = spriet.visible = false; } slow = cnt = 0; }
+    slow += dt; if (++cnt === 50) { if (slow / 50 > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); fit(); } else if (slow / 50 > 0.045) lichter(); slow = cnt = 0; }
   }
   fit(); if (!opt.manual) raf = requestAnimationFrame(loop);
   return api;
