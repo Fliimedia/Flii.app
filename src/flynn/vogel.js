@@ -70,12 +70,19 @@ const buigPos = `
 const LANG = 0.17;
 const donsV = `varying float vL; uniform float uLang; uniform float uLagen;`;
 const donsF = `varying float vL; uniform sampler3D uRuis;
-  // grote plukken, daarbinnen haartjes; geeft hoogte van het dons terug
-  float hoogte(vec3 P) { return 0.24 * texture(uRuis, P * 0.52).r + 0.30 * texture(uRuis, P * 1.75 + 0.31).r + 0.46 * texture(uRuis, P * 3.1 + 0.63).r; }
-  void dons(vec3 P, inout vec3 k, out float a) {
-    float n = clamp((hoogte(P) - 0.22) / 0.50, 0.0, 1.0), d = vL * 0.92;
-    a = smoothstep(d - 0.06, d + 0.16, n) * mix(1.0, 0.55, vL * vL);
-    k *= mix(0.60, 1.75, vL) * mix(0.86, 1.08, n);
+  uniform float uFijn;
+  // grote plukken, daarbinnen haartjes; elke laag ruis staat anders gedraaid, zodat er geen strepen ontstaan
+  const mat3 R1 = mat3(0.36, 0.48, -0.80, -0.80, 0.60, 0.0, 0.48, 0.64, 0.60), R2 = mat3(0.70, -0.50, 0.51, 0.10, 0.78, 0.62, -0.71, -0.38, 0.59);
+  void dons(vec3 P, vec3 N, vec3 Z, inout vec3 k, out float a) {
+    P *= uFijn; vec3 g = R1 * P;
+    float groot = texture(uRuis, g * 0.55).r, krul = texture(uRuis, g * 0.80 + 0.5).r - 0.5;
+    P += vec3(krul, 0.0, -krul) * 0.10 * vL;
+    float h = 0.26 * groot + 0.36 * texture(uRuis, R2 * P * 1.55 + 0.31).r + 0.38 * texture(uRuis, R1 * R2 * P * 2.9 + 0.63).r;
+    float n = clamp((h - 0.22) / 0.50, 0.0, 1.0), d = vL * 0.92;
+    a = smoothstep(d - 0.08, d + 0.18, n) * mix(1.0, 0.45, vL * vL);
+    float nv = clamp(abs(dot(normalize(N), normalize(Z))), 0.0, 1.0), rand = pow(1.0 - nv, 2.5);
+    a *= mix(1.0, smoothstep(0.10, 0.48, nv), smoothstep(0.0, 0.25, vL));
+    float zacht = step(1.4, uFijn); k *= mix(mix(0.62, 1.55, vL), mix(0.92, 1.28, vL), zacht) * mix(mix(0.88, 1.08, n), 1.0, zacht); k += vec3(0.30, 0.045, 0.13) * rand * vL;
   }`;
 let ruisT = null;
 function ruis3D() { // herhalende ruis, een keer berekend zodat de telefoon er niet aan hoeft te rekenen
@@ -93,15 +100,71 @@ function ruis3D() { // herhalende ruis, een keer berekend zodat de telefoon er n
 }
 const schillen = (geo, n) => { const g = new THREE.InstancedBufferGeometry(); g.index = geo.index; Object.assign(g.attributes, geo.attributes); g.instanceCount = n; return g; };
 const donsOpt = { transparent: true, depthWrite: false, roughness: 0.8, envMapIntensity: 0.9 };
-function donsMateriaal(kleur, schaal, lang, n) { // voor de losse bollen: vleugels en kuif
+function donsMateriaal(kleur, schaal, lang, n, fijn) { // voor losse delen: vleugels, kuif en oogleden
   const m = new THREE.MeshStandardMaterial({ color: kleur, ...donsOpt });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uRuis: { value: ruis3D() }, uLang: { value: lang }, uLagen: m.userData.lagen = { value: n }, uS: { value: schaal } });
+    Object.assign(s.uniforms, { uRuis: { value: ruis3D() }, uFijn: { value: fijn }, uLang: { value: lang }, uLagen: m.userData.lagen = { value: n }, uS: { value: schaal } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n varying vec3 vP; uniform vec3 uS; ${donsV}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vL = (float(gl_InstanceID) + 1.0) / uLagen; vP = position * uS;
         transformed += (normalize(normal / uS) * uLang * vL - vec3(0.0, uLang * 0.45 * vL * vL, 0.0)) / uS;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n varying vec3 vP; ${donsF}`)
-      .replace('#include <color_fragment>', `{ float da; dons(vP, diffuseColor.rgb, da); diffuseColor.a = da; } if (diffuseColor.a < 0.02) discard;`);
+      .replace('#include <color_fragment>', `{ float da; dons(vP, vNormal, vViewPosition, diffuseColor.rgb, da); diffuseColor.a = da; } if (diffuseColor.a < 0.02) discard;`);
+  };
+  return m;
+}
+
+// lengte van het dons per plek: kort bij ogen en snavel, iets korter op de buik
+const vrijGLSL = `
+  uniform mat3 uOog;
+  float vrij(vec3 P) {
+    vec3 oq = uOog * (vec3(abs(P.x), P.yz) - vec3(OOG_P)) / vec3(OOG_S); float vV;
+    float achter = step(P.z, 0.0), eo = length(oq) - 1.0 + achter * 9.0, eb = length(vec2(P.x / 0.47, (P.y - 0.50) / 0.42)) + achter * 9.0;
+    vV = smoothstep(0.01, 0.07, eo) * mix(0.22, 1.0, smoothstep(0.06, 0.85, eo)) * smoothstep(0.66, 0.80, eb) * mix(0.26, 1.0, smoothstep(0.85, 1.85, eb));
+    vV *= mix(0.62, 1.0, smoothstep(0.85, 1.05, length(vec2(P.x / 0.84, (P.y + 0.76) / 0.77)) + step(P.z, 0.0)));
+    return vV;
+  }`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s));
+
+// losse haartjes langs de omtrek, naar de kijker gedraaid; midden op het lijf zijn ze onzichtbaar
+function sprietGeo(basis, aantal) {
+  const P = basis.attributes.position, N = basis.attributes.normal, I = basis.index, A = V(), B = V(), C = V(), som = [0]; let z = 99;
+  const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < I.count; i += 3) { A.fromBufferAttribute(P, I.getX(i)); B.fromBufferAttribute(P, I.getX(i + 1)).sub(A); C.fromBufferAttribute(P, I.getX(i + 2)).sub(A); som.push(som[som.length - 1] + B.cross(C).length()); }
+  const tot = som[som.length - 1], aB = [], aN = [], aR = [];
+  for (let n = 0; n < aantal; n++) {
+    const q = rnd() * tot; let lo = 0, hi = som.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; som[m] <= q ? lo = m : hi = m; }
+    let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = [1 - u - v, u, v];
+    A.set(0, 0, 0); C.set(0, 0, 0); for (let k = 0; k < 3; k++) { const i = I.getX(lo * 3 + k); A.addScaledVector(B.fromBufferAttribute(P, i), w[k]); C.addScaledVector(B.fromBufferAttribute(N, i), w[k]); }
+    C.normalize(); aB.push(A.x, A.y, A.z); aN.push(C.x, C.y, C.z); aR.push(rnd(), rnd() - 0.5, rnd() - 0.5);
+  }
+  const g = new THREE.InstancedBufferGeometry(), pos = [], idx = [], H = 4;
+  for (let j = 0; j <= H; j++) for (const x of [-0.5, 0.5]) pos.push(x, j / H, 0);
+  for (let j = 0; j < H; j++) { const a = j * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.instanceCount = aantal;
+  for (const [n, a] of [['aB', aB], ['aN', aN], ['aR', aR]]) g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(a), 3));
+  return g;
+}
+function sprietMateriaal(uni) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, envMapIntensity: 0.9, side: THREE.DoubleSide });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uni);
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', `#include <common>\n attribute vec3 aB, aN, aR; varying vec3 vB; varying float vT; ${vrijGLSL} ${buigGLSL}`)
+      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = aN; if (aB.y < -0.10) objectNormal.y /= ${B}; objectNormal = normalize(kopM(kopW(aB.y)) * objectNormal);'.replace('${B}', BUIK.toFixed(2)))
+      .replace('#include <begin_vertex>', `
+        vB = aB; vT = position.y; float lv = vrij(aB), lang = ${LANG.toFixed(3)} * lv * (0.58 + 0.50 * aR.x);
+        vec3 transformed = aB + (aN * vT + (vec3(aR.y, 0.0, aR.z) * 0.75 - vec3(0.0, 0.75, 0.0)) * vT * vT) * lang; ${buigPos.replace('kopW(position.y)', 'kopW(aB.y)')}`)
+      .replace('#include <project_vertex>', `
+        vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); vec3 kijk = normalize(-mvPosition.xyz), nn = normalize(normalMatrix * objectNormal);
+        float nv = dot(nn, kijk), rand = smoothstep(0.62, 0.30, nv) * smoothstep(-0.55, -0.20, nv);
+        vec3 zij = cross(nn + normalMatrix * vec3(aR.y, -0.8 * vT, aR.z), kijk); zij /= max(length(zij), 0.001);
+        mvPosition.xyz += zij * position.x * 0.040 * rand * step(0.05, lv) * pow(1.0 - vT, 0.75);
+        gl_Position = projectionMatrix * mvPosition;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vB; varying float vT;')
+      .replace('#include <color_fragment>', `
+        vec3 k = mix(vec3(0.420, 0.008, 0.078), vec3(0.480, 0.010, 0.128), smoothstep(-0.9, 1.3, vB.y));
+        k = mix(k, vec3(0.440, 0.062, 0.235), (1.0 - smoothstep(0.988, 1.0, length(vec2(vB.x / 0.84, (vB.y + 0.76) / 0.77)))) * step(0.0, vB.z));
+        diffuseColor.rgb = k * mix(0.80, 1.45, vT) + vec3(0.20, 0.03, 0.09) * vT;`)
+      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); // niet omklappen op de achterkant
   };
   return m;
 }
@@ -109,16 +172,14 @@ function donsMateriaal(kleur, schaal, lang, n) { // voor de losse bollen: vleuge
 function huidMateriaal(uni, dons = 0) {
   const m = dons ? new THREE.MeshStandardMaterial({ color: 0xffffff, ...donsOpt }) : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.55, sheen: 0.24, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, uni, dons ? { uRuis: { value: ruis3D() }, uLang: { value: LANG }, uLagen: m.userData.lagen = { value: dons } } : {});
+    Object.assign(s.uniforms, uni, dons ? { uRuis: { value: ruis3D() }, uFijn: { value: 1 }, uLang: { value: LANG }, uLagen: m.userData.lagen = { value: dons } } : {});
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${dons ? donsV + ' varying float vV; uniform mat3 uOog;' : ''} ${buigGLSL}`)
+      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${dons ? donsV + ' varying float vV;' + vrijGLSL : ''} ${buigGLSL}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n if (position.y < -0.10) objectNormal.y /= ${BUIK.toFixed(2)}; objectNormal = normalize(kopM(kopW(position.y)) * objectNormal);`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position;
         #ifdef DONS
           vL = (float(gl_InstanceID) + 1.0) / uLagen; // rond ogen en snavel loopt het dons uit
-          vec3 oq = uOog * (vec3(abs(position.x), position.yz) - vec3(OOG_P)) / vec3(OOG_S);
-          vV = smoothstep(0.05, 0.75, length(oq) - 1.0) * max(step(position.z, 0.0), smoothstep(0.95, 1.55, length(vec2(position.x / 0.46, (position.y - 0.50) / 0.42))));
-          vV *= mix(0.62, 1.0, smoothstep(0.85, 1.05, length(vec2(position.x / 0.84, (position.y + 0.76) / 0.77)) + step(position.z, 0.0)));
+          vV = vrij(position);
           transformed += (normal * vL - vec3(0.0, 0.45 * vL * vL, 0.0)) * uLang * vV;
         #endif
         ${buigPos}`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s)));
@@ -141,7 +202,7 @@ function huidMateriaal(uni, dons = 0) {
           return (1.0 - smoothstep(0.988, 1.0, e)) * step(0.0, P.z);
         }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        vec3 hoog = vec3(0.500, 0.011, 0.112), laag = vec3(0.440, 0.009, 0.056);
+        vec3 hoog = vec3(0.480, 0.010, 0.128), laag = vec3(0.420, 0.008, 0.078);
         vec3 kl = mix(laag, hoog, smoothstep(-0.9, 1.3, vP.y));
         float bk = buik(vP), br = borst(vP);
         kl = mix(kl, vec3(0.440, 0.062, 0.235), bk);
@@ -150,7 +211,7 @@ function huidMateriaal(uni, dons = 0) {
         // blosjes
         float bl = length((vec2(abs(vP.x), vP.y) - vec2(0.735, 0.36)) / vec2(0.20, 0.135));
         kl = mix(kl, vec3(0.90, 0.13, 0.27), 0.62 * smoothstep(1.0, 0.25, bl) * step(0.0, vP.z));
-        float mk = 1.0 - pow(min(1.0, abs(vP.x) / 0.40), 1.9);
+        float mk = 1.0 - pow(min(1.0, abs(vP.x) / 0.43), 1.9);
         float mond = smoothstep(0.0, 0.02, vP.y - (0.55 - 0.41 * pow(max(mk, 0.0), 0.8))) * (1.0 - smoothstep(0.52, 0.54, vP.y - 0.16 * max(mk, 0.0))) * step(0.0, vP.z) * step(0.001, mk);
         kl = mix(kl, vec3(0.045, 0.004, 0.012), mond);
         // donkere rand waar de huid het oog raakt
@@ -158,7 +219,7 @@ function huidMateriaal(uni, dons = 0) {
         kl = mix(vec3(0.030, 0.003, 0.016), kl, smoothstep(0.045, 0.085, length(oq) - 1.0 + step(vP.z, 0.0)));
         diffuseColor.rgb = kl;
         #ifdef DONS
-          { float da; dons(vP, diffuseColor.rgb, da); diffuseColor.a = da * smoothstep(0.02, 0.10, vV) * (1.0 - 0.35 * br); } if (diffuseColor.a < 0.02) discard;
+          { float da; dons(vP, vNormal, vViewPosition, diffuseColor.rgb, da); diffuseColor.a = da * smoothstep(0.02, 0.16, vV) * (1.0 - 0.35 * br); } if (diffuseColor.a < 0.02) discard;
         #endif`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s)))
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
@@ -228,6 +289,18 @@ const rondU = (u, p) => 1 - Math.pow(Math.abs(u), p);
 const randBoven = (u) => V(HOEK.x * u, HOEK.y - 0.185 * rondU(u, 1.7) + 0.02 * Math.pow(Math.abs(u), 6), HOEK.z + 0.60 * Math.pow(rondU(u, 2.1), 0.85));
 const randOnder = (u) => V(HOEK.x * 0.985 * u, HOEK.y - 0.205 * rondU(u, 1.8) + 0.012 * Math.pow(Math.abs(u), 6), HOEK.z - 0.005 + 0.535 * Math.pow(rondU(u, 2.1), 0.85));
 
+// veer vanaf de oorsprong omhoog: smal begin, ronde punt, naar achteren gebogen
+function veerGeo(l, b, dik, buig, M = 28, N = 26) {
+  const pos = [], idx = [], n = M + 1;
+  for (let j = 0; j <= N; j++) {
+    const t = j / N, w = b * 1.86 * Math.pow(t, 0.62) * Math.pow(1 - t, 0.44);
+    for (let i = 0; i <= M; i++) { const a = (i / M) * Math.PI * 2, c = Math.cos(a); pos.push(Math.sin(a) * w, l * t, c * w * dik + (c > 0 ? 0.10 * w * (1 - Math.abs(Math.sin(a))) : 0) - buig * t * t); }
+  }
+  for (let j = 0; j < N; j++) for (let i = 0; i < M; i++) { const a = j * n + i; idx.push(a, a + 1, a + n, a + 1, a + n + 1, a + n); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
 /* ---------- omgeving ---------- */
 
 function studio(renderer) {
@@ -263,9 +336,9 @@ export function createFlynn(canvas, opt = {}) {
 
   const bol = (sx, sy, sz, mat, seg = 32) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, seg, Math.round(seg * 0.75)), mat); m.scale.set(sx, sy, sz); m.castShadow = m.receiveShadow = true; return m; };
   const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
-  const roze = new THREE.MeshPhysicalMaterial({ color: lin(0.47, 0.010, 0.085), roughness: 0.5, sheen: 0.28, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
-  const veer = roze.clone(); veer.color = lin(0.37, 0.008, 0.065);
-  const lidMat = roze.clone(); lidMat.color = lin(0.42, 0.009, 0.075); lidMat.side = THREE.DoubleSide;
+  const roze = new THREE.MeshPhysicalMaterial({ color: lin(0.46, 0.010, 0.108), roughness: 0.5, sheen: 0.28, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
+  const veer = roze.clone(); veer.color = lin(0.33, 0.006, 0.078);
+  const lidMat = roze.clone(); lidMat.color = lin(0.46, 0.010, 0.115); lidMat.side = THREE.DoubleSide;
   const hoorn = new THREE.MeshPhysicalMaterial({ color: 0x574c60, roughness: 0.60, clearcoat: 0.12, clearcoatRoughness: 0.5, envMapIntensity: 0.55, side: THREE.DoubleSide });
   hoorn.onBeforeCompile = (s) => { // binnenkant van de snavel is mond
     s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb = vec3(0.085, 0.012, 0.022);');
@@ -281,15 +354,17 @@ export function createFlynn(canvas, opt = {}) {
   const LAGEN = lite ? 14 : 22, donzen = [];
   const plak = (geo, mat, ouder) => { const d = new THREE.Mesh(schillen(geo, LAGEN), mat); d.frustumCulled = false; d.receiveShadow = true; d.renderOrder = donzen.length; ouder.add(d); donzen.push(d); return d; };
   plak(lijfGeo(lite ? 72 : 96, lite ? 60 : 76), huidMateriaal(uni, LAGEN), lijf);
-  const rond = new THREE.SphereGeometry(1, 26, 18), pluis = (m, lang) => plak(rond, donsMateriaal(m.material.color, m.scale.clone(), lang, LAGEN), m);
+  const spriet = new THREE.Mesh(sprietGeo(lijf.geometry, lite ? 6000 : 11000), sprietMateriaal(uni)); spriet.frustumCulled = false; lijf.add(spriet);
+  const EEN = V(1, 1, 1), pluis = (m, lang, fijn = 1.5, schaal = EEN, geo = m.geometry) => plak(geo, donsMateriaal(m.material.color, schaal, lang, LAGEN, fijn), m);
+  const veertje = (g, l, b, dik, buig, mat, lang) => { const m = new THREE.Mesh(veerGeo(l, b, dik, buig), mat); m.castShadow = m.receiveShadow = true; g.add(m); pluis(m, lang, 1.7); return m; };
 
   const kop = new THREE.Group(); kop.position.y = PIVOT; kop.scale.setScalar(KOP); flynn.add(kop);
   const K = new THREE.Group(); K.position.y = -PIVOT; kop.add(K); // inhoud in lijfmaten
 
   /* kuif */
   const kuif = new THREE.Group(); kuif.position.set(-0.01, 1.47, 0.0); kuif.scale.setScalar(1.22); K.add(kuif);
-  for (const [x, rz, l, b] of [[-0.045, 0.12, 0.185, 0.078], [0.03, -0.66, 0.20, 0.074], [0.05, -1.02, 0.18, 0.060]]) {
-    const g = new THREE.Group(), m = bol(b, l, b * 0.85, roze); m.position.y = l * 0.78; g.add(m); pluis(m, 0.050); g.position.x = x; g.rotation.z = rz; kuif.add(g);
+  for (const [x, z, rz, l, b, buig] of [[-0.05, 0.00, 0.46, 0.42, 0.098, 0.12], [0.0, 0.05, 0.02, 0.50, 0.112, 0.15], [0.05, 0.01, -0.46, 0.48, 0.102, 0.14]]) {
+    const g = new THREE.Group(); g.position.set(x, -0.06, z); g.rotation.z = rz; kuif.add(g); veertje(g, l, b, 0.55, buig, roze, 0.018);
   }
 
   /* ogen */
@@ -299,8 +374,8 @@ export function createFlynn(canvas, opt = {}) {
     const bal = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), oogMateriaal(u)); bal.receiveShadow = true; g.add(bal);
     const lid = (d) => {
       const p = new THREE.Group(); p.rotation.order = 'ZXY';
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(1.035, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), lidMat); cap.rotation.z = d < 0 ? Math.PI : 0; cap.castShadow = cap.receiveShadow = true;
-      const rand = new THREE.Mesh(new THREE.TorusGeometry(1.033, 0.022, 10, 60, 2.2), donker); rand.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.1);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(1.035, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), lidMat); cap.rotation.z = d < 0 ? Math.PI : 0; cap.castShadow = cap.receiveShadow = true; pluis(cap, 0.022, 1.25, V(...OOG.s));
+      const rand = new THREE.Mesh(new THREE.TorusGeometry(1.085, 0.040, 10, 60, 2.2), donker); rand.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.1);
       p.add(cap, rand); g.add(p); return p;
     };
     return { g, u, s, op: lid(1), neer: lid(-1) };
@@ -308,7 +383,7 @@ export function createFlynn(canvas, opt = {}) {
 
   /* snavel */
   const boven = new THREE.Group(), kaak = new THREE.Group();
-  const S = new THREE.Group(); S.position.set(0, HOEK.y * (1 - SN), HOEK.z * (1 - SN) + 0.03); S.scale.setScalar(SN); K.add(S); // kleiner, rond de mondhoek
+  const S = new THREE.Group(); S.position.set(0, HOEK.y * (1 - SN), HOEK.z * (1 - SN) + 0.03); S.scale.set(SN * 1.11, SN, SN); K.add(S); // kleiner, rond de mondhoek
   for (const g of [boven, kaak]) { g.position.set(0, HOEK.y, HOEK.z); S.add(g); }
   const los = (p) => p.sub(V(0, HOEK.y, HOEK.z));
   const bovenF = (u, v) => {
@@ -332,12 +407,11 @@ export function createFlynn(canvas, opt = {}) {
   const vleugels = [-1, 1].map((s) => {
     const piv = new THREE.Group(); piv.position.set(s * 0.92, -0.02, -0.02); piv.scale.set(0.95, 0.74, 0.86); flynn.add(piv);
     const v = new THREE.Group(); v.rotation.z = s * 0.17; piv.add(v);
-    const deel = (x, y, z, a, b, c, rz, mat = roze) => { const m = bol(a, b, c, mat, 40); m.position.set(s * x, y, z); m.rotation.z = s * rz; v.add(m); pluis(m, 0.060); };
-    deel(0.10, -0.52, 0, 0.175, 0.62, 0.40, 0);
-    deel(0.05, -1.02, 0.02, 0.115, 0.42, 0.24, -0.05, veer);
-    deel(0.13, -0.98, -0.10, 0.10, 0.36, 0.21, 0.10, roze);
-    deel(0.205, -0.86, -0.06, 0.085, 0.30, 0.20, 0.17, veer);
-    deel(0.225, -0.66, 0.0, 0.080, 0.27, 0.21, 0.20, roze);
+    const schouder = bol(0.155, 0.42, 0.33, roze, 40); schouder.position.set(s * 0.09, -0.38, 0); v.add(schouder); pluis(schouder, 0.07, 1.15, schouder.scale.clone(), new THREE.SphereGeometry(1, 28, 20));
+    for (const [x, y, z, l, b, rz, mat] of [
+      [0.03, -0.50, 0.10, 0.98, 0.150, -0.06, veer], [0.10, -0.50, 0.03, 0.96, 0.150, 0.08, roze], [0.155, -0.46, -0.05, 0.88, 0.142, 0.22, veer], [0.19, -0.40, -0.12, 0.76, 0.128, 0.37, roze],
+      [0.075, -0.34, 0.17, 0.66, 0.145, -0.02, roze], [0.15, -0.32, 0.09, 0.62, 0.135, 0.16, roze],
+    ]) { const g = new THREE.Group(); g.position.set(s * x, y, z); g.rotation.set(0, 0, Math.PI + s * rz); v.add(g); veertje(g, l, b, 0.60, -0.03, mat, 0.016); }
     return { piv, s, v: 0, t: 0, h: 0 };
   });
 
@@ -505,7 +579,7 @@ export function createFlynn(canvas, opt = {}) {
     if (!seen || lost || document.hidden || !W) { for (const f of hooks) f(dt); return; }
     step(dt);
     slow += dt; if (++cnt === 50) { if (slow / 50 > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); fit(); } else if (slow / 50 > 0.045) for (const d of donzen) { // eerst minder lagen, dan pas glad
-      if (d.geometry.instanceCount > 8) { d.geometry.instanceCount = 8; d.material.userData.lagen.value = 8; } else d.visible = false; } slow = cnt = 0; }
+      if (d.geometry.instanceCount > 8) { d.geometry.instanceCount = 8; d.material.userData.lagen.value = 8; } else d.visible = spriet.visible = false; } slow = cnt = 0; }
   }
   fit(); if (!opt.manual) raf = requestAnimationFrame(loop);
   return api;
