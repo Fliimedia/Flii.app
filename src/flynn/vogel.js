@@ -64,17 +64,47 @@ const buigGLSL = `
 const buigPos = `
   { transformed.y = kort(transformed.y); float w = kopW(position.y); vec3 c = vec3(0.0, ${PIVOT.toFixed(2)}, 0.0); transformed = c + kopM(w) * (transformed - c); transformed.y += uOp * w; }`;
 
-function huidMateriaal(uni) {
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.50, sheen: 0.28, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
+/* ---------- dons ---------- */
+
+// Dons is een stapel dunne schillen om de vorm; per schil blijven alleen de hogere plukjes over.
+const LANG = 0.068;
+const donsV = `varying float vL; uniform float uLang; uniform float uLagen;`;
+const donsF = `varying float vL;
+  float h3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+  float ruis(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  float pluk(vec3 P) { float n = 0.62 * ruis(P * 19.0) + 0.38 * ruis(P * 43.0 + 7.0); return smoothstep(vL * 0.72 - 0.02, vL * 0.72 + 0.20, n) * (1.0 - 0.45 * vL); }`;
+const schillen = (geo, n) => { const g = new THREE.InstancedBufferGeometry(); g.index = geo.index; Object.assign(g.attributes, geo.attributes); g.instanceCount = n; return g; };
+const donsOpt = { transparent: true, depthWrite: false, roughness: 0.8, envMapIntensity: 0.9 };
+function donsMateriaal(kleur, schaal, lang, n) { // voor de losse bollen: vleugels en kuif
+  const m = new THREE.MeshStandardMaterial({ color: kleur, ...donsOpt });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, uni);
+    Object.assign(s.uniforms, { uLang: { value: lang }, uLagen: { value: n }, uS: { value: schaal } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n varying vec3 vP; uniform vec3 uS; ${donsV}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n vL = (float(gl_InstanceID) + 1.0) / uLagen; vP = position * uS;
+        transformed += (normalize(normal / uS) * uLang * vL - vec3(0.0, uLang * 0.35 * vL * vL, 0.0)) / uS;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n varying vec3 vP; ${donsF}`)
+      .replace('#include <color_fragment>', `diffuseColor.rgb *= mix(0.82, 1.45, vL); diffuseColor.a = pluk(vP); if (diffuseColor.a < 0.02) discard;`);
+  };
+  return m;
+}
+
+function huidMateriaal(uni, dons = 0) {
+  const m = dons ? new THREE.MeshStandardMaterial({ color: 0xffffff, ...donsOpt }) : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.55, sheen: 0.24, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uni, dons ? { uLang: { value: LANG }, uLagen: { value: dons } } : {});
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${buigGLSL}`)
+      .replace('#include <common>', `#include <common>\n varying vec3 vP; ${dons ? donsV : ''} ${buigGLSL}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n if (position.y < -0.10) objectNormal.y /= ${BUIK.toFixed(2)}; objectNormal = normalize(kopM(kopW(position.y)) * objectNormal);`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position; ${buigPos}`);
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position;
+        #ifdef DONS
+          vL = (float(gl_InstanceID) + 1.0) / uLagen; transformed += normal * uLang * vL - vec3(0.0, uLang * 0.35 * vL * vL, 0.0);
+        #endif
+        ${buigPos}`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vP; uniform mat3 uOog;
+        varying vec3 vP; uniform mat3 uOog; ${dons ? donsF : ''}
         float blad(vec2 p, vec2 c, vec2 r) { vec2 q = (p - c) / r; return 1.0 - smoothstep(0.93, 1.03, length(q)); }
         // veertjes op de borst als relief
         float borst(vec3 P) {
@@ -106,7 +136,12 @@ function huidMateriaal(uni) {
         // donkere rand waar de huid het oog raakt
         vec3 oq = uOog * (vec3(abs(vP.x), vP.yz) - vec3(OOG_P)) / vec3(OOG_S);
         kl = mix(vec3(0.030, 0.003, 0.016), kl, smoothstep(0.045, 0.085, length(oq) - 1.0 + step(vP.z, 0.0)));
-        diffuseColor.rgb = kl;`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s)))
+        diffuseColor.rgb = kl;
+        #ifdef DONS
+          // rond ogen, snavel en borstveertjes blijft hij glad
+          float vrij = smoothstep(0.06, 0.26, length(oq) - 1.0 + step(vP.z, 0.0)) * max(step(vP.z, 0.0), smoothstep(0.95, 1.35, length(vec2(vP.x / 0.46, (vP.y - 0.52) / 0.40))));
+          diffuseColor.rgb *= mix(0.82, 1.45, vL); diffuseColor.a = pluk(vP) * vrij * mix(1.0, 0.40, bk) * (1.0 - 0.8 * br); if (diffuseColor.a < 0.02) discard;
+        #endif`.replace('OOG_P', glsl(OOG.p)).replace('OOG_S', glsl(OOG.s)))
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
           float e = 0.012;
@@ -114,6 +149,7 @@ function huidMateriaal(uni) {
           normal = normalize(normal - vec3(hx, hy, 0.0) * 0.42 * vaag(vP));
         }`);
   };
+  if (dons) m.defines = { ...m.defines, DONS: 1 };
   return m;
 }
 function diepteMateriaal(uni) {
@@ -224,6 +260,10 @@ export function createFlynn(canvas, opt = {}) {
   const lijf = new THREE.Mesh(lijfGeo(lite ? 120 : 176, lite ? 96 : 140), huidMateriaal(uni));
   lijf.customDepthMaterial = diepteMateriaal(uni); lijf.castShadow = lijf.receiveShadow = true; lijf.frustumCulled = false;
   flynn.add(lijf);
+  const LAGEN = lite ? 7 : 11, donzen = [];
+  const plak = (geo, mat, ouder) => { const d = new THREE.Mesh(schillen(geo, LAGEN), mat); d.frustumCulled = false; d.receiveShadow = true; d.renderOrder = donzen.length; ouder.add(d); donzen.push(d); return d; };
+  plak(lijfGeo(lite ? 72 : 110, lite ? 60 : 90), huidMateriaal(uni, LAGEN), lijf);
+  const pluis = (m, lang) => plak(m.geometry, donsMateriaal(m.material.color, m.scale.clone(), lang, LAGEN), m);
 
   const kop = new THREE.Group(); kop.position.y = PIVOT; kop.scale.setScalar(KOP); flynn.add(kop);
   const K = new THREE.Group(); K.position.y = -PIVOT; kop.add(K); // inhoud in lijfmaten
@@ -231,7 +271,7 @@ export function createFlynn(canvas, opt = {}) {
   /* kuif */
   const kuif = new THREE.Group(); kuif.position.set(-0.01, 1.47, 0.0); kuif.scale.setScalar(1.22); K.add(kuif);
   for (const [x, rz, l, b] of [[-0.045, 0.12, 0.185, 0.078], [0.03, -0.66, 0.20, 0.074], [0.05, -1.02, 0.18, 0.060]]) {
-    const g = new THREE.Group(), m = bol(b, l, b * 0.85, roze); m.position.y = l * 0.78; g.add(m); g.position.x = x; g.rotation.z = rz; kuif.add(g);
+    const g = new THREE.Group(), m = bol(b, l, b * 0.85, roze); m.position.y = l * 0.78; g.add(m); pluis(m, 0.040); g.position.x = x; g.rotation.z = rz; kuif.add(g);
   }
 
   /* ogen */
@@ -274,7 +314,7 @@ export function createFlynn(canvas, opt = {}) {
   const vleugels = [-1, 1].map((s) => {
     const piv = new THREE.Group(); piv.position.set(s * 0.92, -0.02, -0.02); piv.scale.set(0.95, 0.74, 0.86); flynn.add(piv);
     const v = new THREE.Group(); v.rotation.z = s * 0.17; piv.add(v);
-    const deel = (x, y, z, a, b, c, rz, mat = roze) => { const m = bol(a, b, c, mat, 40); m.position.set(s * x, y, z); m.rotation.z = s * rz; v.add(m); };
+    const deel = (x, y, z, a, b, c, rz, mat = roze) => { const m = bol(a, b, c, mat, 40); m.position.set(s * x, y, z); m.rotation.z = s * rz; v.add(m); pluis(m, 0.036); };
     deel(0.10, -0.52, 0, 0.175, 0.62, 0.40, 0);
     deel(0.05, -1.02, 0.02, 0.115, 0.42, 0.24, -0.05, veer);
     deel(0.13, -0.98, -0.10, 0.10, 0.36, 0.21, 0.10, roze);
@@ -446,7 +486,7 @@ export function createFlynn(canvas, opt = {}) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     if (!seen || lost || document.hidden || !W) { for (const f of hooks) f(dt); return; }
     step(dt);
-    slow += dt; if (++cnt === 50) { if (slow / 50 > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); fit(); } slow = cnt = 0; }
+    slow += dt; if (++cnt === 50) { if (slow / 50 > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); fit(); } else if (slow / 50 > 0.045) for (const d of donzen) d.visible = false; slow = cnt = 0; }
   }
   fit(); if (!opt.manual) raf = requestAnimationFrame(loop);
   return api;
