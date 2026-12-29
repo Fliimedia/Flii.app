@@ -1,15 +1,15 @@
-// Flynn, de 3D-uil van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
+// Flynn, het 3D-model van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
 // Bouwen: npm i --no-save three@0.170.0
-//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v2.js
-//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v1.js
+//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v3.js
+//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v2.js
 //
-// window.Flynn.uil(canvas, { klein })  tekent de uil en geeft hem terug
+// window.Flynn.uil(canvas, { klein })  tekent Flynn en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
 //   uil.zeg(tekst)     beweegt de mond bij een getypt antwoord, zonder geluid
 //   uil.stil()         stopt met praten
 //   uil.luister(g)     volgt het geluid van een ElevenLabs-gesprek, null = los
 // window.Flynn.gesprek(opties)         start een gesprek; tekst: true = typen zonder microfoon
-import { createOwl } from './uil.js';
+import { createFlynn } from './vogel.js';
 import { Stem } from './stem.js';
 
 const GROET = 'Hoi, ik ben Flynn, de virtuele medewerker van Flii Media. Waar kan ik je mee helpen?';
@@ -17,7 +17,7 @@ const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
 const klem = (x) => Math.min(1, Math.max(0, x));
 
 export function uil(canvas, { klein = 260 } = {}) {
-  const owl = createOwl(canvas, { accent: 0xe7255a });
+  const owl = createFlynn(canvas);
   let denkt = false, g = null, typ = -1e5, luid = 0, stilte = 9, piek = 0.25, vorig = 0;
   const gemiddeld = (d, a, b) => { let s = 0; const i = Math.floor(a * d.length), j = Math.max(i + 1, Math.floor(b * d.length)); for (let k = i; k < j; k++) s += d[k]; return s / (j - i) / 255; };
   const kader = () => { const k = canvas.clientHeight < klein ? 'bust' : 'full'; canvas.dataset.kader = k; owl.frame(k); };

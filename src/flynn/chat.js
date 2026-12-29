@@ -67,7 +67,7 @@ small{display:block;text-wrap:balance;text-align:center;font-size:13px;color:var
 .pagina{height:100dvh;background:var(--bg);position:relative;overflow:hidden}
 .pagina .kop{position:absolute;top:10px;left:10px;z-index:4}
 .pagina.leeg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 16px}
-.pagina.leeg canvas{height:min(50dvh,470px);min-height:150px;flex-shrink:1;margin:6px 0 -24px;position:relative;z-index:2}
+.pagina.leeg canvas{height:min(50dvh,470px);min-height:150px;flex-shrink:1;margin:10px 0 0}
 .pagina.leeg .voet{width:min(100%,672px)}
 .pagina.leeg .log,.pagina.leeg .kop{display:none}
 .pagina.praat h1,.praat .chips{display:none}.pagina.praat{padding-bottom:env(safe-area-inset-bottom)}
