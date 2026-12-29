@@ -9,6 +9,8 @@
     { href: "/acquisitie/search-llm/", titel: "Search & LLM advertising" },
     { href: "/acquisitie/interviews/", titel: "Interviews Amstelveen" },
     { href: "/acquisitie/interviews-de-pijp/", titel: "Interviews De Pijp" },
+    { href: "/acquisitie/interviews-amstelveen-2/", titel: "Interviews Amstelveen 2" },
+    { href: "/acquisitie/interviews-de-pijp-2/", titel: "Interviews De Pijp 2" },
     { href: "/acquisitie/marktonderzoek-mayte/", titel: "Marktonderzoek Mayte" },
     { href: "/acquisitie/pakketten/", titel: "Pakketten" },
     { href: "/acquisitie/script/", titel: "Cold call script" }
@@ -38,6 +40,6 @@
   function scan() { document.querySelectorAll(".kop").forEach(bouw); }
   window.acqMenu = scan;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
-  /* De overzichts- en lijstpagina's worden door acq.v10.js en script.v5.js opgebouwd. */
+  /* De overzichts- en lijstpagina's worden door acq.v11.js en script.v5.js opgebouwd. */
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();

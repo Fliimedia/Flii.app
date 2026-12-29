@@ -1,5 +1,5 @@
 /* flii.app acquisitie: funneloverzicht (/acquisitie/) en leadlijsten (/acquisitie/<lijst>/).
-   Toegang via de beheerderslogin (portal). Fases en belpogingen per lead staan op de server (acq-bel.v4.js). */
+   Toegang via de beheerderslogin (portal). Fases en belpogingen per lead staan op de server (acq-bel.v5.js). */
 (function () {
   "use strict";
 
@@ -384,6 +384,7 @@
            .concat(typeof ld.rating === "number" ? [el("dt", { text: "Google reviews" }), el("dd", { text: ld.rating.toFixed(1).replace(".", ",") + " uit 5, " + ld.reviews + " reviews" })] : [])
            .concat(ld.googleWebsite ? [el("dt", { text: "Website op Google" }), el("dd", { text: ld.googleWebsite })] : [])
            .concat(ld.website ? [el("dt", { text: "Website" }), el("dd", {}, [el("a", { href: ld.website, target: "_blank", rel: "noopener", text: ld.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") })])] : [])
+           .concat(ld.behandelingen ? [el("dt", { text: "Behandelingen" }), el("dd", { text: ld.behandelingen })] : [])
            .concat(ld.signaal ? [el("dt", { text: "Op de website" }), el("dd", { text: ld.signaal })] : [])
            .concat([el("dt", { text: "Gebeld" }), el("dd", { text: calls.length ? calls.length + " keer, waarvan " + calls.filter(function (c) { return c.bereikt; }).length + " keer bereikt" : "Nog niet" })]));
 

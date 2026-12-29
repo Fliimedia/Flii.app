@@ -1,5 +1,5 @@
 /* Belscripts per acquisitielijst. Gedeeld door het cold call script (/acquisitie/script/) en de leadlijsten.
-   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v4.js). */
+   Elke stap: titel, zeg, tip (optioneel), opties [{ label, naar }]. Eindstappen: eind, status (zie acq-bel.v5.js). */
 (function () {
   "use strict";
 
@@ -258,6 +258,8 @@
   }
   SCRIPTS.interviews = interviews("Interviews Amstelveen", "hier in Amstelveen", "lokale ondernemers");
   SCRIPTS["interviews-de-pijp"] = interviews("Interviews De Pijp", "uit Amstelveen", "ondernemers uit de regio");
+  SCRIPTS["interviews-amstelveen-2"] = interviews("Interviews Amstelveen 2", "uit Amstelveen", "ondernemers uit de regio");
+  SCRIPTS["interviews-de-pijp-2"] = interviews("Interviews De Pijp 2", "uit Amstelveen", "ondernemers uit de regio");
 
   window.FliiScripts = SCRIPTS;
 })();

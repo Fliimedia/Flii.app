@@ -39,6 +39,8 @@
     { slug: "search-llm", titel: "Search & LLM advertising", data: "/acquisitie/search-llm/leads.v1.json" },
     { slug: "interviews", titel: "Interviews Amstelveen", data: "/acquisitie/interviews/leads.v2.json", groep: "overig" },
     { slug: "interviews-de-pijp", titel: "Interviews De Pijp", data: "/acquisitie/interviews-de-pijp/leads.v1.json", groep: "overig" },
+    { slug: "interviews-amstelveen-2", titel: "Interviews Amstelveen 2", data: "/acquisitie/interviews-amstelveen-2/leads.v1.json", groep: "overig" },
+    { slug: "interviews-de-pijp-2", titel: "Interviews De Pijp 2", data: "/acquisitie/interviews-de-pijp-2/leads.v1.json", groep: "overig" },
     { slug: "marktonderzoek-mayte", titel: "Marktonderzoek Mayte", data: "/acquisitie/marktonderzoek-mayte/leads.v1.json", groep: "overig" }
   ];
 
