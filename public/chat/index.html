@@ -11,69 +11,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url(/l/fonts/BricolageGrotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:'DM Sans';src:url(/l/fonts/DMSans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
-:root{--ink:#171717;--mag:#E7255A;--mag-dk:#C81848;--paper:#F3F1EB;--card:#FBFAF7;--line:#E2DED3;--mid:#5C5A52;--soft:#6F6C63}
-*{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--paper);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
-.app{height:100dvh;max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) env(safe-area-inset-bottom);display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:14px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
-[hidden]{display:none!important}
-.uil{flex:none;height:clamp(110px,34dvh,330px);margin:6px 0 0;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
-.uil canvas{display:block;width:100%;height:100%;pointer-events:none}
-h1{font:800 24px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-.top p{margin:3px 0 0;font-size:14px;color:var(--mid)}
-.home{margin-left:auto;font:800 20px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;padding:10px 0}
-.home span{color:var(--mag)}
-.log{flex:1;overflow-y:auto;padding:22px 0;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.m{max-width:82%;padding:11px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.f{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
-.m.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
-.m.fout{align-self:center;max-width:100%;font-size:14px;color:var(--mid);text-align:center;padding:4px 10px}
-.m a{color:inherit}
-.bezig{display:flex;gap:5px;padding:16px}
-.bezig i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:b 1.1s infinite}
-.bezig i:nth-child(2){animation-delay:.15s}.bezig i:nth-child(3){animation-delay:.3s}
-@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
-.stem{display:none;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;margin-bottom:10px}
-.app[data-stem="aan"] .stem,.app[data-stem="start"] .stem{display:flex}
-.stem span{flex:1;font-weight:600}
-.stem button{border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer;background:#333;color:#fff}
-.stem button:hover{background:#444}.stem .stop{background:var(--mag)}.stem .stop:hover{background:var(--mag-dk)}
-form{display:flex;align-items:flex-end;gap:8px}
-textarea{flex:1;min-width:0;resize:none;height:52px;max-height:140px;padding:13px 18px;border:1px solid #BDB8AA;border-radius:26px;background:#fff}
-textarea::placeholder{color:var(--soft)}
-.k{flex:none;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--ink);color:#fff}
-.k svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.k:hover{background:#333}.k.praat{background:var(--mag);width:auto;border-radius:99px;padding:0 20px 0 16px;display:flex;align-items:center;gap:8px;font-weight:600}.k.praat:hover{background:var(--mag-dk)}
-.k:disabled{opacity:.45;cursor:default}
-.app:not([data-stem="uit"]) .praat{display:none}
-.klein{margin:10px 0 14px;font-size:12.5px;color:var(--soft);text-align:center}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:460px){.k.praat span{display:none}.k.praat{width:52px;padding:0;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.bezig i{animation:none}}
+body{background:#f3f1eb;color-scheme:light;overflow:hidden}
 </style>
 </head>
 <body>
-<main class="app" data-stem="uit">
-  <header class="top">
-    <div><h1>Flynn</h1><p>Virtuele medewerker van Flii Media</p></div>
-    <a class="home" href="https://flii.nl" aria-label="Naar flii.nl">flii<span>.</span></a>
-  </header>
-  <div class="uil"><canvas id="uil" role="img" aria-label="Flynn"></canvas></div>
-  <div class="log" id="log" role="log" aria-live="polite" aria-label="Gesprek met Flynn"></div>
-  <div class="stem"><span id="stand" role="status">Verbinden</span><button type="button" id="demp" aria-pressed="false">Demp</button><button type="button" class="stop" id="stop">Stop</button></div>
-  <form id="f">
-    <label class="vh" for="t">Bericht aan Flynn</label>
-    <textarea id="t" rows="1" maxlength="600" placeholder="Stel je vraag" enterkeyhint="send"></textarea>
-    <button class="k" type="submit" aria-label="Versturen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-    <button class="k praat" type="button" id="praat" aria-label="Praat met Flynn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Praat</span></button>
-  </form>
-  <p class="klein">Flynn is een AI en spreekt met een kopie van Stens stem. Gesprekken bewaren we 30 dagen als tekst.</p>
-</main>
-<script src="/chat/flynn3d.v2.js" defer></script>
-<script src="/chat/chat.v4.js" defer></script>
+<div id="chat"></div>
+<script src="/chat/flynn-chat.v1.js" defer></script>
 </body>
 </html>

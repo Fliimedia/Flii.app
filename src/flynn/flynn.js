@@ -1,5 +1,7 @@
-// Flynn, de 3D-uil van flii.app. Bron van public/chat/flynn3d.v2.js.
-// Bouwen: npm i --no-save three@0.170.0 && npx esbuild src/flynn/flynn.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v2.js
+// Flynn, de 3D-uil van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
+// Bouwen: npm i --no-save three@0.170.0
+//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v2.js
+//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v1.js
 //
 // window.Flynn.uil(canvas, { klein })  tekent de uil en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
@@ -14,7 +16,7 @@ const GROET = 'Hoi, ik ben Flynn, de virtuele medewerker van Flii Media. Waar ka
 const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
 const klem = (x) => Math.min(1, Math.max(0, x));
 
-function uil(canvas, { klein = 260 } = {}) {
+export function uil(canvas, { klein = 260 } = {}) {
   const owl = createOwl(canvas, { accent: 0xe7255a });
   let denkt = false, g = null, typ = -1e5, luid = 0, stilte = 9, piek = 0.25, vorig = 0;
   const gemiddeld = (d, a, b) => { let s = 0; const i = Math.floor(a * d.length), j = Math.max(i + 1, Math.floor(b * d.length)); for (let k = i; k < j; k++) s += d[k]; return s / (j - i) / 255; };
@@ -44,7 +46,7 @@ function uil(canvas, { klein = 260 } = {}) {
     owl.look((e.clientX - r.left - r.width / 2) / (innerWidth * .45), -(e.clientY - r.top - r.height * .35) / (innerHeight * .5));
   }, { passive: true });
   return {
-    owl,
+    owl, stem,
     denk(aan) { denkt = aan; if (aan) stem.stop(); },
     typt() { typ = performance.now(); },
     zeg(tekst) {
@@ -66,7 +68,7 @@ const laad = () => lib || (lib = new Promise((ok, nee) => {
 }));
 
 // Zelfde afspraken als /chat: eerst de microfoon, dan webrtc, anders websocket.
-async function gesprek({ tekst: typen = false, eerder = '', onTekst = () => {}, onStaat = () => {}, onEinde = () => {} }) {
+export async function gesprek({ tekst: typen = false, eerder = '', onTekst = () => {}, onStaat = () => {}, onEinde = () => {} }) {
   if (!typen) {
     if (!navigator.mediaDevices) throw new DOMException('', 'NotFoundError');
     (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
@@ -98,5 +100,3 @@ async function gesprek({ tekst: typen = false, eerder = '', onTekst = () => {}, 
     }),
     stop: () => { einde(); return Promise.resolve(sessie.endSession()).catch(() => {}); } };
 }
-
-window.Flynn = { uil, gesprek };
