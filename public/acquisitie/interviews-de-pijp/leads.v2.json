@@ -1,0 +1,98 @@
+{
+ "lijst": "interviews-de-pijp",
+ "titel": "Interviews De Pijp",
+ "leads": [
+  {
+   "id": "sunnys-beauty-spot",
+   "naam": "Sunny's Beauty Spot",
+   "branche": "Schoonheidssalon",
+   "adres": "Eerste Sweelinckstraat 34, 1073 CM Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 671 6359",
+   "website": "https://www.sunnysbeautyspot.nl/",
+   "eigenaar": "Sunny"
+  },
+  {
+   "id": "bella-beautique",
+   "naam": "Bella Beautique",
+   "branche": "Kapsalon",
+   "adres": "Eerste Jan Steenstraat 131H, 1072 NJ Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 22781278",
+   "website": "https://www.bellabeautique.nl/",
+   "eigenaar": "Isabella"
+  },
+  {
+   "id": "urban-beauty-boutique",
+   "naam": "Urban Beauty Boutique",
+   "branche": "Schoonheidssalon",
+   "adres": "Ceintuurbaan 201, 1074 CV Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 14478462",
+   "website": "http://www.urbanbeautyboutique.nl/"
+  },
+  {
+   "id": "skin-project",
+   "naam": "Skin Project",
+   "branche": "Huidtherapie",
+   "adres": "Albert Cuypstraat 233H, 1073 BG Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 10775726",
+   "website": "https://www.skinproject.nl/"
+  },
+  {
+   "id": "endorphine-nailbar",
+   "naam": "Endorphine Nailbar",
+   "branche": "Nagelstudio",
+   "adres": "Ceintuurbaan 61, 1072 EV Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 41283080",
+   "website": "https://www.endorphinenailbar.nl/"
+  },
+  {
+   "id": "kapsalon-salvatore",
+   "naam": "Kapsalon Salvatore",
+   "branche": "Kapsalon",
+   "adres": "Ceintuurbaan 444, 1074 EC Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 671 9750",
+   "website": "https://kapsalonsalvatore.nl/"
+  },
+  {
+   "id": "kapsalon-naomi",
+   "naam": "Kapsalon Naomi",
+   "branche": "Kapsalon",
+   "adres": "Tweede van der Helststraat 25, 1073 AG Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 6 39313098",
+   "website": "https://www.salonkee.nl/salon/kapsalon-naomi/"
+  },
+  {
+   "id": "hairstudio-karim",
+   "naam": "Hairstudio Karim",
+   "branche": "Kapsalon",
+   "adres": "Albert Cuypstraat 64H, 1072 CW Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 337 7561",
+   "website": "http://www.hairstudiokarim.nl/"
+  },
+  {
+   "id": "barbershop-diamant",
+   "naam": "Barbershop Diamant",
+   "branche": "Kapsalon",
+   "adres": "Van Woustraat 183, 1074 AM Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 670 0368",
+   "website": "http://kapsalondiamant.nl/"
+  },
+  {
+   "id": "skin-improvement-beauty",
+   "naam": "Skin Improvement & Beauty",
+   "branche": "Schoonheidssalon",
+   "adres": "Oude IJselstraat 15-17, 1078 CL Amsterdam",
+   "plaats": "Amsterdam",
+   "telefoon": "+31 20 737 2339",
+   "website": "https://skin-improvement-beauty.nl/"
+  }
+ ]
+}
