@@ -1,15 +1,16 @@
-// Flynn, de 3D-uil van flii.app. Bron van public/chat/flynn3d.v1.js.
-// Bouwen: npm i --no-save three@0.170.0 && npx esbuild src/flynn/flynn.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v1.js
+// Flynn, de 3D-uil van flii.app. Bron van public/chat/flynn3d.v2.js.
+// Bouwen: npm i --no-save three@0.170.0 && npx esbuild src/flynn/flynn.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v2.js
 //
 // window.Flynn.uil(canvas, { klein })  tekent de uil en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
 //   uil.zeg(tekst)     beweegt de mond bij een getypt antwoord, zonder geluid
 //   uil.stil()         stopt met praten
 //   uil.luister(g)     volgt het geluid van een ElevenLabs-gesprek, null = los
-// window.Flynn.gesprek(opties)         start een gesproken gesprek
+// window.Flynn.gesprek(opties)         start een gesprek; tekst: true = typen zonder microfoon
 import { createOwl } from './uil.js';
 import { Stem } from './stem.js';
 
+const GROET = 'Hoi, ik ben Flynn, de virtuele medewerker van Flii Media. Waar kan ik je mee helpen?';
 const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
 const klem = (x) => Math.min(1, Math.max(0, x));
 
@@ -65,27 +66,37 @@ const laad = () => lib || (lib = new Promise((ok, nee) => {
 }));
 
 // Zelfde afspraken als /chat: eerst de microfoon, dan webrtc, anders websocket.
-async function gesprek({ eerder = '', onTekst, onStaat, onEinde }) {
-  if (!navigator.mediaDevices) throw new DOMException('', 'NotFoundError');
-  (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+async function gesprek({ tekst: typen = false, eerder = '', onTekst = () => {}, onStaat = () => {}, onEinde = () => {} }) {
+  if (!typen) {
+    if (!navigator.mediaDevices) throw new DOMException('', 'NotFoundError');
+    (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+  }
   const L = await laad();
-  let klaar = false, sessie = null;
-  const einde = () => { if (!klaar) { klaar = true; onEinde(); } };
+  let klaar = false, sessie = null, wacht = null;
+  const einde = () => { if (!klaar) { klaar = true; wacht?.nee(new Error('gesprek gesloten')); onEinde(); } };
   const opties = {
-    agentId: AGENT, textOnly: false, connectionType: 'webrtc',
+    agentId: AGENT, textOnly: typen, connectionType: typen ? 'websocket' : 'webrtc',
     onMessage(m) {
       const tekst = (m.message || '').trim().replace(/\s+apenstaartje\s+flii\s+punt\s+nl/gi, '@flii.nl');
-      if (/[a-z0-9]/i.test(tekst)) onTekst(m.source === 'ai' || m.role === 'agent' ? 'assistant' : 'user', tekst);
+      const wie = m.source === 'ai' || m.role === 'agent' ? 'assistant' : 'user';
+      if (!/[a-z0-9]/i.test(tekst) || (typen && (wie === 'user' || tekst === GROET))) return;
+      if (wie === 'assistant') wacht?.ok(tekst);
+      onTekst(wie, tekst);
     },
     onModeChange(m) { onStaat(m.mode === 'speaking' ? 'praat' : 'luistert'); },
     onDisconnect: () => { if (sessie) einde(); },
     onError: (e) => console.error('flynn', e),
   };
   try { sessie = await L.Conversation.startSession(opties); }
-  catch { opties.connectionType = 'websocket'; sessie = await L.Conversation.startSession(opties); }
+  catch (e) { if (typen) throw e; opties.connectionType = 'websocket'; sessie = await L.Conversation.startSession(opties); }
   if (eerder) sessie.sendContextualUpdate('Eerder in dit gesprek:\n' + eerder);
   addEventListener('pagehide', () => sessie.endSession());
-  return { sessie, stuur: (t) => sessie.sendUserMessage(t), stop: () => { einde(); return Promise.resolve(sessie.endSession()).catch(() => {}); } };
+  return { sessie, stuur: (t) => sessie.sendUserMessage(t),
+    vraag: (t) => new Promise((ok, nee) => { // wacht op het eerstvolgende antwoord
+      const tijd = setTimeout(() => wacht?.nee(new Error('te laat')), 30000), af = (f) => (x) => { clearTimeout(tijd); wacht = null; f(x); };
+      wacht = { ok: af(ok), nee: af(nee) }; sessie.sendUserMessage(t);
+    }),
+    stop: () => { einde(); return Promise.resolve(sessie.endSession()).catch(() => {}); } };
 }
 
 window.Flynn = { uil, gesprek };
