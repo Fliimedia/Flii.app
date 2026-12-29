@@ -9,6 +9,7 @@
     { href: "/acquisitie/search-llm/", titel: "Search & LLM advertising" },
     { href: "/acquisitie/interviews/", titel: "Interviews Amstelveen" },
     { href: "/acquisitie/interviews-de-pijp/", titel: "Interviews De Pijp" },
+    { href: "/acquisitie/marktonderzoek-mayte/", titel: "Marktonderzoek Mayte" },
     { href: "/acquisitie/pakketten/", titel: "Pakketten" },
     { href: "/acquisitie/script/", titel: "Cold call script" }
   ];

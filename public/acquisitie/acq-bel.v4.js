@@ -38,7 +38,8 @@
     { slug: "social-content", titel: "Social content creation", data: "/acquisitie/social-content/leads.v1.json" },
     { slug: "search-llm", titel: "Search & LLM advertising", data: "/acquisitie/search-llm/leads.v1.json" },
     { slug: "interviews", titel: "Interviews Amstelveen", data: "/acquisitie/interviews/leads.v2.json", groep: "overig" },
-    { slug: "interviews-de-pijp", titel: "Interviews De Pijp", data: "/acquisitie/interviews-de-pijp/leads.v1.json", groep: "overig" }
+    { slug: "interviews-de-pijp", titel: "Interviews De Pijp", data: "/acquisitie/interviews-de-pijp/leads.v1.json", groep: "overig" },
+    { slug: "marktonderzoek-mayte", titel: "Marktonderzoek Mayte", data: "/acquisitie/marktonderzoek-mayte/leads.v1.json", groep: "overig" }
   ];
 
   function statusVan(id) { return STATUSSEN.filter(function (s) { return s.id === id || s.naam === id; })[0] || null; }

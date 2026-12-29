@@ -1,0 +1,51 @@
+{
+ "lijst": "marktonderzoek-mayte",
+ "titel": "Marktonderzoek Mayte",
+ "leads": [
+  {
+   "id": "handzz-vastgoedsupport",
+   "naam": "Handzz Vastgoedsupport",
+   "branche": "Bouwadvies en tekenwerk",
+   "adres": "Bovenkerkerweg 37, 1185 XA Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 88 445 1600",
+   "website": "http://www.handzz.nl/"
+  },
+  {
+   "id": "studio-co-van-der-horst",
+   "naam": "Studio Co van der Horst",
+   "branche": "Design en interieur",
+   "adres": "Binderij 2, 1185 ZJ Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 641 2505",
+   "website": "https://www.covanderhorst.com/"
+  },
+  {
+   "id": "amole",
+   "naam": "Amolé",
+   "branche": "Belastingadvies",
+   "adres": "Binderij 7 K, 1185 ZH Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 737 1868",
+   "website": "https://amole.nl/"
+  },
+  {
+   "id": "welocate",
+   "naam": "Welocate",
+   "branche": "Woningbemiddeling",
+   "adres": "Schweitzerlaan 76, 1187 JD Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 760 8282",
+   "website": "https://welocate.com/"
+  },
+  {
+   "id": "sf-people",
+   "naam": "SF People",
+   "branche": "Werving en selectie",
+   "adres": "Schweitzerlaan 48, 1187 JD Amstelveen",
+   "plaats": "Amstelveen",
+   "telefoon": "+31 20 765 7115",
+   "website": "https://www.sfpeople.nl/"
+  }
+ ]
+}
