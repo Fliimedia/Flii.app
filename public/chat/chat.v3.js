@@ -58,7 +58,8 @@
         connectionType: met === "tekst" ? "websocket" : "webrtc",
         onMessage: function (m) {
           var tekst = (m.message || "").trim(), ai = m.source === "ai" || m.role === "agent";
-          if (!tekst) return;
+          if (!/[a-z0-9]/i.test(tekst)) return;
+          tekst = tekst.replace(/\s+apenstaartje\s+flii\s+punt\s+nl/gi, "@flii.nl");
           if (ai) { if (tekst === GROET) return; denk(false); toon("f", tekst); }
           else if (soort === "stem" && regels[regels.length - 1] !== "Bezoeker: " + tekst) toon("u", tekst);
         },
