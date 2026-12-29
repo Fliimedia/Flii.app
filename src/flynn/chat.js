@@ -67,17 +67,17 @@ small{display:block;text-wrap:balance;text-align:center;font-size:13px;color:var
 .pagina{height:100dvh;background:var(--bg);position:relative;overflow:hidden}
 .pagina .kop{position:absolute;top:10px;left:10px;z-index:4}
 .pagina.leeg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 16px}
-.pagina.leeg canvas{width:100vw;height:min(50dvh,470px);min-height:150px;flex-shrink:1;margin:10px -16px 0}
+.pagina.leeg canvas{width:100vw;height:min(38dvh,352px);min-height:120px;flex-shrink:1;margin:10px -16px 0}
 .pagina.leeg .voet{width:min(100%,672px)}
 .pagina.leeg .log,.pagina.leeg .kop{display:none}
 .pagina.praat h1,.praat .chips{display:none}.pagina.praat{padding-bottom:env(safe-area-inset-bottom)}
 .pagina.praat{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
-.pagina.praat canvas{height:clamp(130px,25dvh,230px);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.pagina.praat canvas{height:clamp(110px,19dvh,175px)}
 .pagina.praat .log{padding:18px max(16px,calc((100% - 672px)/2)) 0}
 .pagina.praat .voet{width:min(100% - 24px,696px);margin:0 auto;padding-bottom:10px}
 @media(min-width:1000px){
   .pagina.praat{grid-template:minmax(0,1fr) auto/minmax(280px,38%) minmax(0,1fr)}
-  .pagina.praat canvas{grid-area:1/1/3/2;align-self:end;height:min(74dvh,640px);-webkit-mask:none;mask:none}
+  .pagina.praat canvas{grid-area:1/1/3/2;align-self:end;height:min(56dvh,480px)}
   .pagina.praat .log{grid-area:1/2;padding:36px max(20px,calc(100% - 692px)) 0 20px}
   .pagina.praat .voet{grid-area:2/2;width:min(100% - 40px,672px);margin:0 20px}
 }
@@ -109,7 +109,7 @@ export function mount(host, { vraag, groet, voorbeelden = [], log = [], opLog, o
   for (const v of voorbeelden) { const b = maak('button'); b.type = 'button'; b.textContent = v; b.onclick = () => stuur(v); $('.chips').append(b); }
 
   let flynn = null;
-  try { flynn = uil(cv, { klein: 300 }); } catch (e) { console.warn('Geen WebGL', e); cv.style.display = 'none'; }
+  try { flynn = uil(cv); } catch (e) { console.warn('Geen WebGL', e); cv.style.display = 'none'; }
   const stem = flynn ? flynn.stem : new Stem({ mouth() {}, onFrame(f) { setInterval(() => f(.05), 50); } });
   stem.set(false);
 

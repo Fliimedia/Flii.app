@@ -1,7 +1,7 @@
 // Flynn als 3D-model, naar de foto public/chat/flynn.v2.jpg. Volledig in code opgebouwd (three.js).
 // createFlynn(canvas) geeft terug:
 //   mode = 'idle' | 'listen' (typen) | 'hear' (spraak) | 'think' | 'speak'
-//   mouth(open 0..1, rond 0..1), look(x, y), frame('full' | 'bust'), onFrame(fn), dispose()
+//   mouth(open 0..1, rond 0..1), look(x, y), onFrame(fn), dispose()
 // Met opt.vlieg komt hij eerst van links aanvliegen en landt hij (niet bij 'minder beweging').
 // Tikken op Flynn = porren (hij schrikt en veert op), ingedrukt houden = aaien (ogen dicht, leunt tegen je hand).
 import * as THREE from 'three';
@@ -14,9 +14,10 @@ const gauss = (x, y, sx, sy) => Math.exp(-(x * x) / (sx * sx) - (y * y) / (sy * 
 
 /* ---------- lijf en kop uit een stuk ---------- */
 
-const OOG = { p: [0.490, 0.880, 0.452], s: [0.275, 0.318, 0.235], r: [-0.12, 0.46, -0.10] }; // rechteroog, links is gespiegeld
+const OOG = { p: [0.490, 0.880, 0.452], s: [0.305, 0.345, 0.250], r: [-0.12, 0.46, -0.10] }; // rechteroog, links is gespiegeld
 const glsl = (a) => a.map((x) => x.toFixed(4)).join(', ');
 const PIVOT = -0.12; // hoogte waarop de kop draait
+const KOP = 1.10, BUIK = 0.74, VOET = -1.50; // grote kop, kort lijf, voetzool
 const profiel = new THREE.CatmullRomCurve3([
   [0, 1.60], [0.30, 1.54], [0.58, 1.38], [0.79, 1.08], [0.90, 0.72], [0.945, 0.34], [0.985, -0.06], [1.03, -0.48],
   [1.02, -0.88], [0.86, -1.24], [0.52, -1.48], [0.22, -1.565], [0, -1.58],
@@ -35,7 +36,7 @@ function lijfGeo(M, N) {
         z += 0.075 * gauss(ax - 0.60, y - 0.28, 0.25, 0.20) * smooth(0, 0.4, voor); // wangen
         z += 0.055 * gauss(ax - 0.52, y - 1.26, 0.26, 0.10) * voor;            // wenkbrauw
         z -= (0.05 * gauss(ax - 0.51, y - 0.86, 0.22, 0.24) + 0.115 * gauss(ax - 0.33, y - 0.98, 0.17, 0.24)) * voor;            // oogkas
-        z -= 0.34 * gauss(x, y - 0.33, 0.36, 0.20) * voor;                     // mondholte
+        z -= 0.31 * gauss(x, y - 0.35, 0.31, 0.17) * voor;                     // mondholte
         z += 0.03 * gauss(x, y - 0.95, 0.16, 0.3) * voor;
       }
       pos.push(x, y, z);
@@ -57,10 +58,11 @@ function lijfGeo(M, N) {
 // De kop draait mee in de huid: onder de nek 0, erboven volledig.
 const buigGLSL = `
   uniform mat3 uKop; uniform float uOp;
+  float kort(float y) { return y < -0.10 ? -0.10 + (y + 0.10) * ${BUIK.toFixed(2)} : y; }
   float kopW(float y) { return smoothstep(-0.62, 0.42, y); }
   mat3 kopM(float w) { mat3 m = mat3(1.0); m[0] = mix(m[0], uKop[0], w); m[1] = mix(m[1], uKop[1], w); m[2] = mix(m[2], uKop[2], w); return m; }`;
 const buigPos = `
-  { float w = kopW(position.y); vec3 c = vec3(0.0, ${PIVOT.toFixed(2)}, 0.0); transformed = c + kopM(w) * (transformed - c); transformed.y += uOp * w; }`;
+  { transformed.y = kort(transformed.y); float w = kopW(position.y); vec3 c = vec3(0.0, ${PIVOT.toFixed(2)}, 0.0); transformed = c + kopM(w) * (transformed - c); transformed.y += uOp * w; }`;
 
 function huidMateriaal(uni) {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.50, sheen: 0.28, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xff6f9e), envMapIntensity: 0.85 });
@@ -68,7 +70,7 @@ function huidMateriaal(uni) {
     Object.assign(s.uniforms, uni);
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>\n varying vec3 vP; ${buigGLSL}`)
-      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n objectNormal = kopM(kopW(position.y)) * objectNormal;`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n if (position.y < -0.10) objectNormal.y /= ${BUIK.toFixed(2)}; objectNormal = normalize(kopM(kopW(position.y)) * objectNormal);`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position; ${buigPos}`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
@@ -95,7 +97,10 @@ function huidMateriaal(uni) {
         kl = mix(kl, vec3(0.440, 0.062, 0.235), bk);
         float rand = br * (1.0 - br) * 4.0 * vaag(vP);
         kl *= 1.0 - 0.28 * rand;
-        float mk = 1.0 - pow(min(1.0, abs(vP.x) / 0.45), 1.9);
+        // blosjes
+        float bl = length((vec2(abs(vP.x), vP.y) - vec2(0.735, 0.36)) / vec2(0.20, 0.135));
+        kl = mix(kl, vec3(0.90, 0.13, 0.27), 0.62 * smoothstep(1.0, 0.25, bl) * step(0.0, vP.z));
+        float mk = 1.0 - pow(min(1.0, abs(vP.x) / 0.40), 1.9);
         float mond = smoothstep(0.0, 0.02, vP.y - (0.55 - 0.41 * pow(max(mk, 0.0), 0.8))) * (1.0 - smoothstep(0.52, 0.54, vP.y - 0.16 * max(mk, 0.0))) * step(0.0, vP.z) * step(0.001, mk);
         kl = mix(kl, vec3(0.045, 0.004, 0.012), mond);
         // donkere rand waar de huid het oog raakt
@@ -135,14 +140,15 @@ function oogMateriaal(uni) {
         float r = length(q), f = fwidth(r) + 0.006;
         vec3 wit = vec3(0.90, 0.88, 0.90) * mix(0.72, 1.0, smoothstep(0.95, 0.1, o.y));
         vec3 ir = mix(vec3(0.150, 0.026, 0.135), vec3(0.060, 0.010, 0.058), smoothstep(-0.35, 0.45, q.y));
-        ir *= 1.0 - 0.55 * smoothstep(0.58, 0.66, r);
-        vec3 k = mix(ir, wit, smoothstep(0.66 - f, 0.66 + f, r));
+        ir *= 1.0 - 0.55 * smoothstep(0.66, 0.75, r);
+        vec3 k = mix(ir, wit, smoothstep(0.75 - f, 0.75 + f, r));
         k = mix(vec3(0.004, 0.003, 0.006), k, smoothstep(uPupil - f, uPupil + f, r));
         diffuseColor.rgb = k * smoothstep(-0.05, 0.25, o.z);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         {
           vec3 o2 = normalize(vO); vec2 g = o2.xy - uBlik * 0.75;
-          totalEmissiveRadiance += vec3(0.95) * (1.0 - smoothstep(0.125, 0.15, length((g - vec2(0.17, 0.27)) * vec2(1.0, 0.82))));
+          totalEmissiveRadiance += vec3(0.95) * (1.0 - smoothstep(0.155, 0.18, length((g - vec2(0.18, 0.27)) * vec2(1.0, 0.82))));
+          totalEmissiveRadiance += vec3(0.70) * (1.0 - smoothstep(0.055, 0.075, length(g - vec2(-0.20, -0.16))));
           totalEmissiveRadiance += vec3(0.16, 0.05, 0.15) * (1.0 - smoothstep(0.0, 0.30, length((g - vec2(-0.12, -0.34)) * vec2(0.7, 1.4))));
           totalEmissiveRadiance += diffuseColor.rgb * 0.16;
         }`);
@@ -162,6 +168,7 @@ function vlak(f, nu, nv, om) {
   return g;
 }
 const bez = (a, b, c, t) => a.clone().multiplyScalar((1 - t) * (1 - t)).addScaledVector(b, 2 * t * (1 - t)).addScaledVector(c, t * t);
+const SN = 0.84;
 const HOEK = { x: 0.505, y: 0.535, z: 0.62 };
 const rondU = (u, p) => 1 - Math.pow(Math.abs(u), p);
 const randBoven = (u) => V(HOEK.x * u, HOEK.y - 0.185 * rondU(u, 1.7) + 0.02 * Math.pow(Math.abs(u), 6), HOEK.z + 0.60 * Math.pow(rondU(u, 2.1), 0.85));
@@ -218,11 +225,11 @@ export function createFlynn(canvas, opt = {}) {
   lijf.customDepthMaterial = diepteMateriaal(uni); lijf.castShadow = lijf.receiveShadow = true; lijf.frustumCulled = false;
   flynn.add(lijf);
 
-  const kop = new THREE.Group(); kop.position.y = PIVOT; flynn.add(kop);
+  const kop = new THREE.Group(); kop.position.y = PIVOT; kop.scale.setScalar(KOP); flynn.add(kop);
   const K = new THREE.Group(); K.position.y = -PIVOT; kop.add(K); // inhoud in lijfmaten
 
   /* kuif */
-  const kuif = new THREE.Group(); kuif.position.set(-0.01, 1.47, 0.0); K.add(kuif);
+  const kuif = new THREE.Group(); kuif.position.set(-0.01, 1.47, 0.0); kuif.scale.setScalar(1.22); K.add(kuif);
   for (const [x, rz, l, b] of [[-0.045, 0.12, 0.185, 0.078], [0.03, -0.66, 0.20, 0.074], [0.05, -1.02, 0.18, 0.060]]) {
     const g = new THREE.Group(), m = bol(b, l, b * 0.85, roze); m.position.y = l * 0.78; g.add(m); g.position.x = x; g.rotation.z = rz; kuif.add(g);
   }
@@ -230,7 +237,7 @@ export function createFlynn(canvas, opt = {}) {
   /* ogen */
   const ogen = [-1, 1].map((s) => {
     const g = new THREE.Group(); g.position.set(s * OOG.p[0], OOG.p[1], OOG.p[2]); g.rotation.set(OOG.r[0], s * OOG.r[1], s * OOG.r[2], 'YXZ'); g.scale.set(...OOG.s); K.add(g);
-    const u = { uBlik: { value: new THREE.Vector2() }, uPupil: { value: 0.46 } };
+    const u = { uBlik: { value: new THREE.Vector2() }, uPupil: { value: 0.54 } };
     const bal = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), oogMateriaal(u)); bal.receiveShadow = true; g.add(bal);
     const lid = (d) => {
       const p = new THREE.Group(); p.rotation.order = 'ZXY';
@@ -243,7 +250,8 @@ export function createFlynn(canvas, opt = {}) {
 
   /* snavel */
   const boven = new THREE.Group(), kaak = new THREE.Group();
-  for (const g of [boven, kaak]) { g.position.set(0, HOEK.y, HOEK.z); K.add(g); }
+  const S = new THREE.Group(); S.position.set(0, HOEK.y * (1 - SN), HOEK.z * (1 - SN) + 0.03); S.scale.setScalar(SN); K.add(S); // kleiner, rond de mondhoek
+  for (const g of [boven, kaak]) { g.position.set(0, HOEK.y, HOEK.z); S.add(g); }
   const los = (p) => p.sub(V(0, HOEK.y, HOEK.z));
   const bovenF = (u, v) => {
     const a = V(HOEK.x * u * 0.90, HOEK.y + 0.385 * Math.pow(rondU(u, 1.55), 1.05), HOEK.z - 0.06 + 0.17 * rondU(u, 2)), c = randBoven(u);
@@ -258,13 +266,13 @@ export function createFlynn(canvas, opt = {}) {
   for (const m of [new THREE.Mesh(vlak(bovenF, 72, 36), hoorn), lip((u) => los(randBoven(u)), 0.011)]) { m.castShadow = m.receiveShadow = true; boven.add(m); }
   for (const m of [new THREE.Mesh(vlak(onderF, 72, 30), hoorn), lip((u) => los(randOnder(u)), 0.014)]) { m.castShadow = m.receiveShadow = true; kaak.add(m); }
   for (const s of [-1, 1]) { const p = bovenF(s * 0.30, 0.40), n = bol(0.017, 0.034, 0.014, donker, 16); n.position.copy(p).add(V(0, 0.004, 0.004)); n.rotation.set(-0.7, 0, s * 0.35); n.castShadow = false; boven.add(n); }
-  const holte = bol(1, 1, 1, new THREE.MeshStandardMaterial({ color: 0x33060d, roughness: 0.8 })); holte.castShadow = false; K.add(holte);
+  const holte = bol(1, 1, 1, new THREE.MeshStandardMaterial({ color: 0x33060d, roughness: 0.8 })); holte.castShadow = false; S.add(holte);
   const tong = bol(0.19, 0.045, 0.24, new THREE.MeshPhysicalMaterial({ color: 0xc2496a, roughness: 0.4, clearcoat: 0.6 })); tong.castShadow = false;
   const tongP = new THREE.Group(); tongP.add(tong); tong.position.set(0, -0.135, 0.20); kaak.add(tongP);
 
   /* vleugels */
   const vleugels = [-1, 1].map((s) => {
-    const piv = new THREE.Group(); piv.position.set(s * 0.90, 0.10, -0.04); flynn.add(piv);
+    const piv = new THREE.Group(); piv.position.set(s * 0.92, -0.02, -0.02); piv.scale.set(0.95, 0.74, 0.86); flynn.add(piv);
     const v = new THREE.Group(); v.rotation.z = s * 0.17; piv.add(v);
     const deel = (x, y, z, a, b, c, rz, mat = roze) => { const m = bol(a, b, c, mat, 40); m.position.set(s * x, y, z); m.rotation.z = s * rz; v.add(m); };
     deel(0.10, -0.52, 0, 0.175, 0.62, 0.40, 0);
@@ -278,7 +286,7 @@ export function createFlynn(canvas, opt = {}) {
   /* poten */
   const poten = [];
   for (const s of [-1, 1]) {
-    const g = new THREE.Group(); g.position.set(s * 0.37, -1.50, 0.10); flynn.add(g); poten.push(g);
+    const g = new THREE.Group(); g.position.set(s * 0.36, VOET + 0.38, 0.10); g.scale.set(1.12, 0.76, 1.05); flynn.add(g); poten.push(g);
     const been = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.066, 0.44, 20), poot); been.position.y = -0.20; been.castShadow = been.receiveShadow = true; g.add(been);
     for (const [a, l] of [[-0.95, 0.30], [0.0, 0.30], [0.95, 0.30], [Math.PI, 0.20]]) {
       const t = new THREE.Group(); t.position.y = -0.445; t.rotation.y = a + s * 0.22; g.add(t);
@@ -288,13 +296,13 @@ export function createFlynn(canvas, opt = {}) {
   }
 
   /* ---------- uitsnede ---------- */
-  let shot = opt.frame || 'full', W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, lite ? 2 : 2);
+  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, lite ? 2 : 2);
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     W = w; H = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); camera.aspect = w / h;
-    // onderkant, hoogte en breedte in modelmaten; de voeten staan precies op de onderrand
-    const [y0, hh, ww] = shot === 'bust' ? [-0.62, 2.62, 2.75] : [-2.02, 4.02, 3.35];
-    const vis = Math.max(hh, ww / camera.aspect);
+    // de voeten staan precies op de onderrand; --vul is hoeveel van de hoogte hij beslaat, de rest is vliegruimte
+    const vul = parseFloat(getComputedStyle(canvas).getPropertyValue('--vul')) || 0.77, y0 = VOET - 0.02;
+    const vis = Math.max(3.72 / vul, 3.0 / camera.aspect);
     camera.position.set(0, y0 + vis / 2, vis / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) + 0.8);
     camera.updateProjectionMatrix();
   }
@@ -308,7 +316,7 @@ export function createFlynn(canvas, opt = {}) {
   const api = {
     mode: 'idle', look(x, y) { st.lx = clamp(x, -1, 1); st.ly = clamp(y, -1, 1); },
     mouth(o, r = 0) { st.tOpen = clamp(o); st.tRound = clamp(r); },
-    frame(f) { if (f !== shot) { shot = f; fit(); } }, onFrame(f) { hooks.push(f); }, render: (dt = 0.016) => step(dt),
+    onFrame(f) { hooks.push(f); }, render: (dt = 0.016) => step(dt),
     dispose() { cancelAnimationFrame(raf); stopAai(); ro.disconnect(); io.disconnect(); renderer.dispose(); },
   };
 
@@ -319,7 +327,7 @@ export function createFlynn(canvas, opt = {}) {
   function vlieg(dt) {
     const f = vlucht; f.t += dt; const t = Math.min(1, f.t / DUUR), half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
     const uit = half + 1.0, bocht = Math.min(half * 0.42, 1.35), p = baan.points;
-    p[0].set(-uit, 0.95, 0.34); p[1].set(-uit * 0.42, 0.02, 0.44); p[2].set(bocht, 0.30, 0.60); p[3].set(bocht * 0.35, 0.40, 0.86); p[4].set(0, 0, 1);
+    p[0].set(-uit, 1.60, 0.36); p[1].set(-uit * 0.42, 0.45, 0.46); p[2].set(bocht, 0.95, 0.62); p[3].set(bocht * 0.35, 0.75, 0.86); p[4].set(0, 0, 1);
     const u = mix(t, 1 - Math.pow(1 - t, 2), 0.55), a = baan.getPoint(u), k = a.z, C = camera.position;
     const vx = dt ? (a.x - f.x) / dt : 0; f.x = a.x;
     const land = smooth(0.70, 0.97, t), neer_ = smooth(0.90, 1, t); // afremmen, dan voeten op de grond
@@ -342,8 +350,8 @@ export function createFlynn(canvas, opt = {}) {
   const raak = (e) => { if (vlucht) return null; // zit de vinger op Flynn zelf, niet op de lege ruimte ernaast?
     const p = punt(e), vis = 2 * (camera.position.z - 0.5) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const x = (p.x - 0.5) * vis * camera.aspect, y = camera.position.y + (0.5 - p.y) * vis;
-    if (y > 1.95 || y < -2.05) return null;
-    return Math.abs(x) < (y > 1.3 ? 0.65 : y > 0.1 ? 1.02 : y > -1.6 ? 1.45 : 0.7) ? { x, y } : null;
+    if (y > 2.2 || y < VOET - 0.05) return null;
+    return Math.abs(x) < (y > 1.5 ? 0.65 : y > 0 ? 1.08 : y > -1.2 ? 1.4 : 0.7) ? { x, y } : null;
   };
   const stopAai = () => { if (druk) clearTimeout(druk.t); druk = null; aait = false; canvas.style.cursor = ''; };
   const por = (p) => { st.porV = 9; st.porZ = clamp(-p.x * 0.9, -0.5, 0.5) || 0.25; st.schrik = 1; st.blink = 0; st.nextBlink = 0.75; for (const w of vleugels) { w.t = 0.75; w.h = 0.32; } };
@@ -396,7 +404,7 @@ export function createFlynn(canvas, opt = {}) {
     const leun = st.aai * (-st.aaiX * 0.20 + Math.sin(T * 2.6) * 0.045 * mv);
     kop.rotation.set(st.hx * mv - st.aai * 0.05 - st.por * 0.10, st.hy + st.aai * st.aaiX * 0.10, st.hz * mv * (1 - st.aai) + leun + st.porZ * st.por * 0.55, 'YXZ');
     const op = Math.sin(T * 1.6) * 0.008 * mv + st.energy * 0.022 + st.por * 0.05; kop.position.y = PIVOT + op;
-    uni.uKop.value.setFromMatrix4(M4.makeRotationFromEuler(kop.rotation)); uni.uOp.value = op;
+    uni.uKop.value.setFromMatrix4(M4.makeRotationFromEuler(kop.rotation).scale(kop.scale)); uni.uOp.value = op;
     kuif.rotation.set(-st.energy * 0.12, 0, Math.sin(T * 2.3) * 0.03 * mv - st.hz * 0.35 - st.porZ * st.por * 1.6);
 
     // knipperen
@@ -406,7 +414,7 @@ export function createFlynn(canvas, opt = {}) {
     st.wijd = damp(st.wijd, st.schrik > 0.3 ? 0.34 : think ? 0.10 : listen ? 0.12 : 0, 6, dt); st.blij = damp(st.blij, talk ? 0.5 + 0.3 * Math.sin(T * 0.9) : 0.25, 3, dt);
     for (const e of ogen) {
       e.u.uBlik.value.set(clamp(-e.s * 0.20 + st.ex, -0.34, 0.34), clamp(st.ey + 0.07, -0.24, 0.26));
-      e.u.uPupil.value = damp(e.u.uPupil.value, 0.46 - 0.09 * smooth(0.2, 0.8, st.schrik) + (listen ? 0.05 : think ? -0.04 : 0) + st.energy * 0.02, 4, dt);
+      e.u.uPupil.value = damp(e.u.uPupil.value, 0.54 - 0.12 * smooth(0.2, 0.8, st.schrik) + (listen ? 0.05 : think ? -0.04 : 0) + st.energy * 0.02, 4, dt);
       // gesloten bij aaien: de naad ligt hoog, als een lachend oog
       const naad = mix(0, 0.34, st.aai);
       e.op.rotation.x = mix(-1.00 - st.wijd * 1.6 - st.ey * 0.5, 0.30 - naad, dicht); e.neer.rotation.x = mix(1.42 - st.blij * 0.42, 0.26 - naad, dicht);
@@ -416,7 +424,7 @@ export function createFlynn(canvas, opt = {}) {
     // ademen en gebaren
     const br = Math.sin(T * 1.6) * mv;
     lijf.scale.set(1 + br * 0.006, 1, 1 + br * 0.012 + st.energy * 0.012);
-    flynn.scale.set(1 - st.por * 0.10, 1 + st.por * 0.11, 1 - st.por * 0.10); flynn.position.set(0, 2.02 * (flynn.scale.y - 1), 0); // voeten blijven staan
+    flynn.scale.set(1 - st.por * 0.10, 1 + st.por * 0.11, 1 - st.por * 0.10); flynn.position.set(0, -VOET * (flynn.scale.y - 1), 0); // voeten blijven staan
     flynn.rotation.set(0, st.hy * 0.10, Math.sin(T * 0.55) * 0.010 * mv + st.aai * -st.aaiX * 0.03 + st.porZ * st.por * 0.10);
     if (talk && (st.gest -= dt) < 0) { st.gest = 1.3 + Math.random() * 2; const w = vleugels[(Math.random() * 2) | 0]; w.t = 0.30 + Math.random() * 0.45; w.h = 0.7 + Math.random() * 0.6; }
     for (const w of vleugels) {

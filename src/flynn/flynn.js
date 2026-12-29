@@ -1,9 +1,9 @@
 // Flynn, het 3D-model van flii.app. Gebruikt door portaal.js (/client) en pagina.js (/chat).
 // Bouwen: npm i --no-save three@0.170.0
-//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v6.js
-//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v5.js
+//   npx esbuild src/flynn/portaal.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn3d.v7.js
+//   npx esbuild src/flynn/pagina.js --bundle --minify --format=iife --target=es2020 --outfile=public/chat/flynn-chat.v6.js
 //
-// window.Flynn.uil(canvas, { klein })  tekent Flynn en geeft hem terug
+// window.Flynn.uil(canvas)  tekent Flynn en geeft hem terug
 //   uil.denk(aan)      kijkt omhoog en wacht
 //   uil.zeg(tekst)     beweegt de mond bij een getypt antwoord, zonder geluid
 //   uil.stil()         stopt met praten
@@ -16,12 +16,10 @@ const GROET = /^Hoi, ik ben Flynn\b.*Waar kan ik je mee helpen\?$/; // eerste zi
 const AGENT = 'agent_4501mb16axf0efn8wp3rnxmwzvnp';
 const klem = (x) => Math.min(1, Math.max(0, x));
 
-export function uil(canvas, { klein = 260 } = {}) {
+export function uil(canvas) {
   const owl = createFlynn(canvas, { vlieg: true });
   let denkt = false, g = null, typ = -1e5, luid = 0, stilte = 9, piek = 0.25, vorig = 0;
   const gemiddeld = (d, a, b) => { let s = 0; const i = Math.floor(a * d.length), j = Math.max(i + 1, Math.floor(b * d.length)); for (let k = i; k < j; k++) s += d[k]; return s / (j - i) / 255; };
-  const kader = () => { const k = canvas.clientHeight < klein ? 'bust' : 'full'; canvas.dataset.kader = k; owl.frame(k); };
-  new ResizeObserver(kader).observe(canvas);
 
   const stem = new Stem({ mouth: (o, r) => { if (!g) owl.mouth(o, r); }, onFrame: (f) => owl.onFrame(f) });
   stem.set(false);
