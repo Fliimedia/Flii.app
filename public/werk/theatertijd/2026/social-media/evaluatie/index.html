@@ -18,6 +18,7 @@ html,body{margin:0;background:#f3ebe0;height:100%;overflow:hidden}
 #deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .3s ease}
 #deck>section.on{visibility:visible;opacity:1}
 #deck p,#deck h1,#deck h2,#deck h3{margin:0}
+#deck .tbl{border-spacing:0!important}#deck .tbl th{box-shadow:1px 0 0 var(--ink)}
 #deck ul.bul li{margin:0}
 #deck img{display:block}
 .nav-deck{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;justify-content:center;padding:9px 14px;background:rgba(255,253,248,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #ead9c9;font-family:Inter,system-ui,sans-serif}
@@ -191,6 +192,14 @@ ul.bul li::marker{color:var(--red)}
 section .logo{right:224px}
 .lg-fc2{right:112px}
 .lg-fm2{right:40px;bottom:26px}
+.tbl-wrap{table-layout:fixed}
+.tbl-wrap td{white-space:normal;line-height:1.3}
+.tbl-wrap td:first-child,.tbl-wrap td:last-child{white-space:nowrap}
+.dash{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(160deg,#2e0d0a 0%,#1a0605 70%);border:1.5px solid rgba(255,201,60,0.22);border-radius:18px;padding:20px 26px;box-shadow:0 18px 36px -18px rgba(26,6,5,0.55)}
+.dash .dtx{display:flex;flex-direction:column;gap:4px}
+.dash .dl1{margin:0;font-family:"Bebas Neue","Arial Narrow",Arial,sans-serif;font-size:36px;line-height:1;color:var(--gold)}
+.dash .dl2{font-size:21px;color:#faf5ec;margin:0}
+.dash .dl3{flex:none;text-decoration:none;background:var(--gold);color:var(--ink);font-weight:700;font-size:21px;padding:10px 18px;border-radius:999px}
 
 </style>
 </head>
@@ -410,7 +419,7 @@ section .logo{right:224px}
 <div class="body">
 <div class="vis">
 <p class="vh">Verbetersuggesties</p>
-<table class="tbl">
+<table class="tbl tbl-wrap">
 <tr class="hd"><th style="width:30%">Idee</th><th>Wat we doen</th><th style="width:20%">Levert op</th></tr>
 <tr><td><b>Interactieve formats</b></td><td>Polls en quizvragen: kijkers kiezen het volgende dilemma</td><td class="hi">interactie</td></tr>
 <tr><td><b>Challenges</b></td><td>Vervangen “achter de schermen”: kijkers doen mee via een duet</td><td class="hi">bereik</td></tr>
@@ -419,6 +428,7 @@ section .logo{right:224px}
 <tr><td><b>Vlaanderen erbij</b></td><td>Nederlandstalig België in de advertenties</td><td class="hi">bereik</td></tr>
 <tr><td><b>Engelse ondertitels</b></td><td>Voor expats en toeristen</td><td class="hi">bereik</td></tr>
 </table>
+<div class="dash"><div class="dtx"><p class="dl1">Live dashboard</p><p class="dl2">Volg alle resultaten van serie 2 per kanaal</p></div><a class="dl3" href="https://flii.app/theatertijd">flii.app/theatertijd</a></div>
 </div>
 <div class="txt">
 <p class="pill">Doel serie 2: groei op elk kanaal</p>
